@@ -22,6 +22,10 @@ pub struct Fix {
     pub planet: Option<String>,
     /// The game server, e.g. `pub-euw1b-sc-alpha-4100-13190956-game-241`.
     pub server: Option<String>,
+    /// `CamDir` (r_DisplayInfo 2): where the camera looks, as three angles in
+    /// degrees about the solar system's x, y and z (orient.rs).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cam: Option<[f64; 3]>,
 }
 
 impl Fix {
@@ -117,6 +121,8 @@ static ZONE: LazyLock<Regex> = LazyLock::new(|| {
 });
 static LOCATION: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"location\s*:\s*(.+)$").unwrap());
 static SERVER: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(pub-[a-z0-9-]+?-game-\d+)").unwrap());
+/// `CamDir: -150 -68   87 FOV: 62 …`; the reader has no `D` and gives `O` or `0`.
+static CAMDIR: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"Cam\S{1,3}:\s*(-?\d{1,3})\s+(-?\d{1,2})\s+(-?\d{1,3})\s+FO").unwrap());
 static PLANET: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^Planet\s*:\s*([A-Za-z0-9_ ]+?)(\s{2,}|\s*[(+]|$)").unwrap());
 
 fn metres(value: &str, unit: &str) -> Option<f64> {
@@ -137,6 +143,14 @@ pub fn parse(lines: &[String]) -> Fix {
             }
         } else if let Some(c) = LOCATION.captures(line) {
             fix.location = Some(c[1].split_whitespace().collect::<Vec<_>>().join(" "));
+        } else if let Some(c) = CAMDIR.captures(line) {
+            let n = |i: usize| c[i].parse::<f64>().ok();
+            if let (Some(x), Some(y), Some(z)) = (n(1), n(2), n(3)) {
+                // The middle one is an arcsine: never past ±90.
+                if x.abs() <= 180.0 && y.abs() <= 90.0 && z.abs() <= 180.0 {
+                    fix.cam = Some([x, y, z]);
+                }
+            }
         } else if let Some(c) = SERVER.captures(line) {
             // The words around it are small and wobble; the name itself reads.
             fix.server = Some(c[1].to_string());
@@ -162,12 +176,22 @@ mod tests {
     }
 
     #[test]
+    fn the_camera_angles_are_read_with_or_without_the_d() {
+        let fix = super::parse(&["CamOir: -150 -68   87 FOv: 62 Focal: 0.10 FStop: 64.0".to_string()]);
+        assert_eq!(fix.cam, Some([-150.0, -68.0, 87.0]));
+        let fix = super::parse(&["Cam0ir: 105   0 -153 FOv: 62 Focal: 0.10 FStop: 64.0".to_string()]);
+        assert_eq!(fix.cam, Some([105.0, 0.0, -153.0]));
+        assert_eq!(super::parse(&["CamDir: 10 95 3 FOV: 62".to_string()]).cam, None);
+    }
+
+    #[test]
     fn a_place_gets_a_short_name() {
         let fix = |loc: Option<&str>, zones: &[&str]| super::Fix {
             zones: zones.iter().map(|n| super::Zone { name: n.to_string(), pos: [0.0; 3] }).collect(),
             location: loc.map(String::from),
             planet: None,
             server: None,
+            cam: None,
         };
         let f = fix(Some("Stanton3 Area18 (LZ : Stanton3 Area18)"), &["Hangar_X_1", "OOC_Stanton_3_ArcCorp", "SolarSystem_1"]);
         assert_eq!(f.area(None), "Area18");

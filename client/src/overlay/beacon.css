@@ -185,3 +185,70 @@
   border-color: #e06c6c;
   color: #e06c6c;
 }
+/* The radar: the disc is the plane you fly in, forward is where you look. */
+.bc-radar-box {
+  display: grid;
+  gap: 2px;
+  margin: 2px 0 6px;
+}
+.bc-radar {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: pointer;
+}
+.bc-radar text {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.bc-rim {
+  stroke: rgba(120, 160, 190, 0.55);
+}
+.bc-ring-in {
+  fill: none;
+  stroke: rgba(120, 160, 190, 0.25);
+  stroke-dasharray: 3 4;
+}
+.bc-axis {
+  stroke: rgba(120, 160, 190, 0.18);
+}
+.bc-radar .bc-scale {
+  font-size: 11px;
+  fill: var(--dim);
+}
+.bc-fwd {
+  fill: var(--text);
+}
+.bc-you {
+  fill: var(--text);
+}
+.bc-mark {
+  fill: var(--cyan);
+  stroke: var(--cyan);
+}
+.bc-mark text {
+  stroke: none;
+}
+.bc-foot {
+  fill: none;
+  stroke-opacity: 0.7;
+}
+.bc-stalk {
+  stroke-width: 2;
+}
+.bc-chev {
+  fill: none;
+  stroke-width: 2;
+}
+.bc-here .bc-mark {
+  fill: var(--green);
+  stroke: var(--green);
+}
+.bc-under {
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: baseline;
+}
+.bc-under .bc-eta {
+  grid-column: 1 / -1;
+}

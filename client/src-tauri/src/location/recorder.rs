@@ -26,6 +26,9 @@ struct Recorder {
     lines: Vec<String>,
     key: Option<String>,
     picture_at: Option<Instant>,
+    /// When a read was last written: at level 2 the frame times change on
+    /// every read, so a changed text alone would write six a second.
+    written_at: Option<Instant>,
 }
 
 static RECORDER: LazyLock<Mutex<Recorder>> = LazyLock::new(Mutex::default);
@@ -82,8 +85,9 @@ fn save_picture(app: &AppHandle, cap: &Captured, why: &str) {
 /// One read.
 pub fn record(app: &AppHandle, cap: &Captured, fix: &Fix, lines: &[String], ms: f64, speed: Option<f64>, held: bool) {
     let mut rec = RECORDER.lock_or_recover();
-    if rec.lines.as_slice() != lines {
+    if rec.lines.as_slice() != lines && rec.written_at.is_none_or(|at| at.elapsed() >= Duration::from_secs(1)) {
         rec.lines = lines.to_vec();
+        rec.written_at = Some(Instant::now());
         append(
             app,
             json!({ "t": unix_ms() as u64, "ms": (ms * 10.0).round() / 10.0, "speed": speed, "held": held, "fix": fix, "lines": lines }),

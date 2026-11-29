@@ -4,7 +4,7 @@
 
 ## Before you start
 
-1. In the game, open the console with `` ` `` and type `r_DisplayInfo 1`, or let the client add it to `user.cfg` (see *Game settings* below). The debug text in the corner must show the `Zone` lines with your position.
+1. In the game, open the console with `` ` `` and type `r_DisplayInfo 2`, or let the client add it to `user.cfg` (see *Game settings* below). The debug text in the corner must show the `CamDir` line, which says which way you face, and the `Zone` lines with your position.
 2. In the client, switch screen reading on (`F10`). See [Screen reading](client-screen-reading).
 3. Open the location window: `Open location window (experimental)` under **Windows over the game** on Home, or give `Location window (experimental)` a key in `Settings` › `Hotkeys`.
 
@@ -16,14 +16,16 @@ Press `Set beacon here` in the location window. It suggests a name from the plac
 
 ## Steer to a beacon
 
-Choose a beacon from the list: your own, and the ones your org mates share. The window shows:
+Choose a beacon from the list: your own, and the ones your org mates share. The window shows a radar like the one in a ship's cockpit:
 
-- an arrow pointing the way to go,
-- the distance,
-- which way to turn (`Turn right 32°, down 6°` or `Straight ahead`),
-- the arrival time at your current speed.
+- the disc is the plane you fly in, and its top is where you look: your nose in a seat, where you face on foot;
+- the beacon stands on a stalk above or below the disc, with how many metres up or down;
+- past the radar's range it waits on the rim, with a chevron for above or below: turn until it is at the top;
+- the range follows the distance on its own, down to 100 m as you get close (`auto` beside the range). Click the radar to fix it at 100 m, 300 m, 1 km, 2.5 km or 5 km instead, and click on round to `auto` again.
 
-Sitting in a ship in a planet's atmosphere with game telemetry (below) on, the turn is counted from your ship's nose, so it works hovering still and follows you as you turn. Otherwise it is counted from the way you are moving, and standing still the arrow shows the direction in the planet's or system's own axes: start moving to get a heading. A beacon on a planet, moon or Lagrange point you are not near says so, by the name the star map uses (ArcCorp, Ita, ARC L2): fly there to get directions.
+Under the radar are the distance, which way to turn (`Turn right 32°, pitch down 6°` or `Straight ahead`), and how close your present course passes the beacon and when (`On this course you pass 85 m from it in 3 s`). Steer until that number is small.
+
+The window knows which way you face from the `CamDir` line. On a planet or moon it first learns how the planet turns, which takes about a minute there the first time; after that the client remembers it. Until then, sitting in a ship in the atmosphere with game telemetry (below) on, an arrow from your ship's compass shows the way. A beacon on a planet, moon or Lagrange point you are not near says so, by the name the star map uses (ArcCorp, Ita, ARC L2): fly there to get directions.
 
 A beacon on a planet or moon turns with it, so a beacon at a landing zone stays at the landing zone while the planet spins. A beacon in space stays put in the star system.
 
@@ -41,7 +43,7 @@ Your org mates' beacons are theirs to change. Exporting and importing beacons is
 
 Star Citizen can share some of what the ship's instruments show with programs on your own computer. With it on, the beacon window gets:
 
-- your ship's compass heading inside a planet's atmosphere, for directions while hovering still,
+- your ship's compass heading inside a planet's atmosphere, for directions before the window has learned how that planet turns,
 - the game's own speed while you sit in a ship, more exact than the one worked out from the position.
 
 The position itself still comes from `r_DisplayInfo`. On foot and in space the window works as without it.
@@ -50,7 +52,7 @@ The position itself still comes from `r_DisplayInfo`. On foot and in space the w
 
 The client asks once, on Home, whether to add two lines to the game's `user.cfg`. Tick the ones you want:
 
-- **Position text:** `r_DisplayInfo = 1`, so the debug text is on from the start and you need not type it in the console. A higher level you set yourself is kept.
+- **Position text:** `r_DisplayInfo = 2`, so the debug text is on from the start and you need not type it in the console. Level 2 adds the `CamDir` line the radar needs. A level of 3 or more you set yourself is kept.
 - **Game telemetry:** `grpc.client.server.enabled = 1`, for the heading and speed above. The game shares it with your own computer only.
 
 You can change your answers under `Settings` › `Game install` › `Game settings for the beacon window`. The client keeps the lines in `user.cfg`, also when StarConfig from United Danes writes that file. The game reads `user.cfg` as it starts, so restart the game after a change.

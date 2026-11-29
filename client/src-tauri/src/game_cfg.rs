@@ -4,8 +4,9 @@
 //! - telemetry: `grpc.client.server.enabled = 1` makes Star Citizen serve
 //!   its telemetry stream on 127.0.0.1:2942, which gives the ship's compass
 //!   heading and the game's own speed (location/telemetry.rs);
-//! - position text: `r_DisplayInfo = 1` puts the debug text with the `Zone`
-//!   and `Pos` lines in the corner, which is where the position comes from.
+//! - position text: `r_DisplayInfo = 2` puts the debug text with the `Zone`
+//!   and `Pos` lines in the corner, which is where the position comes from,
+//!   and from level 2 `CamDir`, which way the player faces (location/orient.rs).
 //!
 //! The game reads user.cfg only as it starts. Each is asked once: `None` in
 //! the preferences is a player not asked yet, and the main window asks.
@@ -28,7 +29,9 @@ pub struct GameLines {
 const TELEMETRY_KEY: &str = "grpc.client.server.enabled";
 const TELEMETRY: &[u8] = b"grpc.client.server.enabled = 1\r\n";
 const DISPLAY_KEY: &str = "r_DisplayInfo";
-const DISPLAY: &[u8] = b"r_DisplayInfo = 1\r\n";
+const DISPLAY: &[u8] = b"r_DisplayInfo = 2\r\n";
+/// The level that shows `CamDir`; 1 showed the position only.
+const DISPLAY_LEVEL: i32 = 2;
 
 fn lines(body: &[u8]) -> impl Iterator<Item = &[u8]> {
     body.split_inclusive(|b| *b == b'\n')
@@ -61,13 +64,14 @@ pub(crate) fn merge_telemetry(body: &[u8], on: bool) -> Vec<u8> {
 }
 
 /// `body` showing the position text. A level the player chose already
-/// (2, 3, 4 also show the position) is kept; 0 or none becomes 1. Off takes
-/// out only the line StarBuddy adds, never a level of the player's own.
+/// (3 and 4 also show `CamDir`) is kept; 0, 1 or none becomes 2. Off takes
+/// out only the lines StarBuddy adds (2 now, 1 before), never a level of the
+/// player's own.
 pub(crate) fn merge_display(body: &[u8], on: bool) -> Vec<u8> {
-    let shows = |v: &str| v.parse::<i32>().is_ok_and(|n| n >= 1);
+    let shows = |v: &str| v.parse::<i32>().is_ok_and(|n| n >= DISPLAY_LEVEL);
     let ours = |l: &[u8]| {
         let (k, v) = key_value(l);
-        k.eq_ignore_ascii_case(DISPLAY_KEY) && v == "1"
+        k.eq_ignore_ascii_case(DISPLAY_KEY) && (v == "1" || v == "2")
     };
     if !on {
         return lines(body).filter(|l| !ours(l)).flatten().copied().collect();
@@ -186,10 +190,13 @@ mod tests {
 
     #[test]
     fn the_position_text_keeps_a_players_higher_level() {
-        assert_eq!(merge_display(b"r_DisplayInfo = 0\r\n", true), b"r_DisplayInfo = 1\r\n");
+        assert_eq!(merge_display(b"r_DisplayInfo = 0\r\n", true), b"r_DisplayInfo = 2\r\n");
+        // Level 1 (what StarBuddy wrote before) shows no CamDir: up to 2.
+        assert_eq!(merge_display(b"r_DisplayInfo = 1\r\n", true), b"r_DisplayInfo = 2\r\n");
         assert_eq!(merge_display(b"r_DisplayInfo = 3\r\n", true), b"r_DisplayInfo = 3\r\n");
-        assert_eq!(merge_display(b"a = 1\r\n", true), b"a = 1\r\nr_DisplayInfo = 1\r\n");
-        // Off takes out only StarBuddy's own line.
+        assert_eq!(merge_display(b"a = 1\r\n", true), b"a = 1\r\nr_DisplayInfo = 2\r\n");
+        // Off takes out only StarBuddy's own lines.
+        assert_eq!(merge_display(b"a = 1\r\nr_DisplayInfo = 2\r\n", false), b"a = 1\r\n");
         assert_eq!(merge_display(b"a = 1\r\nr_DisplayInfo = 1\r\n", false), b"a = 1\r\n");
         assert_eq!(merge_display(b"r_DisplayInfo = 3\r\n", false), b"r_DisplayInfo = 3\r\n");
     }

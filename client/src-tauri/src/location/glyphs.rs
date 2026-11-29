@@ -24,7 +24,9 @@ pub const FONTS: [(&str, f32); 2] = [("A", 7.5), ("B", 6.61)];
 
 /// How much of the top-right corner the debug text can occupy.
 pub const CORNER_W: f32 = 700.0;
-pub const CORNER_H: f32 = 270.0;
+/// r_DisplayInfo 2 adds `CamDir` on top and more lines in the middle, which
+/// pushes the location and planet lines down to about 280 px.
+pub const CORNER_H: f32 = 340.0;
 
 /// Stored glyph shapes: font → character → cell.
 #[derive(Serialize, Deserialize, Default, Clone)]
@@ -175,8 +177,9 @@ impl Ink {
         (font, p, r)
     }
 
-    /// Every non-blank cell of a line, right to left, with its index from the right.
-    fn cells(&self, top: f32, pitch: f32, right: f32) -> Vec<(usize, Option<[f32; CELL]>)> {
+    /// Every non-blank cell of a line, right to left, with its index from the
+    /// right, up to `gap` blanks in a row.
+    fn cells(&self, top: f32, pitch: f32, right: f32, gap: usize) -> Vec<(usize, Option<[f32; CELL]>)> {
         let mut out = Vec::new();
         let mut blanks = 0;
         for k in 0..120 {
@@ -188,7 +191,7 @@ impl Ink {
             if c.iter().sum::<f32>() < 0.8 {
                 out.push((k, None));
                 blanks += 1;
-                if blanks >= 3 {
+                if blanks >= gap {
                     break;
                 }
             } else {
@@ -207,7 +210,7 @@ impl Ink {
     pub fn read_line(&self, top: f32, templates: &Templates) -> String {
         let (font, pitch, right) = self.fit(top);
         let Some(set) = templates.0.get(font) else { return String::new() };
-        let cells: Vec<Option<[f32; CELL]>> = self.cells(top, pitch, right).into_iter().rev().map(|(_, c)| c).collect();
+        let line = |gap: usize| -> Vec<Option<[f32; CELL]>> { self.cells(top, pitch, right, gap).into_iter().rev().map(|(_, c)| c).collect() };
         let best = |c: &[f32; CELL], allowed: &dyn Fn(char) -> bool| {
             set.iter()
                 .filter_map(|(ch, t)| ch.chars().next().filter(|c| allowed(*c)).map(|ch| (ch, t)))
@@ -216,23 +219,41 @@ impl Ink {
                 .map(|(ch, _)| ch)
                 .unwrap_or('?')
         };
-        let read = |allowed: &dyn Fn(char) -> bool, from: usize, chars: &mut Vec<char>| {
-            for (i, cell) in cells.iter().enumerate().skip(from) {
+        // Cells `from..to` read again against only the allowed characters.
+        let read = |cells: &[Option<[f32; CELL]>], allowed: &dyn Fn(char) -> bool, from: usize, to: usize, chars: &mut Vec<char>| {
+            for (i, cell) in cells.iter().enumerate().take(to).skip(from) {
                 chars[i] = match cell {
                     None => ' ',
                     Some(c) => best(c, allowed),
                 };
             }
         };
+        let mut cells = line(3);
         let mut chars = vec![' '; cells.len()];
-        read(&|_| true, 0, &mut chars);
+        read(&cells, &|_| true, 0, cells.len(), &mut chars);
+        // `CamDir: %3d %3d %4d FOV: …` (r_DisplayInfo 2) pads its numbers:
+        // up to four blanks in a row, where every other line stops at three.
+        let camdir = chars.iter().collect::<String>().contains("Focal");
+        if camdir {
+            cells = line(5);
+            chars = vec![' '; cells.len()];
+            read(&cells, &|_| true, 0, cells.len(), &mut chars);
+        }
         let text: String = chars.iter().collect();
         let lead = text.len() - text.trim_start().len();
         let zone_line = text.trim_start().get(..5).is_some_and(|z| z.chars().zip("Zone:".chars()).filter(|(a, b)| a == b).count() >= 4);
         if zone_line {
             if let Some(at) = text[lead..].rfind("Pos:").or_else(|| text[lead..].rfind("Pos")) {
                 let numeric = |c: char| c.is_ascii_digit() || matches!(c, '.' | '-' | 'k' | 'm');
-                read(&numeric, lead + at + 4, &mut chars);
+                read(&cells, &numeric, lead + at + 4, cells.len(), &mut chars);
+            }
+        }
+        if camdir {
+            // Between `CamDir:` and `FOV` only whole degrees stand.
+            if let (Some(colon), Some(fov)) = (text.find(':'), text.find("FO")) {
+                if colon < fov {
+                    read(&cells, &|c: char| c.is_ascii_digit() || c == '-', colon + 1, fov, &mut chars);
+                }
             }
         }
         chars.into_iter().collect::<String>().trim().to_string()

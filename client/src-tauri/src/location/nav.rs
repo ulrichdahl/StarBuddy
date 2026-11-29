@@ -114,7 +114,19 @@ pub struct Nav {
     pub off: Option<f64>,
     /// `turn` is from the ship's compass heading rather than its travel.
     pub compass: bool,
+    /// `turn` and `climb` are from where the camera looks (`CamDir`).
+    pub nose: bool,
+    /// The beacon in the camera's own axes, metres: right, forward, up. What
+    /// the radar draws; only with `nose`.
+    pub rel: Option<[f64; 3]>,
+    /// Moving: how close the present course passes it, and in how many
+    /// seconds; None once it is behind.
+    pub miss: Option<f64>,
+    pub miss_in: Option<f64>,
 }
+
+/// Which way the player faces in a frame's axes, by the frame's name.
+pub type FacingIn<'a> = dyn Fn(&str) -> Option<super::orient::Facing> + 'a;
 
 /// -180..180.
 fn wrap(deg: f64) -> f64 {
@@ -123,7 +135,7 @@ fn wrap(deg: f64) -> f64 {
 
 /// The way from `now` to `beacon`, with the player's velocity in each frame
 /// and, in an atmosphere, the ship's compass heading.
-pub fn to_beacon(now: &[Zone], beacon: &[Zone], vels: &[(String, V)], heading: Option<f64>) -> Option<Nav> {
+pub fn to_beacon(now: &[Zone], beacon: &[Zone], vels: &[(String, V)], heading: Option<f64>, facing: Option<&FacingIn<'_>>) -> Option<Nav> {
     let (here, there) = common(now, beacon)?;
     let d = sub(there.pos, here.pos);
     let distance = len(d);
@@ -144,6 +156,10 @@ pub fn to_beacon(now: &[Zone], beacon: &[Zone], vels: &[(String, V)], heading: O
         climb: None,
         off: None,
         compass: false,
+        nose: false,
+        rel: None,
+        miss: None,
+        miss_in: None,
     };
     if let Some(v) = v {
         let toward = unit(d);
@@ -151,6 +167,13 @@ pub fn to_beacon(now: &[Zone], beacon: &[Zone], vels: &[(String, V)], heading: O
         nav.closing = Some(closing);
         if closing > 0.1 {
             nav.eta = Some(distance / closing);
+        }
+        if let Some(dir) = unit(v).filter(|_| len(v) > 0.5) {
+            let along = dot(d, dir);
+            if along > 0.0 {
+                nav.miss = Some((distance * distance - along * along).max(0.0).sqrt());
+                nav.miss_in = Some(along / len(v));
+            }
         }
         if len(v) > 0.5 {
             if let Some(t) = toward {
@@ -176,6 +199,16 @@ pub fn to_beacon(now: &[Zone], beacon: &[Zone], vels: &[(String, V)], heading: O
         if nav.climb.is_none() {
             nav.climb = Some(elevation);
         }
+    }
+    // Where the camera looks wins over both: it is known in space, on foot
+    // and standing still, and it is what the player turns.
+    if let Some(f) = facing.and_then(|f| f(&here.name)) {
+        let rel = f.local(d);
+        nav.turn = Some(rel[0].atan2(rel[1]).to_degrees());
+        nav.climb = Some(rel[2].atan2((rel[0] * rel[0] + rel[1] * rel[1]).sqrt()).to_degrees());
+        nav.rel = Some(rel);
+        nav.nose = true;
+        nav.compass = false;
     }
     Some(nav)
 }
@@ -210,7 +243,7 @@ mod tests {
         let now = vec![z("SolarSystem_1", [0.0, 0.0, 0.0])];
         let beacon = vec![z("SolarSystem_1", [100.0, 100.0, 0.0])];
         let vels = vec![("SolarSystem_1".to_string(), [0.0, 10.0, 0.0])];
-        let nav = to_beacon(&now, &beacon, &vels, None).unwrap();
+        let nav = to_beacon(&now, &beacon, &vels, None, None).unwrap();
         assert!((nav.turn.unwrap() - 45.0).abs() < 1e-6, "{nav:?}");
         assert!((nav.azimuth - 45.0).abs() < 1e-6);
         assert!(nav.climb.unwrap().abs() < 1e-6);
@@ -222,7 +255,7 @@ mod tests {
         let r = 300_000.0;
         let now = vec![z("planet", [r, 0.0, 0.0])];
         let beacon = vec![z("planet", [r + 100.0, 0.0, 0.0])];
-        let nav = to_beacon(&now, &beacon, &[], None).unwrap();
+        let nav = to_beacon(&now, &beacon, &[], None, None).unwrap();
         assert!((nav.elevation - 90.0).abs() < 1e-6);
     }
 
@@ -232,21 +265,39 @@ mod tests {
         let r = 300_000.0;
         let now = vec![z("planet", [r, 0.0, 0.0])];
         let beacon = vec![z("planet", [r, 1000.0, 0.0])];
-        let nav = to_beacon(&now, &beacon, &[], Some(0.0)).unwrap();
+        let nav = to_beacon(&now, &beacon, &[], Some(0.0), None).unwrap();
         assert!((nav.azimuth - 90.0).abs() < 1e-3, "{nav:?}");
         assert!((nav.turn.unwrap() - 90.0).abs() < 1e-3);
         assert!(nav.compass);
         // Facing 300°: the beacon at 90° is 150° to the right.
-        let nav = to_beacon(&now, &beacon, &[], Some(300.0)).unwrap();
+        let nav = to_beacon(&now, &beacon, &[], Some(300.0), None).unwrap();
         assert!((nav.turn.unwrap() - 150.0).abs() < 1e-3);
         // In the system's frame a heading means nothing.
         let sys = vec![z("SolarSystem_1", [r, 0.0, 0.0])];
-        let nav = to_beacon(&sys, &[z("SolarSystem_1", [r, 1000.0, 0.0])], &[], Some(0.0)).unwrap();
+        let nav = to_beacon(&sys, &[z("SolarSystem_1", [r, 1000.0, 0.0])], &[], Some(0.0), None).unwrap();
         assert!(nav.turn.is_none() && !nav.compass);
         // Nor at a Lagrange point, where it is frozen: the turn is from travel.
         let l2 = vec![z("OOC_Stanton3_L2", [r, 0.0, 0.0])];
         let vels = vec![("OOC_Stanton3_L2".to_string(), [0.0, 10.0, 0.0])];
-        let nav = to_beacon(&l2, &[z("OOC_Stanton3_L2", [r + 100.0, 100.0, 0.0])], &vels, Some(69.6)).unwrap();
+        let nav = to_beacon(&l2, &[z("OOC_Stanton3_L2", [r + 100.0, 100.0, 0.0])], &vels, Some(69.6), None).unwrap();
         assert!(!nav.compass && (nav.turn.unwrap() - 45.0).abs() < 1e-6, "{nav:?}");
+    }
+
+    #[test]
+    fn the_camera_gives_the_turn_and_the_radar_position() {
+        use crate::location::orient::Facing;
+        // Looking along system +y (all angles 0); the beacon 100 m east and 100 m up.
+        let now = vec![z("SolarSystem_1", [0.0, 0.0, 0.0])];
+        let beacon = vec![z("SolarSystem_1", [100.0, 0.0, 100.0])];
+        let look = |_: &str| Some(Facing::from_camdir([0.0, 0.0, 0.0]));
+        let nav = to_beacon(&now, &beacon, &[], None, Some(&look)).unwrap();
+        assert!(nav.nose);
+        let rel = nav.rel.unwrap();
+        assert!((rel[0] - 100.0).abs() < 1e-6 && rel[1].abs() < 1e-6 && (rel[2] - 100.0).abs() < 1e-6, "{rel:?}");
+        assert!((nav.turn.unwrap() - 90.0).abs() < 1e-6);
+        // Moving +y at 10 m/s: passes 50 m from it, in 40 s.
+        let vels = vec![("SolarSystem_1".to_string(), [0.0, 10.0, 0.0])];
+        let nav = to_beacon(&now, &[z("SolarSystem_1", [30.0, 400.0, 40.0])], &vels, None, Some(&look)).unwrap();
+        assert!((nav.miss.unwrap() - 50.0).abs() < 1e-6 && (nav.miss_in.unwrap() - 40.0).abs() < 1e-6, "{nav:?}");
     }
 }

@@ -15,6 +15,7 @@
 pub mod glyphs;
 pub mod nav;
 pub mod parse;
+pub mod orient;
 pub mod places;
 pub mod recorder;
 pub mod stable;
@@ -32,10 +33,18 @@ use tauri::{AppHandle, Manager};
 /// The overlay window's name.
 pub const WINDOW: &str = "beacon";
 
-/// The corner is read once a second; the telemetry's heading and speed come
-/// many times a second, so the window is refreshed in between.
+/// The corner is read once a second, and six times a second within NEAR of
+/// the beacon, where one read a second at 120 m/s was one every 130 m. The
+/// telemetry's heading and speed come many times a second, so the window is
+/// refreshed in between.
 const PERIOD: Duration = Duration::from_secs(1);
-const TICK: Duration = Duration::from_millis(250);
+const NEAR_PERIOD: Duration = Duration::from_millis(166);
+const NEAR: f64 = 1000.0;
+const TICK: Duration = Duration::from_millis(83);
+const TELEMETRY_EVERY: Duration = Duration::from_millis(250);
+/// Velocity is taken over about this much history: at six reads a second
+/// two reads are too close together for a steady direction.
+const HISTORY: f64 = 1.0;
 /// Above this the debug text's speed is quantum travel, during which the
 /// telemetry's speed freezes at what it was before the jump.
 const QUANTUM: f64 = 1000.0;
@@ -109,6 +118,9 @@ pub struct View {
     pub beacon_warning: Option<&'static str>,
     /// The last read was held back as a likely misread.
     pub held: bool,
+    /// The last read had `CamDir`: which way the player faces is known, and
+    /// on a planet the radar waits only for the planet's turn (orient.rs).
+    pub cam: bool,
     /// What the reader saw, for the details.
     pub lines: Vec<String>,
 }
@@ -122,9 +134,19 @@ struct State {
     systems: std::collections::HashMap<String, String>,
     beacon: Option<Beacon>,
     view: View,
+    /// Recent fixes' zones, for velocity over HISTORY.
+    history: std::collections::VecDeque<(Vec<Zone>, Instant)>,
+    /// Planets' centres, to turn the camera into a planet's frame.
+    planets: orient::Planets,
 }
 
 static STATE: LazyLock<Mutex<State>> = LazyLock::new(Mutex::default);
+
+fn planets_path(app: &AppHandle) -> Option<PathBuf> {
+    let dir = app.path().app_config_dir().ok()?;
+    std::fs::create_dir_all(&dir).ok()?;
+    Some(dir.join("planets.json"))
+}
 
 fn beacon_path(app: &AppHandle) -> Option<PathBuf> {
     let dir = app.path().app_config_dir().ok()?;
@@ -163,6 +185,7 @@ fn refresh(state: &mut State) {
         (None, r) => r,
     };
     state.view.here = here(state);
+    state.view.cam = state.last.as_ref().is_some_and(|(f, _)| f.cam.is_some());
     state.view.beacon = state.beacon.clone();
     state.view.beacon_elsewhere = None;
     state.view.beacon_place = state.beacon.as_ref().and_then(|b| places::name(&b.frame));
@@ -186,7 +209,11 @@ fn refresh(state: &mut State) {
         }
     }
     let target = [Zone { name: frame, pos: b.pos }];
-    state.view.nav = nav::to_beacon(&fix.zones, &target, &state.vels, flight.and_then(|f| f.heading));
+    let planets = &state.planets;
+    let look = fix.cam.map(orient::Facing::from_camdir);
+    let facing = |frame: &str| look.and_then(|f| planets.facing_in(frame, f, &fix.zones));
+    let nav = nav::to_beacon(&fix.zones, &target, &state.vels, flight.and_then(|f| f.heading), Some(&facing));
+    state.view.nav = nav;
     match &mut state.view.nav {
         None => state.view.beacon_elsewhere = Some("frame"),
         // No closing speed from the debug text yet: the game's speed, when
@@ -235,6 +262,7 @@ fn pass(app: &AppHandle) {
     }
 
     let mut record = None;
+    let mut learned = None;
     let view = {
         let mut state = STATE.lock_or_recover();
         state.view.status = status;
@@ -246,9 +274,21 @@ fn pass(app: &AppHandle) {
                 let cleaned = state.stable.clean(fix, now);
                 state.view.held = cleaned.is_none();
                 if let Some(fix) = cleaned {
-                    if let Some((before, at)) = &state.last {
-                        let dt = now.duration_since(*at).as_secs_f64();
-                        state.vels = if dt <= SPEED_GAP { nav::velocities(&before.zones, &fix.zones, dt) } else { Vec::new() };
+                    // Velocity against the read about HISTORY ago (or the
+                    // oldest there is); a long gap starts over.
+                    if state.history.back().is_some_and(|(_, at)| now.duration_since(*at).as_secs_f64() > SPEED_GAP) {
+                        state.history.clear();
+                    }
+                    while state.history.len() > 1 && now.duration_since(state.history[1].1).as_secs_f64() >= HISTORY {
+                        state.history.pop_front();
+                    }
+                    state.vels = match state.history.front() {
+                        Some((before, at)) => nav::velocities(before, &fix.zones, now.duration_since(*at).as_secs_f64()),
+                        None => Vec::new(),
+                    };
+                    state.history.push_back((fix.zones.clone(), now));
+                    if state.planets.learn(&fix.zones) {
+                        learned = Some(state.planets.centres());
                     }
                     if let (Some(sys), Some(name)) = (fix.system(), fix.system_name()) {
                         state.systems.insert(sys.name.clone(), name);
@@ -263,6 +303,12 @@ fn pass(app: &AppHandle) {
     if let Some((cap, fix, lines, ms)) = record {
         recorder::record(app, &cap, &fix, &lines, ms, view.speed, view.held);
     }
+    if let (Some(centres), Some(path)) = (learned, planets_path(app)) {
+        log::info!("location: planet centres learned: {centres:?}");
+        if let Ok(bytes) = serde_json::to_vec_pretty(&centres) {
+            let _ = crate::fs_atomic::write(&path, &bytes);
+        }
+    }
     publish(app, view);
 }
 
@@ -271,6 +317,8 @@ pub fn start(app: &AppHandle) {
     {
         let mut state = STATE.lock_or_recover();
         state.beacon = beacon_path(app).and_then(|p| crate::fs_atomic::read_json::<Beacon>(&p));
+        let centres = planets_path(app).and_then(|p| crate::fs_atomic::read_json::<std::collections::HashMap<String, [f64; 3]>>(&p));
+        state.planets = orient::Planets::load(centres.unwrap_or_default());
     }
     let open = |app: &AppHandle| app.get_webview_window(&format!("overlay-{WINDOW}")).is_some();
     let a = app.clone();
@@ -284,15 +332,19 @@ pub fn start(app: &AppHandle) {
                 places::set_game_dir(std::path::Path::new(&dir));
             }
             let mut last = Instant::now();
+            let mut shown = Instant::now();
             loop {
                 std::thread::sleep(TICK);
                 if !open(&app) {
                     continue;
                 }
-                if last.elapsed() >= PERIOD {
+                let near = STATE.lock_or_recover().view.nav.as_ref().is_some_and(|n| n.distance < NEAR);
+                if last.elapsed() >= if near { NEAR_PERIOD } else { PERIOD } {
                     last = Instant::now();
+                    shown = last;
                     pass(&app);
-                } else if telemetry::flight().is_some() {
+                } else if shown.elapsed() >= TELEMETRY_EVERY && telemetry::flight().is_some() {
+                    shown = Instant::now();
                     let view = {
                         let mut state = STATE.lock_or_recover();
                         refresh(&mut state);

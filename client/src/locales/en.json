@@ -930,9 +930,9 @@
   "gameLines": {
     "title": "Game settings for the beacon window",
     "ask": "New for the beacon window: StarBuddy can add two lines to the game's user.cfg, which the game reads as it starts. Turn on the ticked ones?",
-    "display_info": "Position text in the corner (r_DisplayInfo = 1): where the beacon window reads your position",
+    "display_info": "Position text in the corner (r_DisplayInfo = 2): where the beacon window reads your position and which way you face",
     "telemetry": "Game telemetry: your ship's heading in a planet's atmosphere, even hovering still, and the game's own speed",
-    "display_infoHint": "Adds r_DisplayInfo = 1 to user.cfg, so you need not type it in the console each time. A higher level you set yourself is kept.",
+    "display_infoHint": "Adds r_DisplayInfo = 2 to user.cfg, so you need not type it in the console each time. A higher level you set yourself is kept.",
     "telemetryHint": "Adds grpc.client.server.enabled = 1 to user.cfg. The game shares it with this computer only.",
     "restart": "The game reads user.cfg as it starts: restart the game after a change.",
     "yes": "Turn on",

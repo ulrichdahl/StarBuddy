@@ -46,6 +46,15 @@ interface Nav {
   eta: number | null;
   turn: number | null;
   climb: number | null;
+  /** `turn` from the ship's compass heading (telemetry, in an atmosphere). */
+  compass: boolean;
+  /** `turn` from where the camera looks (CamDir, r_DisplayInfo 2). */
+  nose: boolean;
+  /** The beacon in the camera's axes, metres: right, forward, up. */
+  rel: [number, number, number] | null;
+  /** On the present course: how close it passes, and in how many seconds. */
+  miss: number | null;
+  miss_in: number | null;
 }
 interface Here {
   shard: string;
@@ -73,13 +82,15 @@ interface View {
   /** Tracked, but with a doubt: `shard` (set on another shard). */
   beacon_warning: "shard" | null;
   held: boolean;
+  /** The last read had CamDir, so the radar waits only for the planet's turn. */
+  cam: boolean;
   lines: string[];
 }
 
 const STATUS: Record<string, string> = {
   off: "Screen reading is off. Switch it on in StarBuddy.",
   waiting: "Waiting for the game's picture…",
-  "no-text": "No position on screen. Type r_DisplayInfo 1 in the game console, or let StarBuddy add it under Settings › Game install.",
+  "no-text": "No position on screen. Type r_DisplayInfo 2 in the game console, or let StarBuddy add it under Settings › Game install.",
 };
 
 function distance(m: number): [string, string] {
@@ -108,7 +119,9 @@ function instruction(nav: Nav): string {
   const parts: string[] = [];
   if (Math.abs(turn) >= 150) parts.push("Turn around");
   else if (Math.abs(turn) >= 5) parts.push(`Turn ${turn > 0 ? "right" : "left"} ${Math.round(Math.abs(turn))}°`);
-  if (Math.abs(climb) >= 5 && Math.abs(turn) < 150) parts.push(`${climb > 0 ? "up" : "down"} ${Math.round(Math.abs(climb))}°`);
+  const up = nav.nose ? "pitch up" : "up";
+  const down = nav.nose ? "pitch down" : "down";
+  if (Math.abs(climb) >= 5 && Math.abs(turn) < 150) parts.push(`${climb > 0 ? up : down} ${Math.round(Math.abs(climb))}°`);
   if (parts.length === 0) return "Straight ahead";
   const text = parts.join(", ");
   return text[0].toUpperCase() + text.slice(1);
@@ -135,6 +148,100 @@ function Arrow({ nav }: { nav: Nav }) {
       <polygon points={`138,${y - 7} 138,${y + 7} 151,${y}`} className="bc-head" />
     </svg>
   );
+}
+
+/** The radar's ranges; the beacon past the range sits on the rim. */
+const SCALES = [100, 300, 1000, 2500, 5000];
+/** Auto range: the smallest that holds the beacon, stepping down only once
+ * it is well inside the smaller one, so the disc does not flick to and fro. */
+function autoRange(distance: number, now: number): number {
+  const fits = SCALES.find((r) => distance <= r) ?? SCALES[SCALES.length - 1];
+  if (fits >= now) return fits;
+  return distance <= now * 0.25 || distance <= fits * 0.8 ? fits : now;
+}
+const ARRIVED = 15;
+
+/** The rings inside each range, at round distances. */
+const RINGS: Record<number, number[]> = { 100: [50], 300: [100, 200], 1000: [500], 2500: [1000, 2000], 5000: [2500] };
+
+const metres = (m: number) => (m < 1000 ? `${m} m` : `${m / 1000} km`);
+
+/**
+ * The ship's own radar, as in the cockpit: the disc is the plane you fly in,
+ * forward (top) is where you look, and the beacon stands on a stalk above or
+ * below it. Past the range it waits on the rim at its bearing, with a
+ * chevron for above or below.
+ */
+function Radar({ rel, range, auto, onRange }: { rel: [number, number, number]; range: number; auto: boolean; onRange: () => void }) {
+  const W = 408, H = 230, cx = 204, cy = 118, rx = 180, ry = 66, lift = 78;
+  const [x0, y0, z0] = rel;
+  const flat = Math.hypot(x0, y0);
+  const dist = Math.hypot(flat, z0);
+  const inside = flat <= range;
+  const f = Math.min(flat, range) / range;
+  const a = Math.atan2(x0, y0);
+  const x = cx + Math.sin(a) * rx * f;
+  const y = cy - Math.cos(a) * ry * f;
+  const h = inside ? Math.max(-1, Math.min(1, z0 / range)) * lift : 0;
+  const here = dist < ARRIVED;
+  const up = z0 >= 0;
+  const elev = Math.round((Math.atan2(Math.abs(z0), flat) * 180) / Math.PI);
+  return (
+    <svg className={`bc-radar${here ? " bc-here" : ""}`} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Radar: the beacon around you" onClick={onRange}>
+      <title>Click to change the range: auto, 100 m, 300 m, 1 km, 2.5 km, 5 km</title>
+      <defs>
+        <radialGradient id="bc-disc" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stopColor="#3cc9f0" stopOpacity=".16" />
+          <stop offset="1" stopColor="#3cc9f0" stopOpacity=".02" />
+        </radialGradient>
+      </defs>
+      <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="url(#bc-disc)" className="bc-rim" />
+      {(RINGS[range] ?? []).map((m) => (
+        <g key={m}>
+          <ellipse cx={cx} cy={cy} rx={(rx * m) / range} ry={(ry * m) / range} className="bc-ring-in" />
+          <text x={cx + (rx * m) / range + 4} y={cy + 4} className="bc-scale">
+            {metres(m)}
+          </text>
+        </g>
+      ))}
+      <line x1={cx - rx} y1={cy} x2={cx + rx} y2={cy} className="bc-axis" />
+      <line x1={cx} y1={cy - ry} x2={cx} y2={cy + ry} className="bc-axis" />
+      <text x={cx + rx - 4} y={cy + ry - 4} textAnchor="end" className="bc-scale">
+        {auto ? `auto ${metres(range)}` : metres(range)}
+      </text>
+      <text x={cx} y={cy - ry - 8} textAnchor="middle" className="bc-fwd">NOSE</text>
+      <polygon points={`${cx},${cy - 7} ${cx + 6},${cy + 5} ${cx},${cy + 2} ${cx - 6},${cy + 5}`} className="bc-you" />
+      {inside ? (
+        <g className="bc-mark">
+          <ellipse cx={x} cy={y} rx="7" ry="2.6" className="bc-foot" />
+          <line x1={x} y1={y} x2={x} y2={y - h} className="bc-stalk" />
+          <circle cx={x} cy={y - h} r={here ? 9 : 6} />
+          {Math.abs(z0) >= 2 && (
+            <text x={x + 10} y={y - h + 4}>{`${z0 > 0 ? "+" : "−"}${Math.round(Math.abs(z0))} m`}</text>
+          )}
+        </g>
+      ) : (
+        <g className="bc-mark">
+          <polygon points={`${x - 7},${y} ${x + 7},${y} ${x},${y + (up ? -8 : 8)}`} />
+          <path d={`M${x - 7} ${y + (up ? -9 : 9)} L${x} ${y + (up ? -16 : 16)} L${x + 7} ${y + (up ? -9 : 9)}`} className="bc-chev" />
+          <text x={x + (x > cx ? -12 : 12)} y={y + (y > cy ? 18 : -14)} textAnchor={x > cx ? "end" : "start"}>
+            {`${up ? "above" : "below"} ${elev}°`}
+          </text>
+        </g>
+      )}
+    </svg>
+  );
+}
+
+/** Under the distance: the near miss on the present course, or which way it goes. */
+function course(nav: Nav): string {
+  if (nav.distance < ARRIVED) return "Within 15 m. Look around.";
+  if (nav.miss != null && nav.miss_in != null) {
+    const t = nav.miss_in < 60 ? `${Math.round(nav.miss_in)} s` : `${Math.round(nav.miss_in / 60)} min`;
+    return `On this course you pass ${Math.round(nav.miss)} m from it in ${t}`;
+  }
+  if (nav.closing != null && nav.closing < -0.5) return "Moving away";
+  return "\u00a0";
 }
 
 const fromServer = (b: ServerBeacon): Beacon => ({
@@ -273,6 +380,27 @@ export function BeaconOverlay() {
   const [draft, setDraft] = useState<{ name: string; shared: boolean } | null>(null);
   const [details, setDetails] = useState(false);
   const [managing, setManaging] = useState(false);
+  // The radar's range: auto (-1) or one of SCALES, remembered on this machine.
+  const [scale, setScale] = useState(() => {
+    try {
+      const v = localStorage.getItem("bc-range");
+      const n = v === null ? -1 : Number(v);
+      return n >= -1 && n < SCALES.length ? n : -1;
+    } catch {
+      return -1;
+    }
+  });
+  const nextScale = () =>
+    setScale((n) => {
+      const next = n + 1 >= SCALES.length ? -1 : n + 1;
+      try {
+        localStorage.setItem("bc-range", String(next));
+      } catch {
+        /* a convenience only */
+      }
+      return next;
+    });
+  const autoNow = useRef(SCALES[SCALES.length - 1]);
   const reportedShard = useRef<string | null>(null);
 
   const load = useCallback(() => {
@@ -395,7 +523,24 @@ export function BeaconOverlay() {
       eyebrow="Beacon · experimental"
       title={beacon?.name ?? "No beacon"}
       firstBox={
-        nav ? (
+        nav?.rel ? (
+          <div className="bc-radar-box">
+            <Radar
+              rel={nav.rel}
+              range={scale < 0 ? (autoNow.current = autoRange(nav.distance, autoNow.current)) : SCALES[scale]}
+              auto={scale < 0}
+              onRange={nextScale}
+            />
+            <div className="bc-readout bc-under">
+              <div className="bc-dist">
+                <span>{dist}</span>
+                <small>{unit}</small>
+              </div>
+              <div className="bc-instr">{nav.distance < ARRIVED ? "You are there" : instruction(nav)}</div>
+              <div className="bc-eta ov-dim">{course(nav)}</div>
+            </div>
+          </div>
+        ) : nav?.compass ? (
           <div className="bc-gps">
             <Arrow nav={nav} />
             <div className="bc-readout">
@@ -408,6 +553,19 @@ export function BeaconOverlay() {
                 {nav.eta != null ? `Arrive in ${duration(nav.eta)}` : nav.closing != null && nav.closing < 0 ? "Moving away" : "\u00a0"}
               </div>
             </div>
+          </div>
+        ) : nav ? (
+          <div className="bc-readout bc-under">
+            <div className="bc-dist">
+              <span>{dist}</span>
+              <small>{unit}</small>
+            </div>
+            <div className="bc-instr">
+              {view?.cam
+                ? `Learning how ${view.here?.place ?? "this planet"} turns: about a minute here`
+                : "Which way you face is unknown: r_DisplayInfo 2 shows it"}
+            </div>
+            <div className="bc-eta ov-dim">{course(nav)}</div>
           </div>
         ) : (
           <div className="ov-box">
