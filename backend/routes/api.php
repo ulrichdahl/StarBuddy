@@ -138,6 +138,8 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // Game.log event ingestion from paired desktop clients (idempotent)
     Route::post('presence', [\App\Http\Controllers\PresenceController::class, 'store'])->middleware('throttle:20,1');
+    Route::post('positions', [\App\Http\Controllers\PositionController::class, 'store'])->middleware('throttle:150,1');
+    Route::delete('positions', [\App\Http\Controllers\PositionController::class, 'destroy']);
     Route::post('ingest/events', [IngestController::class, 'store']);
 
     // Scan training is for testers only (the tester role in the home guild).

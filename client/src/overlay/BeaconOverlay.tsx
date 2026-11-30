@@ -84,7 +84,34 @@ interface View {
   held: boolean;
   /** The last read had CamDir, so the radar waits only for the planet's turn. */
   cam: boolean;
+  /** Which way you face in `here.frame`'s axes: right, forward, up. */
+  facing: [V, V, V] | null;
+  /** Up, down or dead, from the game's telemetry. */
+  life: Life | null;
   lines: string[];
+}
+
+type V = [number, number, number];
+type Life = "alive" | "downed" | "dead";
+
+/** POST /api/positions: a main-org mate in the same shard and zone. */
+interface NearMate {
+  id: number;
+  handle: string | null;
+  /** In the zone's frame, metres. */
+  pos: V;
+  life: Life | null;
+  /** Seconds since they sent it. */
+  age: number;
+}
+
+/** A mate placed on the radar. */
+interface MateMark {
+  id: number;
+  name: string;
+  /** In the camera's axes, metres: right, forward, up. */
+  rel: V;
+  life: Life | null;
 }
 
 const STATUS: Record<string, string> = {
@@ -166,28 +193,59 @@ const RINGS: Record<number, number[]> = { 100: [50], 300: [100, 200], 1000: [500
 
 const metres = (m: number) => (m < 1000 ? `${m} m` : `${m / 1000} km`);
 
+/** Where something stands on the radar: on the disc within the range, on
+ * the rim at its bearing beyond it. */
+function placeOnRadar(rel: V, range: number) {
+  const [x0, y0, z0] = rel;
+  const flat = Math.hypot(x0, y0);
+  const inside = flat <= range;
+  const f = Math.min(flat, range) / range;
+  const a = Math.atan2(x0, y0);
+  const x = RADAR.cx + Math.sin(a) * RADAR.rx * f;
+  const y = RADAR.cy - Math.cos(a) * RADAR.ry * f;
+  const h = inside ? Math.max(-1, Math.min(1, z0 / range)) * RADAR.lift : 0;
+  const elev = Math.round((Math.atan2(Math.abs(z0), flat) * 180) / Math.PI);
+  return { inside, x, y, h, up: z0 >= 0, elev, dist: Math.hypot(flat, z0) };
+}
+const RADAR = { W: 408, H: 230, cx: 204, cy: 118, rx: 180, ry: 66, lift: 78 };
+
+/** A mate: green, red and flashing while down, grey when dead. */
+function Mate({ m, range }: { m: MateMark; range: number }) {
+  const p = placeOnRadar(m.rel, range);
+  const cls = `bc-mate${m.life === "downed" ? " bc-down" : m.life === "dead" ? " bc-dead" : ""}`;
+  const label = m.name.length > 10 ? `${m.name.slice(0, 9)}…` : m.name;
+  const left = p.x > RADAR.cx;
+  return p.inside ? (
+    <g className={cls}>
+      <ellipse cx={p.x} cy={p.y} rx="5" ry="2" className="bc-foot" />
+      <line x1={p.x} y1={p.y} x2={p.x} y2={p.y - p.h} className="bc-stalk" />
+      <circle cx={p.x} cy={p.y - p.h} r={m.life === "downed" ? 6 : 4.5} />
+      <text x={p.x + (left ? -8 : 8)} y={p.y - p.h - 6} textAnchor={left ? "end" : "start"}>
+        {label}
+      </text>
+    </g>
+  ) : (
+    <g className={cls}>
+      <polygon points={`${p.x - 5},${p.y} ${p.x + 5},${p.y} ${p.x},${p.y + (p.up ? -6 : 6)}`} />
+      <text x={p.x + (left ? -8 : 8)} y={p.y + (p.y > RADAR.cy ? 16 : -10)} textAnchor={left ? "end" : "start"}>
+        {label}
+      </text>
+    </g>
+  );
+}
+
 /**
  * The ship's own radar, as in the cockpit: the disc is the plane you fly in,
  * forward (top) is where you look, and the beacon stands on a stalk above or
  * below it. Past the range it waits on the rim at its bearing, with a
- * chevron for above or below.
+ * chevron for above or below. Mates nearby stand on it too.
  */
-function Radar({ rel, range, auto, onRange }: { rel: [number, number, number]; range: number; auto: boolean; onRange: () => void }) {
-  const W = 408, H = 230, cx = 204, cy = 118, rx = 180, ry = 66, lift = 78;
-  const [x0, y0, z0] = rel;
-  const flat = Math.hypot(x0, y0);
-  const dist = Math.hypot(flat, z0);
-  const inside = flat <= range;
-  const f = Math.min(flat, range) / range;
-  const a = Math.atan2(x0, y0);
-  const x = cx + Math.sin(a) * rx * f;
-  const y = cy - Math.cos(a) * ry * f;
-  const h = inside ? Math.max(-1, Math.min(1, z0 / range)) * lift : 0;
-  const here = dist < ARRIVED;
-  const up = z0 >= 0;
-  const elev = Math.round((Math.atan2(Math.abs(z0), flat) * 180) / Math.PI);
+function Radar({ rel, mates, range, auto, onRange }: { rel: V | null; mates: MateMark[]; range: number; auto: boolean; onRange: () => void }) {
+  const { W, H, cx, cy, rx, ry } = RADAR;
+  const p = rel ? placeOnRadar(rel, range) : null;
+  const here = p != null && p.dist < ARRIVED;
   return (
-    <svg className={`bc-radar${here ? " bc-here" : ""}`} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Radar: the beacon around you" onClick={onRange}>
+    <svg className={`bc-radar${here ? " bc-here" : ""}`} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Radar: the beacon and mates around you" onClick={onRange}>
       <title>Click to change the range: auto, 100 m, 300 m, 1 km, 2.5 km, 5 km</title>
       <defs>
         <radialGradient id="bc-disc" cx="50%" cy="50%" r="50%">
@@ -211,25 +269,46 @@ function Radar({ rel, range, auto, onRange }: { rel: [number, number, number]; r
       </text>
       <text x={cx} y={cy - ry - 8} textAnchor="middle" className="bc-fwd">NOSE</text>
       <polygon points={`${cx},${cy - 7} ${cx + 6},${cy + 5} ${cx},${cy + 2} ${cx - 6},${cy + 5}`} className="bc-you" />
-      {inside ? (
+      {mates.map((m) => (
+        <Mate key={m.id} m={m} range={range} />
+      ))}
+      {rel && p && (p.inside ? (
         <g className="bc-mark">
-          <ellipse cx={x} cy={y} rx="7" ry="2.6" className="bc-foot" />
-          <line x1={x} y1={y} x2={x} y2={y - h} className="bc-stalk" />
-          <circle cx={x} cy={y - h} r={here ? 9 : 6} />
-          {Math.abs(z0) >= 2 && (
-            <text x={x + 10} y={y - h + 4}>{`${z0 > 0 ? "+" : "−"}${Math.round(Math.abs(z0))} m`}</text>
+          <ellipse cx={p.x} cy={p.y} rx="7" ry="2.6" className="bc-foot" />
+          <line x1={p.x} y1={p.y} x2={p.x} y2={p.y - p.h} className="bc-stalk" />
+          <circle cx={p.x} cy={p.y - p.h} r={here ? 9 : 6} />
+          {Math.abs(rel[2]) >= 2 && (
+            <text x={p.x + 10} y={p.y - p.h + 4}>{`${rel[2] > 0 ? "+" : "−"}${Math.round(Math.abs(rel[2]))} m`}</text>
           )}
         </g>
       ) : (
         <g className="bc-mark">
-          <polygon points={`${x - 7},${y} ${x + 7},${y} ${x},${y + (up ? -8 : 8)}`} />
-          <path d={`M${x - 7} ${y + (up ? -9 : 9)} L${x} ${y + (up ? -16 : 16)} L${x + 7} ${y + (up ? -9 : 9)}`} className="bc-chev" />
-          <text x={x + (x > cx ? -12 : 12)} y={y + (y > cy ? 18 : -14)} textAnchor={x > cx ? "end" : "start"}>
-            {`${up ? "above" : "below"} ${elev}°`}
+          <polygon points={`${p.x - 7},${p.y} ${p.x + 7},${p.y} ${p.x},${p.y + (p.up ? -8 : 8)}`} />
+          <path d={`M${p.x - 7} ${p.y + (p.up ? -9 : 9)} L${p.x} ${p.y + (p.up ? -16 : 16)} L${p.x + 7} ${p.y + (p.up ? -9 : 9)}`} className="bc-chev" />
+          <text x={p.x + (p.x > cx ? -12 : 12)} y={p.y + (p.y > cy ? 18 : -14)} textAnchor={p.x > cx ? "end" : "start"}>
+            {`${p.up ? "above" : "below"} ${p.elev}°`}
           </text>
         </g>
-      )}
+      ))}
     </svg>
+  );
+}
+
+/** Mates nearby by name and distance, the downed first. */
+function MateList({ mates }: { mates: { id: number; name: string; dist: number; life: Life | null }[] }) {
+  if (!mates.length) return null;
+  const order = (l: Life | null) => (l === "downed" ? 0 : l === "dead" ? 2 : 1);
+  return (
+    <div className="bc-mates">
+      {[...mates]
+        .sort((a, b) => order(a.life) - order(b.life) || a.dist - b.dist)
+        .map((m) => (
+          <span key={m.id} className={m.life === "downed" ? "bc-mate-down" : m.life === "dead" ? "ov-dim" : "bc-mate-up"}>
+            {m.name}
+            {m.life === "downed" ? " down" : m.life === "dead" ? " dead" : ""} · {distance(m.dist).join(" ")}
+          </span>
+        ))}
+    </div>
   );
 }
 
@@ -403,6 +482,74 @@ export function BeaconOverlay() {
   const autoNow = useRef(SCALES[SCALES.length - 1]);
   const reportedShard = useRef<string | null>(null);
 
+  // Sharing the position with org mates in the same zone, remembered on this
+  // machine. Only while on: send where we are, get theirs back; every second
+  // while one is near, every five otherwise.
+  const [share, setShare] = useState(() => {
+    try {
+      return localStorage.getItem("bc-share") === "1";
+    } catch {
+      return false;
+    }
+  });
+  const [near, setNear] = useState<{ zone: string; mates: NearMate[] }>({ zone: "", mates: [] });
+  const viewNow = useRef<View | null>(null);
+  viewNow.current = view;
+  useEffect(() => {
+    if (!share) return;
+    let live = true;
+    let timer = 0;
+    const tick = async () => {
+      const v = viewNow.current;
+      const h = v?.here;
+      let next = 5000;
+      if (h && v?.status === "ok" && (v.age ?? 99) <= 3) {
+        try {
+          const r = await invoke<{ mates: NearMate[] }>("server_api", {
+            method: "POST",
+            path: "/api/positions",
+            body: { shard: h.shard, zone: h.frame, pos: h.pos, life: v.life ?? null },
+          });
+          if (!live) return;
+          setNear({ zone: h.frame, mates: r.mates });
+          if (r.mates.length) next = 1000;
+        } catch {
+          if (live) setNear({ zone: "", mates: [] });
+        }
+      } else {
+        setNear({ zone: "", mates: [] });
+      }
+      if (live) timer = window.setTimeout(tick, next);
+    };
+    void tick();
+    return () => {
+      live = false;
+      window.clearTimeout(timer);
+      setNear({ zone: "", mates: [] });
+      invoke("server_api", { method: "DELETE", path: "/api/positions" }).catch(() => {});
+    };
+  }, [share]);
+  const toggleShare = (on: boolean) => {
+    setShare(on);
+    try {
+      localStorage.setItem("bc-share", on ? "1" : "0");
+    } catch {
+      /* a convenience only */
+    }
+  };
+
+  // A mate going down flashes the radar red.
+  const lives = useRef<Record<number, Life | null>>({});
+  const [alarm, setAlarm] = useState(0);
+  useEffect(() => {
+    let down = false;
+    for (const m of near.mates) {
+      if (m.life === "downed" && lives.current[m.id] !== "downed") down = true;
+      lives.current[m.id] = m.life;
+    }
+    if (down) setAlarm((a) => a + 1);
+  }, [near]);
+
   const load = useCallback(() => {
     invoke<{ data: ServerBeacon[] }>("server_api", { method: "GET", path: "/api/beacons" })
       .then((r) => {
@@ -439,6 +586,20 @@ export function BeaconOverlay() {
   const stale = view?.age != null && view.age > 3;
   const beacon = view?.beacon ?? null;
   const nav = view?.nav ?? null;
+  // Mates in this zone, from where they last said they were.
+  const facing = view?.facing ?? null;
+  const nearby = here && near.zone === here.frame
+    ? near.mates.map((m) => {
+        const d: V = [m.pos[0] - here.pos[0], m.pos[1] - here.pos[1], m.pos[2] - here.pos[2]];
+        const rel = facing ? (facing.map((ax) => ax[0] * d[0] + ax[1] * d[1] + ax[2] * d[2]) as V) : null;
+        return { id: m.id, name: m.handle ?? "?", life: m.life, dist: Math.hypot(...d), rel };
+      })
+    : [];
+  const marks: MateMark[] = nearby.flatMap((m) => (m.rel ? [{ id: m.id, name: m.name, rel: m.rel, life: m.life }] : []));
+  const anyDown = nearby.some((m) => m.life === "downed");
+  // Auto range: the beacon when steering to one, else the farthest mate.
+  const autoTo = nav?.rel ? nav.distance : Math.max(0, ...nearby.map((m) => m.dist));
+  const range = scale < 0 ? (autoNow.current = autoRange(autoTo, autoNow.current)) : SCALES[scale];
   const mine = (list ?? []).filter((b) => b.mine);
   const org = (list ?? []).filter((b) => !b.mine);
 
@@ -519,18 +680,14 @@ export function BeaconOverlay() {
     <OverlayWindow
       name="beacon"
       displayName="Beacon"
-      accent={nav ? (shardNote ? "ov-accent-notice" : "ov-accent-ok") : "ov-accent-none"}
+      accent={anyDown ? "ov-accent-down" : nav ? (shardNote ? "ov-accent-notice" : "ov-accent-ok") : "ov-accent-none"}
       eyebrow="Beacon · experimental"
       title={beacon?.name ?? "No beacon"}
       firstBox={
         nav?.rel ? (
-          <div className="bc-radar-box">
-            <Radar
-              rel={nav.rel}
-              range={scale < 0 ? (autoNow.current = autoRange(nav.distance, autoNow.current)) : SCALES[scale]}
-              auto={scale < 0}
-              onRange={nextScale}
-            />
+          <div key={alarm} className={`bc-radar-box${alarm ? " bc-alarm" : ""}`}>
+            <Radar rel={nav.rel} mates={marks} range={range} auto={scale < 0} onRange={nextScale} />
+            <MateList mates={nearby} />
             <div className="bc-readout bc-under">
               <div className="bc-dist">
                 <span>{dist}</span>
@@ -539,6 +696,15 @@ export function BeaconOverlay() {
               <div className="bc-instr">{nav.distance < ARRIVED ? "You are there" : instruction(nav)}</div>
               <div className="bc-eta ov-dim">{course(nav)}</div>
             </div>
+          </div>
+        ) : marks.length > 0 || (nearby.length > 0 && !nav) ? (
+          <div key={alarm} className={`bc-radar-box${alarm ? " bc-alarm" : ""}`}>
+            {marks.length > 0 ? (
+              <Radar rel={null} mates={marks} range={range} auto={scale < 0} onRange={nextScale} />
+            ) : (
+              <div className="ov-box ov-dim">Which way you face is unknown: r_DisplayInfo 2 shows it</div>
+            )}
+            <MateList mates={nearby} />
           </div>
         ) : nav?.compass ? (
           <div className="bc-gps">
@@ -588,6 +754,10 @@ export function BeaconOverlay() {
         <span>{here ? here.area : "—"}</span>
         <span className="mono">{view?.speed != null ? speed(view.speed) : ""}</span>
       </div>
+      <label className="bc-check bc-share" title="Org mates who share theirs too show on the radar while you are in the same zone. Nothing is kept.">
+        <input type="checkbox" checked={share} onChange={(e) => toggleShare(e.target.checked)} />
+        Share my position with org mates in the same zone
+      </label>
 
       {draft ? (
         <form

@@ -252,3 +252,49 @@
 .bc-under .bc-eta {
   grid-column: 1 / -1;
 }
+/* Org mates on the radar: green while up, red and flashing while down. */
+.bc-mate {
+  fill: var(--green);
+  stroke: var(--green);
+}
+.bc-mate text {
+  stroke: none;
+  font-size: 11px;
+}
+.bc-mate.bc-down {
+  fill: var(--red);
+  stroke: var(--red);
+  animation: bc-blink 0.8s steps(2, jump-none) infinite;
+}
+.bc-mate.bc-dead {
+  fill: var(--dim);
+  stroke: var(--dim);
+}
+@keyframes bc-blink {
+  from { opacity: 1; }
+  to { opacity: 0.25; }
+}
+/* A mate just went down: the radar flashes red a few times. */
+.bc-alarm {
+  border-radius: 6px;
+  animation: bc-alarm 0.5s ease-in-out 6 alternate;
+}
+@keyframes bc-alarm {
+  from { box-shadow: inset 0 0 0 1px transparent; background: transparent; }
+  to { box-shadow: inset 0 0 0 2px var(--red); background: rgba(224, 108, 108, 0.18); }
+}
+.bc-mates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.bc-mate-up { color: var(--green); }
+.bc-mate-down { color: var(--red); font-weight: 600; }
+.bc-share {
+  margin: 2px 0 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bc-mate.bc-down, .bc-alarm { animation: none; }
+}

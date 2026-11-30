@@ -121,6 +121,12 @@ pub struct View {
     /// The last read had `CamDir`: which way the player faces is known, and
     /// on a planet the radar waits only for the planet's turn (orient.rs).
     pub cam: bool,
+    /// Which way the player faces, in the axes of `here.frame`: right,
+    /// forward and up. For mates on the radar, whose positions come in that
+    /// frame (the window turns them into the camera's axes).
+    pub facing: Option<[[f64; 3]; 3]>,
+    /// Up, down or dead, from the game's telemetry: told to mates nearby.
+    pub life: Option<telemetry::Life>,
     /// What the reader saw, for the details.
     pub lines: Vec<String>,
 }
@@ -191,6 +197,15 @@ fn refresh(state: &mut State) {
     state.view.beacon_place = state.beacon.as_ref().and_then(|b| places::name(&b.frame));
     state.view.beacon_warning = None;
     state.view.nav = None;
+    state.view.life = telemetry::life();
+    state.view.facing = match (&state.last, &state.view.here) {
+        (Some((fix, _)), Some(here)) => fix
+            .cam
+            .map(orient::Facing::from_camdir)
+            .and_then(|f| state.planets.facing_in(&here.frame, f, &fix.zones))
+            .map(|f| [f.right, f.forward, f.up]),
+        _ => None,
+    };
     let (Some((fix, _)), Some(here), Some(b)) = (&state.last, &state.view.here, &state.beacon) else { return };
     let mut frame = b.frame.clone();
     if here.shard != b.shard {
