@@ -66,6 +66,23 @@ function App() {
   const debug = useDebugMode();
   const canStart = Boolean(liveDir || customDir);
 
+  // A client left running hears of a new build too: ask again every half
+  // hour (GitHub allows 60 unauthenticated calls an hour). A newer build than
+  // the one dismissed shows the banner again.
+  useEffect(() => {
+    const every = window.setInterval(() => {
+      invoke<UpdateCheck>("check_for_update")
+        .then((info) => {
+          setUpdate((old) => {
+            if (old && (old.latest !== info.latest || old.latest_dev !== info.latest_dev)) setUpdateDismissed(false);
+            return info;
+          });
+        })
+        .catch(() => {});
+    }, 30 * 60_000);
+    return () => window.clearInterval(every);
+  }, []);
+
   useEffect(() => {
     // Errors (offline, rate-limited, odd tag) mean "no update info", never an update.
     invoke<UpdateCheck>("check_for_update").then(setUpdate).catch(() => {});
