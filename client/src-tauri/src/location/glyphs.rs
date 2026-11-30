@@ -290,7 +290,10 @@ impl Ink {
         }
         let text: String = chars.iter().collect();
         let lead = text.len() - text.trim_start().len();
-        let zone_line = text.trim_start().get(..5).is_some_and(|z| z.chars().zip("Zone:".chars()).filter(|(a, b)| a == b).count() >= 4);
+        // `Zone:` mostly read, or (a streak of light across the label,
+        // `Zonc.-`) a `Pos:` and a length at the end, which no other line has.
+        let zone_line = text.trim_start().get(..5).is_some_and(|z| z.chars().zip("Zone:".chars()).filter(|(a, b)| a == b).count() >= 4)
+            || (text.trim_start().starts_with('Z') && text.contains(" Pos: ") && text.trim_end().ends_with('m'));
         if zone_line {
             // `Pos:`, or on snow `Pgs:` / `P0s:`: a P and a colon three on.
             let at = text[lead..].rfind("Pos:").or_else(|| {
@@ -300,7 +303,7 @@ impl Ink {
             if let Some(at) = at {
                 // A line of this shape says `Zone: <name> Pos: <x> <y> <z>`;
                 // the name is letters, digits, `_` and `-`, the rest numbers.
-                for (i, ch) in "Zone:".chars().enumerate() {
+                for (i, ch) in "Zone: ".chars().enumerate() {
                     chars[lead + i] = ch;
                 }
                 for (i, ch) in "Pos:".chars().enumerate() {
@@ -333,6 +336,13 @@ impl Ink {
                     chars[lead + i] = ch;
                 }
                 read(&cells, &|c: char| c.is_ascii_digit() || c == '-', colon + 1, fov, &mut chars);
+                // A minus stands only before a digit: a streak of light
+                // across the gaps reads `-134---0--151`.
+                for i in colon + 1..fov {
+                    if chars[i] == '-' && !chars.get(i + 1).is_some_and(|c| c.is_ascii_digit()) {
+                        chars[i] = ' ';
+                    }
+                }
             }
         }
         chars.into_iter().collect::<String>().trim().to_string()

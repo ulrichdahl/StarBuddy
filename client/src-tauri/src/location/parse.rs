@@ -122,7 +122,9 @@ static ZONE: LazyLock<Regex> = LazyLock::new(|| {
 static LOCATION: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"location\s*:\s*(.+)$").unwrap());
 static SERVER: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(pub-[a-z0-9-]+?-game-\d+)").unwrap());
 /// `CamDir: -150 -68   87 FOV: 62 …`; the reader has no `D` and gives `O` or `0`.
-static CAMDIR: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"Cam\S{1,3}:\s*(-?\d{1,3})\s+(-?\d{1,2})\s+(-?\d{1,3})\s+FO").unwrap());
+/// The three numbers are the last before `FOV`: junk read in front of them
+/// (a lamp at the line's left end, `CamDir:-1 -127 -23  157`) is skipped.
+static CAMDIR: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"Cam.*?(-?\d{1,3})\s+(-?\d{1,2})\s+(-?\d{1,3})\s+FO").unwrap());
 static PLANET: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^Planet\s*:\s*([A-Za-z0-9_ ]+?)(\s{2,}|\s*[(+]|$)").unwrap());
 
 /// Stanton's planets', moons' and Lagrange points' zones, as the game names
@@ -212,6 +214,8 @@ mod tests {
         ];
         let fix = super::parse(&lines);
         assert_eq!(fix.zones[0].name, "OOC_Stanton_1d_Ita");
+        assert_eq!(parse(&["CamDir:-1 -127 -23  157 FOV: 55 Focal: 2.29 FStop: 64.0".to_string()]).cam, Some([-127.0, -23.0, 157.0]));
+        assert_eq!(parse(&["CamDir: -134  -0 -151 FOV: 55 Focal: 2.29 FStop: 64.0".to_string()]).cam, Some([-134.0, 0.0, -151.0]));
         let zero = parse(&["Zone: 0OC_Stanton_3_ArcCorp Pos: -748.1525km -102.6878km -264.0859km".to_string()]);
         assert_eq!(zero.zones[0].name, "OOC_Stanton_3_ArcCorp");
         for (read, want) in [("OOC_Stanton_4_Microtecn", "OOC_Stanton_4_Microtech"), ("OOC_Stamton_I_Hurston", "OOC_Stanton_1_Hurston"), ("OOC_Stamtdn_I_Hurston", "OOC_Stanton_1_Hurston"), ("OOC_Stanton3_L1", "OOC_Stanton3_L1")] {
