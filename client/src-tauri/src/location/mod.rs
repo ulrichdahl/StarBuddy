@@ -144,6 +144,35 @@ struct State {
     history: std::collections::VecDeque<(Vec<Zone>, Instant)>,
     /// Planets' centres, to turn the camera into a planet's frame.
     planets: orient::Planets,
+    /// `SolarSystem_<n>` zones read per Game.log shard, and how often.
+    shard_systems: std::collections::HashMap<String, std::collections::HashMap<String, u32>>,
+    /// Game.log's last location: its code and the name players see.
+    log_place: Option<(String, String)>,
+}
+
+/// A `SolarSystem_<n>` read with a digit or two wrong, put right. While
+/// Game.log names the same shard, a system's zone keeps its number, so the
+/// one read most often stands (on snow `926599…` read for `926699…`).
+fn settle_system(seen: &mut std::collections::HashMap<String, u32>, zones: &mut [Zone]) {
+    for z in zones.iter_mut().filter(|z| z.name.starts_with("SolarSystem_")) {
+        let near = seen
+            .iter()
+            .filter(|(k, n)| **n >= 3 && k.len() == z.name.len() && k.chars().zip(z.name.chars()).filter(|(a, b)| a != b).count() <= 2)
+            .max_by_key(|(_, n)| **n)
+            .map(|(k, _)| k.clone());
+        let key = near.unwrap_or_else(|| z.name.clone());
+        *seen.entry(key.clone()).or_default() += 1;
+        z.name = key;
+    }
+}
+
+/// Whether the screen's location line (`Stanton1 Lorv1lle  (LZ : …)`,
+/// `RR HdR LEO`) is a misread of Game.log's location code
+/// (`Stanton1_Lorville`, `RR_HUR_LEO`): then the log's name is the place's,
+/// exact, and the screen says it is still where the player is.
+fn same_place(screen: &str, code: &str) -> bool {
+    let read = screen.split('(').next().unwrap_or("").split_whitespace().collect::<Vec<_>>().join("_");
+    !read.is_empty() && stable::distance(&read.to_ascii_lowercase(), &code.to_ascii_lowercase()) <= (code.len() / 5).max(2)
 }
 
 static STATE: LazyLock<Mutex<State>> = LazyLock::new(Mutex::default);
@@ -172,7 +201,10 @@ fn here(state: &State) -> Option<Here> {
         pos: frame.pos,
         location: fix.location.clone(),
         server: fix.server.clone(),
-        area: fix.area(place.as_deref()),
+        area: match (&state.log_place, &fix.location) {
+            (Some((code, name)), Some(screen)) if same_place(screen, code) => name.clone(),
+            _ => fix.area(place.as_deref()),
+        },
         place,
     })
 }
@@ -278,13 +310,18 @@ fn pass(app: &AppHandle) {
 
     let mut record = None;
     let mut learned = None;
+    let session = app.try_state::<crate::game_session::SessionState>().map(|s| s.current());
     let view = {
         let mut state = STATE.lock_or_recover();
         state.view.status = status;
+        state.log_place = session.as_ref().and_then(|s| s.location_code.clone().zip(s.location.clone()));
         if let Some((fix, lines, ms, cap)) = read {
             state.view.lines = lines.clone();
             record = Some((cap, fix.clone(), lines, ms));
             if !fix.zones.is_empty() {
+                let mut fix = fix;
+                let shard = session.as_ref().and_then(|s| s.shard.clone()).unwrap_or_default();
+                settle_system(state.shard_systems.entry(shard).or_default(), &mut fix.zones);
                 let now = Instant::now();
                 let cleaned = state.stable.clean(fix, now);
                 state.view.held = cleaned.is_none();
@@ -433,4 +470,37 @@ pub fn location_track(app: AppHandle, beacon: Option<Beacon>) -> Result<View, St
 #[tauri::command]
 pub async fn location_window(app: AppHandle) -> Result<bool, String> {
     crate::overlay::toggle_from_anywhere(app, WINDOW.to_string()).await
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn zone(name: &str) -> Zone {
+        Zone { name: name.into(), pos: [0.0; 3] }
+    }
+
+    #[test]
+    fn a_misread_system_number_takes_the_one_read_most() {
+        let mut seen = std::collections::HashMap::new();
+        for _ in 0..3 {
+            settle_system(&mut seen, &mut [zone("SolarSystem_926699998379")]);
+        }
+        let mut z = [zone("OOC_Stanton_2c_Yela"), zone("SolarSystem_926599998379")];
+        settle_system(&mut seen, &mut z);
+        assert_eq!(z[1].name, "SolarSystem_926699998379");
+        // Another system on the shard is its own.
+        let mut other = [zone("SolarSystem_926420131073")];
+        settle_system(&mut seen, &mut other);
+        assert_eq!(other[0].name, "SolarSystem_926420131073");
+    }
+
+    #[test]
+    fn the_screens_location_line_confirms_the_logs() {
+        assert!(same_place("Stanton1 Lorv1lle  (iZ : Stahton1 Lorv1lle(", "Stanton1_Lorville"));
+        assert!(same_place("RR HdR LEO  (LZ : RR 60R iEO)", "RR_HUR_LEO"));
+        assert!(same_place("Stanton4 xew3abbage  (LZ : Stantbn4 Mew3ahbage)", "Stanton4_NewBabbage"));
+        assert!(!same_place("Stanton3 4rea10  (LZ : Stanton3 4rea10)", "Stanton4_NewBabbage"));
+        assert!(!same_place("RR ARC L1", "RR_HUR_LEO"));
+    }
 }
