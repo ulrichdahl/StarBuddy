@@ -5,6 +5,26 @@ since the last live release inside the client instead. The live release
 workflow uses the matching section below as the GitHub release notes, and
 the client shows it under "What's new".
 
+## 1.2.0 — 2026-12-01
+
+**Find your way back to a spot, and find your mates: a beacon window with a cockpit-style radar, and org mates shown where they are and when they are down.**
+
+### New
+
+- **Beacons (experimental).** Mark a spot in the game and steer back to it with a radar like a ship's: the disc is where you look, and the beacon stands above or below it. The range follows the distance down to 100 m, or you fix it. Share beacons with your org, and manage, export and import them on the website.
+- **Org mates on the radar.** Tick a box in the beacon window and mates in the same zone show on your radar: green while up, red and flashing when they are down, with their distance listed under it.
+- **Know when a mate is down.** With the game's telemetry on, the org list shows a red "Down: needs a medic" until a medic revives them or they respawn.
+- **Places by their star map names.** The org list and the beacon window say ARC L2, Lorville or Everus Harbor, as the star map does.
+- **The client checks for updates every half hour** while it runs, not only when it starts.
+
+### Fixed
+
+- **The org list keeps itself up to date.** You no longer have to reload it to see who came online, moved or went down.
+- **Switching screen reading on from Home** opens Settings on the Screen reading tab.
+- **The debug text reads with FSR upscaling,** and against snow, clouds and bright lamps.
+- **A beacon a mate deleted is let go,** and one they rename or move is followed.
+- **Dev builds update** without a signature error.
+
 ## 1.1.0 — 2026-11-23
 
 **Getting started is easy: sign in with your browser, a short setup in the client, and a guide on the website. Solo play is welcome.**
