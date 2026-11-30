@@ -141,7 +141,7 @@ pub fn parse(lines: &[String]) -> Fix {
                 let mut name = c[1].split_whitespace().collect::<Vec<_>>().join("_").trim_matches('_').to_string();
                 // `0OC_`: a planet's zone with a zero for an O drops the
                 // planet frame, and a beacon set there lands in the system's.
-                if name.len() > 4 && name.is_char_boundary(4) && name[..4].chars().all(|c| matches!(c, 'O' | '0' | 'C' | '(' | '_')) && name[..4].ends_with("C_") {
+                if name.len() > 4 && name.is_char_boundary(4) && name[..4].chars().all(|c| matches!(c, 'O' | '0' | 'C' | '(' | '_' | '-' | '.')) && name[..4].starts_with(['O', '0']) && name[2..4].starts_with('C') {
                     name.replace_range(..4, "OOC_");
                 }
                 fix.zones.push(Zone { name, pos: [x, y, z] });

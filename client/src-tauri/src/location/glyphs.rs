@@ -100,6 +100,24 @@ impl Ink {
                     let (r, g, b) = px(xx, yy);
                     dark = dark.min(r.max(g).max(b) as i32);
                 }
+                // On snow or cloud the background is nearly as white as the
+                // text (243 against 255), and the pixels beside a shadow pass
+                // the test above: the text must stand above what lies around
+                // it, three pixels out (the median of eight, so a stroke or
+                // its shadow there does not count).
+                let mut ring = [0i32; 8];
+                for (k, (dx, dy)) in [(-3i32, -3i32), (0, -3), (3, -3), (-3, 0), (3, 0), (-3, 3), (0, 3), (3, 3)].into_iter().enumerate() {
+                    let xx = (x as i32 + dx).clamp(0, w as i32 - 1) as usize;
+                    let yy = (y as i32 + dy).clamp(0, h as i32 - 1) as usize;
+                    let (r, g, b) = px(xx, yy);
+                    ring[k] = r.min(g).min(b) as i32;
+                }
+                ring.sort_unstable();
+                // Only where most of the ring is bright: on a dark background
+                // a thick letter's own strokes would hide it.
+                if ring[3] > 170 && mn < (ring[3] + ring[4]) / 2 + 6 {
+                    continue;
+                }
                 let bright = ((mn - 110) as f32 / 120.0).min(1.0);
                 let contrast = ((mn - dark - 40) as f32 / 100.0).clamp(0.0, 1.0);
                 v[y * w + x] = bright * contrast;
@@ -274,7 +292,33 @@ impl Ink {
         let lead = text.len() - text.trim_start().len();
         let zone_line = text.trim_start().get(..5).is_some_and(|z| z.chars().zip("Zone:".chars()).filter(|(a, b)| a == b).count() >= 4);
         if zone_line {
-            if let Some(at) = text[lead..].rfind("Pos:").or_else(|| text[lead..].rfind("Pos")) {
+            // `Pos:`, or on snow `Pgs:` / `P0s:`: a P and a colon three on.
+            let at = text[lead..].rfind("Pos:").or_else(|| {
+                let t: Vec<char> = text[lead..].chars().collect();
+                (5..t.len().saturating_sub(3)).rev().find(|&i| t[i] == 'P' && t[i + 3] == ':' && (t[i + 1] == 'o' || t[i + 2] == 's'))
+            });
+            if let Some(at) = at {
+                // A line of this shape says `Zone: <name> Pos: <x> <y> <z>`;
+                // the name is letters, digits, `_` and `-`, the rest numbers.
+                for (i, ch) in "Zone:".chars().enumerate() {
+                    chars[lead + i] = ch;
+                }
+                for (i, ch) in "Pos:".chars().enumerate() {
+                    chars[lead + at + i] = ch;
+                }
+                let name = |c: char| c.is_ascii_alphanumeric() || matches!(c, '_' | '-');
+                read(&cells, &name, lead + 6, lead + at.saturating_sub(1), &mut chars);
+                // `SolarSystem_<digits>` names the shard: on snow `SglarSys_em`.
+                let start = lead + 6;
+                let solar = "SolarSystem";
+                let looks = chars.get(start..start + solar.len()).is_some_and(|w| w.iter().zip(solar.chars()).filter(|(a, b)| **a == *b).count() >= 7);
+                if looks && start + solar.len() + 1 < lead + at {
+                    for (i, ch) in solar.chars().enumerate() {
+                        chars[start + i] = ch;
+                    }
+                    chars[start + solar.len()] = '_';
+                    read(&cells, &|c: char| c.is_ascii_digit(), start + solar.len() + 1, lead + at.saturating_sub(1), &mut chars);
+                }
                 let numeric = |c: char| c.is_ascii_digit() || matches!(c, '.' | '-' | 'k' | 'm');
                 read(&cells, &numeric, lead + at + 4, cells.len(), &mut chars);
             }
