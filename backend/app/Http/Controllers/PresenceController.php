@@ -10,6 +10,11 @@ use Illuminate\Support\Facades\DB;
  * and where the player is. Sent when the game session changes and at most
  * once a minute while it runs. share=false (a client setting) removes the
  * player's presence, so mates see nothing.
+ *
+ * place, zone and life come only when the client can tell: place and zone
+ * while its beacon window reads the screen (`ARC L2`, `Area18`; the zone is
+ * the game's own name for the frame), life (alive, downed, dead) with the
+ * game's telemetry on. No coordinates.
  */
 class PresenceController extends Controller
 {
@@ -27,6 +32,9 @@ class PresenceController extends Controller
             'location_code' => ['nullable', 'string', 'max:128'],
             'location' => ['nullable', 'string', 'max:128'],
             'ship' => ['nullable', 'string', 'max:128'],
+            'place' => ['nullable', 'string', 'max:128'],
+            'zone' => ['nullable', 'string', 'max:128'],
+            'life' => ['nullable', 'string', 'in:alive,downed,dead'],
             'character' => ['nullable', 'array'],
             'character.geid' => ['nullable', 'string', 'max:32'],
             'character.name' => ['nullable', 'string', 'max:64'],
@@ -48,6 +56,9 @@ class PresenceController extends Controller
             'location_code' => $data['location_code'] ?? null,
             'location' => $data['location'] ?? null,
             'ship' => $data['ship'] ?? null,
+            'place' => $data['place'] ?? null,
+            'zone' => $data['zone'] ?? null,
+            'life' => $data['life'] ?? null,
             'character_name' => $data['character']['name'] ?? null,
             'geid' => $data['character']['geid'] ?? null,
             'account_id' => $data['character']['account_id'] ?? null,
@@ -81,6 +92,9 @@ class PresenceController extends Controller
                     'location' => $p->location,
                     'location_code' => $p->location_code,
                     'ship' => $p->ship,
+                    'place' => $p->place,
+                    'zone' => $p->zone,
+                    'life' => $p->life,
                     'character_name' => $p->character_name,
                     'updated_at' => $updated->toIso8601String(),
                 ]];

@@ -846,6 +846,8 @@
     "lastSeen": "Last seen {{when}}",
     "unknown": "No game status",
     "sameShard": "On the same shard as you",
+    "downed": "Down: needs a medic",
+    "dead": "Dead",
     "presenceNote": "Game status comes from each member's StarBuddy client. Members turn it on from Home or Settings › General."
   },
   "udi": {

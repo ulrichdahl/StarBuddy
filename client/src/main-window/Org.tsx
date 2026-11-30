@@ -24,6 +24,12 @@ interface Mate {
     location: string | null;
     location_code: string | null;
     ship: string | null;
+    /** The star map's name for where they are (`ARC L2`, `Area18`), while their beacon window reads the screen. */
+    place?: string | null;
+    /** The zone they are in, to tell who is near. */
+    zone?: string | null;
+    /** From the game's telemetry: `downed` waits for a medic. */
+    life?: "alive" | "downed" | "dead" | null;
     character_name: string | null;
     updated_at: string | null;
   } | null;
@@ -127,6 +133,7 @@ export function Org({ paired }: { paired: boolean }) {
                 const p = m.presence;
                 const you = Boolean(me.data?.handle && m.handle === me.data.handle);
                 const together = !you && p?.running && myShard && p.shard === myShard;
+                const life = p?.running ? p.life : null;
                 return (
                   <tr key={m.id} className={p?.running ? "" : "sb-row-done"}>
                     <td>
@@ -143,12 +150,20 @@ export function Org({ paired }: { paired: boolean }) {
                     </td>
                     <td>
                       <span className="sb-state">
-                        <span className={`sb-dot ${p?.running ? "" : "off"}`} />
-                        {p === null ? t("org.unknown") : p.running ? t("org.playing") : t("org.lastSeen", { when: ago(p.updated_at, i18n.language) ?? "—" })}
+                        <span className={`sb-dot ${life === "downed" || life === "dead" ? "bad" : p?.running ? "" : "off"}`} />
+                        {p === null
+                          ? t("org.unknown")
+                          : life === "downed"
+                            ? t("org.downed")
+                            : life === "dead"
+                              ? t("org.dead")
+                              : p.running
+                                ? t("org.playing")
+                                : t("org.lastSeen", { when: ago(p.updated_at, i18n.language) ?? "—" })}
                         {together && <SameShard />}
                       </span>
                     </td>
-                    <td title={p?.location_code ?? undefined}>{p?.location ?? "—"}</td>
+                    <td title={p?.location_code ?? undefined}>{(p?.running && p.place) || p?.location || "—"}</td>
                     <td>{p?.ship ?? "—"}</td>
                     <td className="mono sb-muted">
                       {p?.environment ? environmentName(p.environment) : ""} {p?.branch?.replace(/^sc-[a-z]+-/i, "") ?? ""}

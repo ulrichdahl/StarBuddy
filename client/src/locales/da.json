@@ -846,6 +846,8 @@
     "lastSeen": "Sidst set {{when}}",
     "unknown": "Ingen spilstatus",
     "sameShard": "På samme shard som dig",
+    "downed": "Nede: mangler en medic",
+    "dead": "Død",
     "presenceNote": "Spilstatus kommer fra hvert medlems StarBuddy-klient. Medlemmer slår det til på Hjem eller under Indstillinger › Generelt."
   },
   "udi": {

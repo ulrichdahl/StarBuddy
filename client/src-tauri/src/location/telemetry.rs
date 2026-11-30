@@ -8,8 +8,14 @@
 //! only inside a planet's atmosphere: 0..360, the HUD compass's number
 //! (260.1 parked at 260 on the HUD, 0.21 flying north).
 //!
+//! It also tells whether the player is down (life()), for the org mates'
+//! list (presence.rs). Tested 2026-11-30 on LIVE: shot down, health falls to 0
+//! with no DOWNED event; a medgun's revive only lifts health again; bleeding
+//! out sends ACTOR_DEAD; a respawn lifts health to full. A non-lethal takedown
+//! shows nowhere.
+//!
 //! Spoken directly over HTTP/2 with a dozen lines of protobuf reading, rather
-//! than a gRPC stack: one stream, one field.
+//! than a gRPC stack: one stream, a few fields.
 
 use crate::lock::LockExt;
 use std::sync::{LazyLock, Mutex};
@@ -32,14 +38,32 @@ pub struct Flight {
 
 static LATEST: LazyLock<Mutex<Option<(Flight, Instant)>>> = LazyLock::new(Mutex::default);
 
+/// Whether the player is up, down (waiting for a medic) or dead.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Life {
+    Alive,
+    Downed,
+    Dead,
+}
+
+static LIFE: Mutex<Option<Life>> = Mutex::new(None);
+
+/// The player's life while the stream runs; None with the telemetry off or
+/// the game not running. Kept between frames: a downed player's frames come
+/// seconds apart.
+pub fn life() -> Option<Life> {
+    *LIFE.lock_or_recover()
+}
+
 /// The ship's flight, when the game sent it in the last moments. None on
 /// foot, with the telemetry off, or the game not running.
 pub fn flight() -> Option<Flight> {
     LATEST.lock_or_recover().filter(|(_, at)| at.elapsed() < FRESH).map(|(f, _)| f)
 }
 
-/// Listen while `open()` says the beacon window is open, reconnecting while
-/// the game is not serving.
+/// Listen while `open()` says someone wants it (the beacon window is open, or
+/// presence is shared), reconnecting while the game is not serving.
 pub fn start(open: impl Fn() -> bool + Send + 'static) {
     std::thread::Builder::new()
         .name("telemetry".into())
@@ -57,6 +81,7 @@ pub fn start(open: impl Fn() -> bool + Send + 'static) {
                         Err(_) => {}
                     }
                     *LATEST.lock_or_recover() = None;
+                    *LIFE.lock_or_recover() = None;
                 }
                 std::thread::sleep(RETRY);
             }
@@ -86,6 +111,7 @@ async fn listen(open: &impl Fn() -> bool) -> Result<(), String> {
     log::info!("telemetry: connected to {ADDR}");
     let mut body = resp.into_body();
     let mut buf: Vec<u8> = Vec::new();
+    let mut asked = Instant::now();
     while let Some(chunk) = body.data().await {
         let chunk = chunk.map_err(|e| e.to_string())?;
         let _ = body.flow_control().release_capacity(chunk.len());
@@ -97,13 +123,24 @@ async fn listen(open: &impl Fn() -> bool) -> Result<(), String> {
                 break;
             }
             // Frames without a vehicle (on foot) leave the last one to go stale.
-            if let Some(f) = frame_flight(&buf[5..5 + n]) {
+            let msg = &buf[5..5 + n];
+            if let Some(f) = frame_flight(msg) {
                 *LATEST.lock_or_recover() = Some((f, Instant::now()));
+            }
+            let mut life = LIFE.lock_or_recover();
+            let next = frame_life(msg, *life);
+            if next != *life {
+                log::info!("telemetry: player {next:?}");
+                *life = next;
             }
             buf.drain(..5 + n);
         }
-        if !open() {
-            return Ok(());
+        // open() may read the settings file: once a second is plenty.
+        if asked.elapsed() >= Duration::from_secs(1) {
+            asked = Instant::now();
+            if !open() {
+                return Ok(());
+            }
         }
     }
     Ok(())
@@ -122,6 +159,36 @@ pub fn frame_flight(msg: &[u8]) -> Option<Flight> {
     let speed = f32_field(ins, 1).filter(|v| v.is_finite()).unwrap_or(0.0) as f64;
     let heading = f32_field(ins, 10).filter(|h| h.is_finite()).map(|h| h as f64);
     Some(Flight { speed, heading })
+}
+
+/// The player's life after one frame, from `prev`: actor (6) › vitals (1) ›
+/// health (1) › current (1), and events (5) › events (1) › type (1). A health
+/// gauge without a current is 0 (proto3 leaves zeros out): down, or still
+/// dead after ACTOR_DEAD (2). ACTOR_DOWNED (6) is in the schema but LIVE
+/// 4.10 does not send it; taken when it comes. Spawns (1, 5) are alive.
+pub fn frame_life(msg: &[u8], prev: Option<Life>) -> Option<Life> {
+    let mut life = prev;
+    let health = [6, 1, 1].iter().try_fold(msg, |m, &n| bytes_field(m, n));
+    if let Some(gauge) = health {
+        let current = f32_field(gauge, 1).filter(|v| v.is_finite()).unwrap_or(0.0);
+        life = Some(if current > 0.0 {
+            Life::Alive
+        } else if prev == Some(Life::Dead) {
+            Life::Dead
+        } else {
+            Life::Downed
+        });
+    }
+    for event in bytes_field(msg, 5).into_iter().flat_map(|e| fields(e).filter(|(f, w, _)| *f == 1 && *w == 2)) {
+        let kind = fields(event.2).find(|(f, w, _)| *f == 1 && *w == 0).and_then(|(_, _, v)| varint(v, &mut 0));
+        match kind {
+            Some(2) => life = Some(Life::Dead),
+            Some(6) => life = Some(Life::Downed),
+            Some(1 | 5) => life = Some(Life::Alive),
+            _ => {}
+        }
+    }
+    life
 }
 
 fn varint(b: &[u8], i: &mut usize) -> Option<u64> {
@@ -206,5 +273,34 @@ mod tests {
         assert_eq!(frame_flight(&frame(&f32(1, 145.0))).unwrap().heading, None);
         // On foot: no vehicle at all.
         assert_eq!(frame_flight(&len(6, &[])), None);
+    }
+
+    fn health(current: Option<f32>) -> Vec<u8> {
+        let gauge = [current.map(|c| f32(1, c)).unwrap_or_default(), f32(2, 100.0)].concat();
+        len(6, &len(1, &len(1, &gauge)))
+    }
+    fn event(kind: u8) -> Vec<u8> {
+        len(5, &len(1, &[0x08, kind]))
+    }
+
+    #[test]
+    fn health_at_zero_is_down_and_back_up_is_alive() {
+        assert_eq!(frame_life(&health(Some(100.0)), None), Some(Life::Alive));
+        // Shot down: the current is left out.
+        assert_eq!(frame_life(&health(None), Some(Life::Alive)), Some(Life::Downed));
+        // A medgun's revive.
+        assert_eq!(frame_life(&health(Some(47.0)), Some(Life::Downed)), Some(Life::Alive));
+        // A frame without the actor changes nothing.
+        assert_eq!(frame_life(&len(3, &[]), Some(Life::Downed)), Some(Life::Downed));
+    }
+
+    #[test]
+    fn bleeding_out_is_dead_until_the_respawn() {
+        let dead = [health(None), event(2)].concat();
+        assert_eq!(frame_life(&dead, Some(Life::Downed)), Some(Life::Dead));
+        assert_eq!(frame_life(&health(None), Some(Life::Dead)), Some(Life::Dead));
+        assert_eq!(frame_life(&health(Some(100.0)), Some(Life::Dead)), Some(Life::Alive));
+        // Other events (entering a seat) change nothing.
+        assert_eq!(frame_life(&event(3), Some(Life::Alive)), Some(Life::Alive));
     }
 }

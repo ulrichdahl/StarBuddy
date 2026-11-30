@@ -322,7 +322,8 @@ pub fn start(app: &AppHandle) {
     }
     let open = |app: &AppHandle| app.get_webview_window(&format!("overlay-{WINDOW}")).is_some();
     let a = app.clone();
-    telemetry::start(move || open(&a));
+    // Presence tells mates when the player is down (telemetry::life).
+    telemetry::start(move || open(&a) || crate::prefs::load_client_prefs(&a).share_presence);
     let app = app.clone();
     std::thread::Builder::new()
         .name("location".into())
@@ -355,6 +356,20 @@ pub fn start(app: &AppHandle) {
             }
         })
         .ok();
+}
+
+/// Where the player is, while the window reads the screen: the beacon
+/// window's short name for it (`ARC L2` in space, `Area18` or a station
+/// inside one) and the zone it is in (`OOC_Stanton_3_ArcCorp`,
+/// `SolarSystem_…`), which says two players are near enough to share more.
+/// None once the last read is older than a minute.
+pub fn place() -> Option<(String, String)> {
+    let state = STATE.lock_or_recover();
+    let (_, at) = state.last.as_ref()?;
+    if at.elapsed() > Duration::from_secs(60) {
+        return None;
+    }
+    here(&state).map(|h| (h.area, h.frame))
 }
 
 /// The "beacon" hotkey: the window saves one where the player is, with the

@@ -9,7 +9,7 @@ The client's pages show the same data as the website, so you can look things up 
 - **Gathering:** your shopping list for the pinned craft targets. Post it to Discord from here. See [Gathering](gathering).
 - **Refinery:** your refinery orders with the time left. `Collect` an order that is ready and say where it went. See [Refinery](refinery).
 - **My stash:** your items, and the items the org shares.
-- **Org:** your main org's members, who is playing now, where and in which ship. Only members who share their game status show it.
+- **Org:** your main org's members, who is playing now, where and in which ship. Only members who share their game status show it. With their beacon window open, the place is the star map's name (`ARC L2`, then the station once inside). With the game's telemetry on, a member who is shot down shows a red dot and "Down: needs a medic", until a medic revives them or they respawn.
 - **Tools:** your org's website pages, community tools (UEX, Regolith, Erkul, the wiki, Cornerstone, SC Trade Tools) and your own links. Also where UnitedDanes StarLabels and StarConfig are installed. See [StarLabels and StarConfig](starlabels).
 
 ![Org in the client](screens/client-org.jpg)
