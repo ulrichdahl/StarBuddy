@@ -3,7 +3,6 @@ import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { useTranslation } from "react-i18next";
 import { asSeverity, localTime, onRsiStatus, type RsiStatusUpdate } from "../status";
-import type { Section } from "./Shell";
 import { TRACKER_HOOKS, TRACKER_KINDS, type TrackerKind } from "../overlay/trackers";
 import { kindLabel, type HotkeyInfo, type Reading } from "./types";
 import type { Watcher } from "./WatcherPanel";
@@ -89,7 +88,7 @@ function WatcherCard({ watcher, canStart }: { watcher: Watcher; canStart: boolea
 }
 
 /** Screen reading: whether the game's window is being read, and the switch. */
-function ReadingCard({ onSection }: { onSection: (s: Section) => void }) {
+function ReadingCard({ onReadingSettings }: { onReadingSettings: () => void }) {
   const { t } = useTranslation();
   const [reading, setReading] = useState<Reading | null>(null);
   const [busy, setBusy] = useState(false);
@@ -103,7 +102,7 @@ function ReadingCard({ onSection }: { onSection: (s: Section) => void }) {
   const toggle = async () => {
     if (!reading) return;
     if (!reading.on && reading.picks_from_list) {
-      onSection("settings");
+      onReadingSettings();
       return;
     }
     setBusy(true);
@@ -384,13 +383,22 @@ function OverlaysCard() {
  * whether org mates see the player's game status, and the overlay windows to
  * pin over the game.
  */
-export function Home({ watcher, canStart, onSection }: { watcher: Watcher; canStart: boolean; onSection: (s: Section) => void }) {
+export function Home({
+  watcher,
+  canStart,
+  onReadingSettings,
+}: {
+  watcher: Watcher;
+  canStart: boolean;
+  /** Settings, opened on its Screen reading tab. */
+  onReadingSettings: () => void;
+}) {
   return (
     <div className="sb-home">
       <div className="sb-status4">
         <ServersCard />
         <WatcherCard watcher={watcher} canStart={canStart} />
-        <ReadingCard onSection={onSection} />
+        <ReadingCard onReadingSettings={onReadingSettings} />
         <PresenceCard />
       </div>
       <div className="sb-cols sb-home-body">

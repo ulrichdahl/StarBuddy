@@ -153,7 +153,14 @@ function App() {
         <IncidentBanner />
         <UpdateBanner update={update} dismissed={updateDismissed} onDismiss={() => setUpdateDismissed(true)} />
         <TelemetryBanner />
-        <Home watcher={watcher} canStart={canStart} onSection={setSection} />
+        <Home
+          watcher={watcher}
+          canStart={canStart}
+          onReadingSettings={() => {
+            setSettingsTab("reading");
+            setSection("settings");
+          }}
+        />
         <Footer part="credits" update={update} onUpdate={onUpdate} />
       </>
     );
