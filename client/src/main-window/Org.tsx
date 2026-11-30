@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { serverApi } from "./api";
 import { useServerList } from "./pageParts";
@@ -67,6 +67,14 @@ export function Org({ paired }: { paired: boolean }) {
   const session = useGameSession();
   const me = useServerList<Me>(paired, "/api/me", {});
   const mates = useServerList<Mate[]>(paired, "/api/org/mates", {});
+  // Mates' clients report within seconds (a down, a new place): ask again
+  // while the page is open.
+  const reloadMates = mates.reload;
+  useEffect(() => {
+    if (!paired) return;
+    const timer = window.setInterval(reloadMates, 10_000);
+    return () => window.clearInterval(timer);
+  }, [paired, reloadMates]);
   const [error, setError] = useState<string | null>(null);
 
   const setMain = async (orgId: number) => {
