@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\DB;
 class PositionController extends Controller
 {
     /** A position older than this is not shown. */
-    public const FRESH_SECONDS = 10;
+    public const FRESH_SECONDS = 20;
 
     public function store(Request $request)
     {

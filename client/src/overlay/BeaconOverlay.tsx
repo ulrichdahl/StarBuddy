@@ -187,6 +187,8 @@ function autoRange(distance: number, now: number): number {
   return distance <= now * 0.25 || distance <= fits * 0.8 ? fits : now;
 }
 const ARRIVED = 15;
+/** How long a mate stays on the radar after the server last sent them, ms. */
+const MATE_HOLD = 15_000;
 
 /** The rings inside each range, at round distances. */
 const RINGS: Record<number, number[]> = { 100: [50], 300: [100, 200], 1000: [500], 2500: [1000, 2000], 5000: [2500] };
@@ -496,6 +498,7 @@ export function BeaconOverlay() {
   });
   const [near, setNear] = useState<{ zone: string; mates: NearMate[] }>({ zone: "", mates: [] });
   const viewNow = useRef<View | null>(null);
+  const seen = useRef(new Map<number, { mate: NearMate; zone: string; at: number }>());
   viewNow.current = view;
   useEffect(() => {
     if (!share) return;
@@ -505,21 +508,27 @@ export function BeaconOverlay() {
       const v = viewNow.current;
       const h = v?.here;
       let next = 5000;
-      if (h && v?.status === "ok" && (v.age ?? 99) <= 3) {
+      // The last good position, while it is under ten seconds old: one
+      // misread or held read must not take us off our mates' radar.
+      if (h && (v?.age ?? 99) <= 10) {
         try {
           const r = await invoke<{ mates: NearMate[] }>("server_api", {
             method: "POST",
             path: "/api/positions",
-            body: { shard: h.shard, zone: h.frame, pos: h.pos, life: v.life ?? null },
+            body: { shard: h.shard, zone: h.frame, pos: h.pos, life: v?.life ?? null },
           });
           if (!live) return;
-          setNear({ zone: h.frame, mates: r.mates });
-          if (r.mates.length) next = 1000;
+          // A mate stays for a while after the last answer that had them:
+          // their own reads drop out now and then too.
+          const at = Date.now();
+          for (const m of r.mates) seen.current.set(m.id, { mate: m, zone: h.frame, at });
+          for (const [id, s] of seen.current) if (at - s.at > MATE_HOLD || s.zone !== h.frame) seen.current.delete(id);
+          const mates = [...seen.current.values()].map((s) => s.mate);
+          setNear({ zone: h.frame, mates });
+          if (mates.length) next = 1000;
         } catch {
-          if (live) setNear({ zone: "", mates: [] });
+          /* offline a moment: keep what we have */
         }
-      } else {
-        setNear({ zone: "", mates: [] });
       }
       if (live) timer = window.setTimeout(tick, next);
     };
@@ -527,6 +536,7 @@ export function BeaconOverlay() {
     return () => {
       live = false;
       window.clearTimeout(timer);
+      seen.current.clear();
       setNear({ zone: "", mates: [] });
       invoke("server_api", { method: "DELETE", path: "/api/positions" }).catch(() => {});
     };

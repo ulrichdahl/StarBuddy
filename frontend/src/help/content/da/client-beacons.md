@@ -33,7 +33,7 @@ En beacon på en planet eller måne drejer med den, så en beacon ved en landing
 
 Sæt flueben ved **Share my position with org mates in the same zone** i navigationsvinduet. Kammerater i din hoved-org, der også har sat det, vises på radaren, mens I er på samme shard og i samme zone (samme planet, måne, Lagrange-punkt eller stykke rum): grønne, mens de er oppe, røde og blinkende, mens de er nede, grå, når de er døde. Når en kammerat går ned, blinker radaren rødt, og navnet står øverst på listen under den med afstanden. Radaren viser kammerater, også uden en beacon.
 
-Nede kræver, at spillets telemetri er slået til (se nedenfor) hos den, der er nede. Positioner går kun gennem hjemmesiden, mens fluebenet er sat, hvert sekund, mens en kammerat er tæt på, ellers hvert femte sekund, og gemmes i ti sekunder: ingen historik.
+Nede kræver, at spillets telemetri er slået til (se nedenfor) hos den, der er nede. Positioner går kun gennem hjemmesiden, mens fluebenet er sat, hvert sekund, mens en kammerat er tæt på, ellers hvert femte sekund, og gemmes i tyve sekunder: ingen historik.
 
 ## Administrér dine beacons
 

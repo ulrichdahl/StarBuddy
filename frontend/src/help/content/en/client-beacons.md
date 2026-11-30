@@ -33,7 +33,7 @@ A beacon on a planet or moon turns with it, so a beacon at a landing zone stays 
 
 Tick **Share my position with org mates in the same zone** in the beacon window. Mates in your main org who have ticked it too show on the radar while you are on the same shard and in the same zone (the same planet, moon, Lagrange point or patch of space): green while they are up, red and flashing while they are down, grey when dead. When a mate goes down the radar flashes red, and their name tops the list under it, with the distance. The radar shows mates even without a beacon.
 
-Down needs the game's telemetry on (see below) for the mate who is down. Positions go through the website only while the box is ticked, every second while a mate is near and every five seconds otherwise, and are kept for ten seconds: no history.
+Down needs the game's telemetry on (see below) for the mate who is down. Positions go through the website only while the box is ticked, every second while a mate is near and every five seconds otherwise, and are kept for twenty seconds: no history.
 
 ## Manage your beacons
 

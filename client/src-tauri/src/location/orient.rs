@@ -160,9 +160,14 @@ pub fn turns(name: &str) -> bool {
     name.starts_with("OOC_") && !super::places::is_lagrange(&name.replace('_', " "))
 }
 
-/// Every planet's centre as learned so far.
+/// A planet's turn found in one read stands this long for reads that miss the
+/// system's line (a digit misread on a bright wall): ArcCorp turns about a
+/// third of a degree in it.
+const HOLD: std::time::Duration = std::time::Duration::from_secs(10);
+
+/// Every planet's centre as learned so far, and each one's last known turn.
 #[derive(Default)]
-pub struct Planets(pub HashMap<String, Planet>);
+pub struct Planets(pub HashMap<String, Planet>, std::cell::RefCell<HashMap<String, (f64, std::time::Instant)>>);
 
 impl Planets {
     /// Learn from one read: its planet frame and the system's.
@@ -182,9 +187,22 @@ impl Planets {
         if !turns(frame) {
             return Some(facing);
         }
-        let sys = zones.iter().find(|z| z.name.starts_with("SolarSystem"))?;
         let planet = zones.iter().find(|z| z.name == frame)?;
-        let theta = self.0.get(frame)?.theta(sys.pos, planet.pos)?;
+        let known = self.0.get(frame)?;
+        let now = zones.iter().find(|z| z.name.starts_with("SolarSystem")).and_then(|sys| known.theta(sys.pos, planet.pos));
+        let theta = match now {
+            Some(t) => {
+                self.1.borrow_mut().insert(frame.to_string(), (t, std::time::Instant::now()));
+                t
+            }
+            None => {
+                let (t, at) = *self.1.borrow().get(frame)?;
+                if at.elapsed() > HOLD {
+                    return None;
+                }
+                t
+            }
+        };
         Some(facing.turned(theta))
     }
 
@@ -193,7 +211,7 @@ impl Planets {
     }
 
     pub fn load(centres: HashMap<String, V>) -> Planets {
-        Planets(centres.into_iter().map(|(k, c)| (k, Planet { centre: Some(c), samples: Vec::new() })).collect())
+        Planets(centres.into_iter().map(|(k, c)| (k, Planet { centre: Some(c), samples: Vec::new() })).collect(), Default::default())
     }
 }
 
