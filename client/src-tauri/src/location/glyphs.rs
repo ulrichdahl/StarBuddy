@@ -29,12 +29,37 @@ pub const CORNER_W: f32 = 700.0;
 pub const CORNER_H: f32 = 340.0;
 
 /// Stored glyph shapes: font → character → cell.
+///
+/// A font can have variants, `A~sharp`: the same font as another game draws
+/// it. With FSR upscaling (and its sharpening) the text comes out heavier,
+/// with a dark rim and a dotted zero, and reads badly against the plain
+/// shapes (Simon's 5120×1440 at FSR 66%, 2026-11-30). Each line is read with
+/// whichever of its font's sets fits it best.
 #[derive(Serialize, Deserialize, Default, Clone)]
 pub struct Templates(pub BTreeMap<String, BTreeMap<String, Vec<f32>>>);
 
 impl Templates {
     pub fn builtin() -> Templates {
-        serde_json::from_str(include_str!("glyphs.json")).unwrap_or_default()
+        serde_json::from_str::<Templates>(include_str!("glyphs.json")).unwrap_or_default().complete()
+    }
+
+    /// Variants take the characters they were never shown from their font.
+    pub fn complete(mut self) -> Templates {
+        let variants: Vec<String> = self.0.keys().filter(|k| k.contains('~')).cloned().collect();
+        for v in variants {
+            let base = v.split('~').next().unwrap_or_default().to_string();
+            let Some(base) = self.0.get(&base).cloned() else { continue };
+            let set = self.0.entry(v).or_default();
+            for (ch, cell) in base {
+                set.entry(ch).or_insert(cell);
+            }
+        }
+        self
+    }
+
+    /// The sets `font` can be read with: its own and its variants.
+    fn sets<'a>(&'a self, font: &'a str) -> impl Iterator<Item = &'a BTreeMap<String, Vec<f32>>> + 'a {
+        self.0.iter().filter(move |(k, _)| k.as_str() == font || k.split_once('~').is_some_and(|(b, _)| b == font)).map(|(_, v)| v)
     }
 }
 
@@ -209,12 +234,18 @@ impl Ink {
     /// unit or a gap can stand, so a bright background cannot make `5` an `S`.
     pub fn read_line(&self, top: f32, templates: &Templates) -> String {
         let (font, pitch, right) = self.fit(top);
-        let Some(set) = templates.0.get(font) else { return String::new() };
         let line = |gap: usize| -> Vec<Option<[f32; CELL]>> { self.cells(top, pitch, right, gap).into_iter().rev().map(|(_, c)| c).collect() };
+        let dist = |t: &[f32], c: &[f32; CELL]| t.iter().zip(c.iter()).map(|(a, b)| (a - b) * (a - b)).sum::<f32>();
+        // The set whose shapes lie closest to this line's.
+        let first = line(3);
+        let fit = |set: &BTreeMap<String, Vec<f32>>| -> f32 {
+            first.iter().flatten().map(|c| set.values().map(|t| dist(t, c)).fold(f32::INFINITY, f32::min)).sum()
+        };
+        let Some(set) = templates.sets(font).min_by(|a, b| fit(a).total_cmp(&fit(b))) else { return String::new() };
         let best = |c: &[f32; CELL], allowed: &dyn Fn(char) -> bool| {
             set.iter()
                 .filter_map(|(ch, t)| ch.chars().next().filter(|c| allowed(*c)).map(|ch| (ch, t)))
-                .map(|(ch, t)| (ch, t.iter().zip(c.iter()).map(|(a, b)| (a - b) * (a - b)).sum::<f32>()))
+                .map(|(ch, t)| (ch, dist(t, c)))
                 .min_by(|a, b| a.1.total_cmp(&b.1))
                 .map(|(ch, _)| ch)
                 .unwrap_or('?')
@@ -228,7 +259,7 @@ impl Ink {
                 };
             }
         };
-        let mut cells = line(3);
+        let mut cells = first.clone();
         let mut chars = vec![' '; cells.len()];
         read(&cells, &|_| true, 0, cells.len(), &mut chars);
         // `CamDir: %3d %3d %4d FOV: …` (r_DisplayInfo 2) pads its numbers:

@@ -138,7 +138,12 @@ pub fn parse(lines: &[String]) -> Fix {
             let pos = (metres(&c[2], &c[3]), metres(&c[4], &c[5]), metres(&c[6], &c[7]));
             if let (Some(x), Some(y), Some(z)) = pos {
                 // The reader sees `_` as a gap.
-                let name = c[1].split_whitespace().collect::<Vec<_>>().join("_").trim_matches('_').to_string();
+                let mut name = c[1].split_whitespace().collect::<Vec<_>>().join("_").trim_matches('_').to_string();
+                // `0OC_`: a planet's zone with a zero for an O drops the
+                // planet frame, and a beacon set there lands in the system's.
+                if name.len() > 4 && name.is_char_boundary(4) && name[..4].chars().all(|c| matches!(c, 'O' | '0' | 'C' | '(' | '_')) && name[..4].ends_with("C_") {
+                    name.replace_range(..4, "OOC_");
+                }
                 fix.zones.push(Zone { name, pos: [x, y, z] });
             }
         } else if let Some(c) = LOCATION.captures(line) {
@@ -171,6 +176,8 @@ mod tests {
         ];
         let fix = super::parse(&lines);
         assert_eq!(fix.zones[0].name, "OOC_Stanton_1d_Ita");
+        let zero = parse(&["Zone: 0OC_Stanton_3_ArcCorp Pos: -748.1525km -102.6878km -264.0859km".to_string()]);
+        assert_eq!(zero.zones[0].name, "OOC_Stanton_3_ArcCorp");
         let p = fix.zones[1].pos;
         assert!((p[0] - 12829972509.6).abs() < 0.01 && (p[1] - 115376243.1).abs() < 0.01 && p[2] == -84.87);
     }

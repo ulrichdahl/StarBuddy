@@ -22,7 +22,8 @@ fn templates() -> glyphs::Templates {
     std::env::var("GLYPHS")
         .ok()
         .and_then(|p| std::fs::read_to_string(p).ok())
-        .and_then(|s| serde_json::from_str(&s).ok())
+        .and_then(|s| serde_json::from_str::<glyphs::Templates>(&s).ok())
+        .map(glyphs::Templates::complete)
         .unwrap_or_else(glyphs::Templates::builtin)
 }
 
