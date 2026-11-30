@@ -16,7 +16,7 @@ Tryk `Set beacon here` i navigationsvinduet (vinduet er kun på engelsk endnu). 
 
 ## Styr mod en beacon
 
-Vælg en beacon på listen: dine egne og dem, dine org-kammerater deler. Vinduet viser en radar som den i et skibs cockpit:
+Vælg en beacon på listen: dine egne og dem, dine org-kammerater deler. Listen følger hjemmesiden inden for 15 sekunder: omdøber eller flytter en kammerat en beacon, du styrer mod, følger vinduet med; sletter de den eller holder op med at dele den, slipper vinduet den og siger det. Vinduet viser en radar som den i et skibs cockpit:
 
 - skiven er det plan, du flyver i, og dens top er der, hvor du kigger: næsen, når du sidder i et skib, den vej du vender til fods;
 - beaconen står på en stilk over eller under skiven med, hvor mange meter op eller ned den er;

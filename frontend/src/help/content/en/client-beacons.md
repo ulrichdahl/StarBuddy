@@ -16,7 +16,7 @@ Press `Set beacon here` in the location window. It suggests a name from the plac
 
 ## Steer to a beacon
 
-Choose a beacon from the list: your own, and the ones your org mates share. The window shows a radar like the one in a ship's cockpit:
+Choose a beacon from the list: your own, and the ones your org mates share. The list follows the website within 15 seconds: when a mate renames or moves a beacon you steer to, the window follows; when they delete it or stop sharing it, the window lets it go and says so. The window shows a radar like the one in a ship's cockpit:
 
 - the disc is the plane you fly in, and its top is where you look: your nose in a seat, where you face on foot;
 - the beacon stands on a stalk above or below the disc, with how many metres up or down;

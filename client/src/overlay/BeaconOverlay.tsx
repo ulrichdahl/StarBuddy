@@ -579,7 +579,8 @@ export function BeaconOverlay() {
       // The "set beacon" hotkey: save at once, with the default name.
       listen("location-set-request", () => setRequest((n) => n + 1)),
     ];
-    const every = window.setInterval(load, 60_000);
+    // Often enough that a mate's new, changed or deleted beacon shows soon.
+    const every = window.setInterval(load, 15_000);
     return () => {
       window.clearInterval(every);
       subs.forEach((s) => void s.then((un) => un()).catch(() => {}));
@@ -617,10 +618,33 @@ export function BeaconOverlay() {
 
   const track = (b: Beacon | null) => {
     setError(null);
+    setGone(null);
     invoke<View>("location_track", { beacon: b })
       .then(setView)
       .catch((e) => setError(String(e)));
   };
+
+  // The tracked beacon as the website has it now: gone when its owner deleted
+  // it (or stopped sharing it), the new name or place when they changed it.
+  const [gone, setGone] = useState<string | null>(null);
+  useEffect(() => {
+    if (!list || beacon?.id == null) return;
+    const now = list.find((b) => b.id === beacon.id);
+    if (!now) {
+      const name = beacon.name;
+      invoke<View>("location_track", { beacon: null })
+        .then((v) => {
+          setView(v);
+          setGone(`"${name}" was deleted by its owner, or is no longer shared.`);
+        })
+        .catch(() => {});
+      return;
+    }
+    const fresh = fromServer(now);
+    if (fresh.name !== beacon.name || fresh.frame !== beacon.frame || fresh.pos.some((v, i) => v !== beacon.pos[i])) {
+      invoke<View>("location_track", { beacon: fresh }).then(setView).catch(() => {});
+    }
+  }, [list, beacon]);
 
   const save = useCallback(
     async (name: string, shared: boolean) => {
@@ -828,6 +852,7 @@ export function BeaconOverlay() {
           </button>
         </div>
       )}
+      {gone && <p className="ov-p ov-warn">{gone}</p>}
       {offline && <p className="ov-p ov-dim">Not connected to the website: only beacons set here can be used.</p>}
       {error && <p className="ov-p ov-err">{error}</p>}
 
