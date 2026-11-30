@@ -125,6 +125,39 @@ static SERVER: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(pub-[a-z0-9-]+?-
 static CAMDIR: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"Cam\S{1,3}:\s*(-?\d{1,3})\s+(-?\d{1,2})\s+(-?\d{1,3})\s+FO").unwrap());
 static PLANET: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^Planet\s*:\s*([A-Za-z0-9_ ]+?)(\s{2,}|\s*[(+]|$)").unwrap());
 
+/// Stanton's planets', moons' and Lagrange points' zones, as the game names
+/// them. One wrong letter in a zone's name (`Microtecn`, `Stamton_I`) would
+/// put a player in a zone of their own, apart from their beacons and mates.
+static KNOWN_ZONES: LazyLock<Vec<String>> = LazyLock::new(|| {
+    let mut v: Vec<String> = [
+        "1_Hurston", "1a_Arial", "1b_Aberdeen", "1c_Magda", "1d_Ita", "2_Crusader", "2a_Cellin", "2b_Daymar", "2c_Yela", "3_ArcCorp",
+        "3a_Lyria", "3b_Wala", "4_Microtech", "4a_Calliope", "4b_Clio", "4c_Euterpe",
+    ]
+    .iter()
+    .map(|n| format!("OOC_Stanton_{n}"))
+    .collect();
+    for p in 1..=4 {
+        for l in 1..=5 {
+            v.push(format!("OOC_Stanton{p}_L{l}"));
+        }
+    }
+    v
+});
+
+/// The known zone a read name is a near miss of: within three letters, and
+/// clearly nearer than any other.
+fn known_zone(name: &str) -> Option<&'static str> {
+    if !name.starts_with("OOC_") {
+        return None;
+    }
+    let mut best: Vec<(usize, &str)> = KNOWN_ZONES.iter().map(|k| (super::stable::distance(name, k), k.as_str())).collect();
+    best.sort();
+    match best.as_slice() {
+        [(d, k), rest @ ..] if *d <= 3 && rest.first().is_none_or(|(d2, _)| *d2 > d + 1) => Some(k),
+        _ => None,
+    }
+}
+
 fn metres(value: &str, unit: &str) -> Option<f64> {
     let v: f64 = value.parse().ok()?;
     Some(if unit == "km" { v * 1000.0 } else { v })
@@ -143,6 +176,9 @@ pub fn parse(lines: &[String]) -> Fix {
                 // planet frame, and a beacon set there lands in the system's.
                 if name.len() > 4 && name.is_char_boundary(4) && name[..4].chars().all(|c| matches!(c, 'O' | '0' | 'C' | '(' | '_' | '-' | '.')) && name[..4].starts_with(['O', '0']) && name[2..4].starts_with('C') {
                     name.replace_range(..4, "OOC_");
+                }
+                if let Some(known) = known_zone(&name) {
+                    name = known.to_string();
                 }
                 fix.zones.push(Zone { name, pos: [x, y, z] });
             }
@@ -178,6 +214,12 @@ mod tests {
         assert_eq!(fix.zones[0].name, "OOC_Stanton_1d_Ita");
         let zero = parse(&["Zone: 0OC_Stanton_3_ArcCorp Pos: -748.1525km -102.6878km -264.0859km".to_string()]);
         assert_eq!(zero.zones[0].name, "OOC_Stanton_3_ArcCorp");
+        for (read, want) in [("OOC_Stanton_4_Microtecn", "OOC_Stanton_4_Microtech"), ("OOC_Stamton_I_Hurston", "OOC_Stanton_1_Hurston"), ("OOC_Stamtdn_I_Hurston", "OOC_Stanton_1_Hurston"), ("OOC_Stanton3_L1", "OOC_Stanton3_L1")] {
+            let f = parse(&[format!("Zone: {read} Pos: 1.0km 2.0km 3.0km")]);
+            assert_eq!(f.zones[0].name, want);
+        }
+        // Not near any: left as read (Pyro, Nyx, a new moon).
+        assert_eq!(parse(&["Zone: OOC_Pyro_1_Pyro_I Pos: 1.0km 2.0km 3.0km".to_string()]).zones[0].name, "OOC_Pyro_1_Pyro_I");
         let p = fix.zones[1].pos;
         assert!((p[0] - 12829972509.6).abs() < 0.01 && (p[1] - 115376243.1).abs() < 0.01 && p[2] == -84.87);
     }
