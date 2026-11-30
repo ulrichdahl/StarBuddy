@@ -325,10 +325,14 @@ impl Ink {
         }
         if camdir {
             // Between `CamDir:` and `FOV` only whole degrees stand.
-            if let (Some(colon), Some(fov)) = (text.find(':'), text.find("FO")) {
-                if colon < fov {
-                    read(&cells, &|c: char| c.is_ascii_digit() || c == '-', colon + 1, fov, &mut chars);
+            // The line starts `CamDir:`, seven cells, however they read
+            // (`Ca:91-1` on a sharpened picture).
+            let colon = lead + 6;
+            if let Some(fov) = text.find("FO").filter(|&f| f > colon) {
+                for (i, ch) in "CamDir:".chars().enumerate() {
+                    chars[lead + i] = ch;
                 }
+                read(&cells, &|c: char| c.is_ascii_digit() || c == '-', colon + 1, fov, &mut chars);
             }
         }
         chars.into_iter().collect::<String>().trim().to_string()
