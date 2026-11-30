@@ -13,6 +13,8 @@ import { OpenAsPanel, OverlayPanel, PresencePanel, useDebugMode, useHeardHotkey 
 import { ServerPanel } from "./main-window/ServerPanel";
 import { Setup, setupDone } from "./main-window/Setup";
 import { UpdateBanner } from "./main-window/UpdateBanner";
+import { TelemetryBanner, TelemetryPanel } from "./main-window/TelemetryPanel";
+import { newsWaiting } from "./main-window/news";
 import { useWatcher, WatcherPanel } from "./main-window/WatcherPanel";
 import { Home } from "./main-window/Home";
 import { Refinery } from "./main-window/Refinery";
@@ -39,6 +41,13 @@ import "./App.css";
 function App() {
   const { t, i18n } = useTranslation();
   const [section, setSection] = useSection();
+  // Something new announced on Home: open there, once, at start.
+  useEffect(() => {
+    newsWaiting()
+      .then((yes) => yes && setSection("home"))
+      .catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [settingsTab, setSettingsTab] = useSettingsTab();
   const [mainState, setMainMode] = useMainMode();
   const [mainKey, setMainKey] = useState<string | null>(null);
@@ -56,6 +65,23 @@ function App() {
   const heard = useHeardHotkey();
   const debug = useDebugMode();
   const canStart = Boolean(liveDir || customDir);
+
+  // A client left running hears of a new build too: ask again every half
+  // hour (GitHub allows 60 unauthenticated calls an hour). A newer build than
+  // the one dismissed shows the banner again.
+  useEffect(() => {
+    const every = window.setInterval(() => {
+      invoke<UpdateCheck>("check_for_update")
+        .then((info) => {
+          setUpdate((old) => {
+            if (old && (old.latest !== info.latest || old.latest_dev !== info.latest_dev)) setUpdateDismissed(false);
+            return info;
+          });
+        })
+        .catch(() => {});
+    }, 30 * 60_000);
+    return () => window.clearInterval(every);
+  }, []);
 
   useEffect(() => {
     // Errors (offline, rate-limited, odd tag) mean "no update info", never an update.
@@ -126,7 +152,15 @@ function App() {
       <>
         <IncidentBanner />
         <UpdateBanner update={update} dismissed={updateDismissed} onDismiss={() => setUpdateDismissed(true)} />
-        <Home watcher={watcher} canStart={canStart} onSection={setSection} />
+        <TelemetryBanner />
+        <Home
+          watcher={watcher}
+          canStart={canStart}
+          onReadingSettings={() => {
+            setSettingsTab("reading");
+            setSection("settings");
+          }}
+        />
         <Footer part="credits" update={update} onUpdate={onUpdate} />
       </>
     );
@@ -151,6 +185,7 @@ function App() {
                 onResult={setResult}
               />
               <WatcherPanel watcher={watcher} canStart={canStart} />
+              <TelemetryPanel />
               {result && <EventsTable result={result} paired={paired} />}
             </>
           ),

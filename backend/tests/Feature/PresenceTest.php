@@ -38,6 +38,12 @@ class PresenceTest extends TestCase
         $this->assertSame('Baijini Point', $mates['Froggy']['presence']['location']);
         $this->assertNull($mates['Zed']['presence'], 'only the main org sees presence');
 
+        // The place and zone from the screen reader, and a down from the telemetry.
+        $this->actingAs($mate)->postJson('/api/presence', $report + ['life' => 'asleep'])->assertUnprocessable();
+        $this->actingAs($mate)->postJson('/api/presence', $report + ['place' => 'ARC L2', 'zone' => 'OOC_Stanton_3_L2', 'life' => 'downed'])->assertNoContent();
+        $froggy = collect($this->actingAs($me->fresh())->getJson('/api/org/mates')->json())->firstWhere('handle', 'Froggy')['presence'];
+        $this->assertSame(['ARC L2', 'OOC_Stanton_3_L2', 'downed'], [$froggy['place'], $froggy['zone'], $froggy['life']]);
+
         Carbon::setTestNow(now()->addMinutes(6));
         $this->assertFalse($this->getJson('/api/org/mates')->json('0.presence.running'), 'a stale report is not running');
         Carbon::setTestNow();

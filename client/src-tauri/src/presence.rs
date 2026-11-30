@@ -1,6 +1,9 @@
 //! Telling the website where the player is, so org mates can see it: whether
 //! the game runs, the build, the shard, the place and the ship, as the log
-//! watcher reads them (game_session.rs).
+//! watcher reads them (game_session.rs). While the beacon window reads the
+//! screen, also the place by the star map's name (`ARC L2`, then the station
+//! once inside): no coordinates. With the game's telemetry on, whether the
+//! player is down or dead (location/telemetry.rs), for a medic to see.
 //!
 //! A report goes when the session changes and every minute while the game
 //! runs; the server counts a player gone quiet for five minutes as not
@@ -15,10 +18,14 @@ use crate::game_session::{GameSession, SessionState};
 use crate::pairing::load_settings;
 use crate::prefs::{load_client_prefs, save_client_prefs};
 
-const TICK: Duration = Duration::from_secs(15);
+/// Short, so a mate's down shows within seconds; a report goes only on a change.
+const TICK: Duration = Duration::from_secs(3);
 const HEARTBEAT: Duration = Duration::from_secs(60);
 
-fn report(session: &GameSession) -> Value {
+/// The place's name and its zone (location::place).
+type Place = (String, String);
+
+fn report(session: &GameSession, place: Option<&Place>) -> Value {
     json!({
         "share": true,
         "running": session.running,
@@ -28,6 +35,9 @@ fn report(session: &GameSession) -> Value {
         "location_code": session.location_code,
         "location": session.location,
         "ship": session.ship,
+        "place": place.map(|p| &p.0),
+        "zone": place.map(|p| &p.1),
+        "life": crate::location::telemetry::life(),
         "character": session.character.as_ref().map(|c| json!({ "geid": c.geid, "name": c.name, "account_id": c.account_id })),
     })
 }
@@ -56,6 +66,9 @@ pub fn start(app: &tauri::AppHandle) {
         let mut last: Option<Value> = None;
         let mut sent_at = Instant::now();
         let mut said_off = false;
+        // A place is told once two reads in a row agree: one misread
+        // (`4rea10`) must not reach the mates.
+        let (mut seen, mut place): (Option<Place>, Option<Place>) = (None, None);
         loop {
             tokio::time::sleep(TICK).await;
             if !load_client_prefs(&app).share_presence {
@@ -71,7 +84,12 @@ pub fn start(app: &tauri::AppHandle) {
             if session.environment.is_none() && session.location.is_none() {
                 continue;
             }
-            let body = report(&session);
+            let now = crate::location::place();
+            if now == seen {
+                place = now.clone();
+            }
+            seen = now;
+            let body = report(&session, place.as_ref());
             let changed = last.as_ref() != Some(&body);
             if changed || (session.running && sent_at.elapsed() >= HEARTBEAT) {
                 match post(&app, &body).await {

@@ -9,7 +9,7 @@ Klientens sider viser de samme data som hjemmesiden, så du kan slå ting op ude
 - **Indsamling:** din indkøbsliste til de fastgjorte fremstillingsmål. Send den til Discord herfra. Se [Indsamling](gathering).
 - **Raffinaderi:** dine raffinaderiordrer med tiden tilbage. `Hent` en ordre, der er klar, og sig, hvor den kom hen. Se [Raffinering](refinery).
 - **Mit lager:** dine genstande, og de genstande, org'en deler.
-- **Org:** din hoved-orgs medlemmer, hvem der spiller nu, hvor og i hvilket skib. Kun medlemmer, der deler deres spilstatus, viser det.
+- **Org:** din hoved-orgs medlemmer, hvem der spiller nu, hvor og i hvilket skib. Kun medlemmer, der deler deres spilstatus, viser det. Har de navigationsvinduet åbent, er stedet stjernekortets navn (`ARC L2`, og så stationen, når de er inde). Med spillets telemetri slået til viser et medlem, der er skudt ned, en rød prik og "Nede: mangler en medic", indtil en medic genopliver dem, eller de respawner.
 - **Værktøjer:** din orgs sider på hjemmesiden, fællesskabets værktøjer (UEX, Regolith, Erkul, wikien, Cornerstone, SC Trade Tools) og dine egne links. Også her installeres UnitedDanes StarLabels og StarConfig. Se [StarLabels og StarConfig](starlabels).
 
 ![Org i klienten](screens/client-org.jpg)
