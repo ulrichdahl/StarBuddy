@@ -1,0 +1,59 @@
+name: Client check
+
+# Compiles the desktop client and runs its unit tests on both platforms,
+# without bundling or publishing anything: the quick gate for dependency
+# bumps and client pull requests. The dev and release workflows are the ones
+# that ship installers; this one only proves the code builds and passes.
+#
+# On a branch that is not a pull request, run it by hand:
+#   gh workflow run client-check.yml --ref <branch>
+
+on:
+  pull_request:
+    paths:
+      - "client/**"
+      - ".github/workflows/client-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: client/src-tauri
+
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file \
+            libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev patchelf \
+            libpipewire-0.3-dev libclang-dev
+
+      # The Rust build embeds the frontend (frontendDist "../dist"), so the
+      # assets have to exist before cargo runs — a bare checkout has none.
+      - name: Build frontend assets
+        working-directory: client
+        run: |
+          npm ci
+          npm run build
+
+      - name: Test
+        working-directory: client/src-tauri
+        run: cargo test

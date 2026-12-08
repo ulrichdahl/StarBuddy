@@ -44,7 +44,8 @@ mod imp {
         COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL_LOW, COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL_NORMAL,
     };
     use webview2_com::TrySuspendCompletedHandler;
-    use windows::core::{Interface, BOOL};
+    // The trait and BOOL must be webview2-com's generation, not `windows`'.
+    use windows_core::{Interface, BOOL};
 
     /// How often a hidden webview is checked for having been woken.
     const RECHECK: Duration = Duration::from_secs(30);

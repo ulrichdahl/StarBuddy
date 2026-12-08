@@ -37,8 +37,9 @@ pub async fn choose_window(restore: Option<String>) -> Result<Chosen, String> {
         .map_err(|e| format!("portal session: {e}"))?;
 
     let sources = SelectSourcesOptions::default()
-        .set_sources(ashpd::enumflags2::BitFlags::<SourceType>::from(SourceType::Window))
-        .set_cursor_mode(CursorMode::Hidden)
+        // 0.14 replaced enumflags2 with bitflags: the constants are the flags.
+        .set_sources(SourceType::WINDOW)
+        .set_cursor_mode(CursorMode::HIDDEN)
         // One window, not a set of them: the reader has one panel to find.
         .set_multiple(false)
         // Remembered until the player revokes it, so the desktop asks which

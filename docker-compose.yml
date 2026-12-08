@@ -154,14 +154,16 @@ services:
       start_period: 30s
 
   db:
-    image: postgres:17-alpine
+    image: postgres:18-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${DB_DATABASE:-starbuddy}
       POSTGRES_USER: ${DB_USERNAME:-starbuddy}
       POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
     volumes:
-      - pg-data:/var/lib/postgresql/data
+      # 18+ images keep PGDATA at /var/lib/postgresql/<major>/docker and mount
+      # at /var/lib/postgresql; a mount at the old /data path is refused.
+      - pg-data:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-starbuddy} -d ${DB_DATABASE:-starbuddy}"]
       interval: 5s
@@ -169,7 +171,7 @@ services:
       retries: 10
 
   redis:
-    image: redis:7-alpine
+    image: redis:8-alpine
     restart: unless-stopped
     volumes:
       - redis-data:/data
@@ -181,7 +183,7 @@ services:
 
   # Nightly logical backups of the database, kept for 14 days.
   backup:
-    image: prodrigestivill/postgres-backup-local:17
+    image: prodrigestivill/postgres-backup-local:18
     restart: unless-stopped
     depends_on:
       db:

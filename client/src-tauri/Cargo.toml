@@ -24,7 +24,7 @@ tauri-plugin-single-instance = "2"
 # signed in CI with the key whose public half is in tauri.conf.json.
 tauri-plugin-updater = "2"
 # The UnitedDanes link token: 32 bytes from the system's CSPRNG.
-getrandom = "0.3"
+getrandom = "0.4"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 regex = "1"
@@ -41,17 +41,20 @@ h2 = "0.4"
 http = "1"
 bytes = "1"
 hostname = "0.4"
-ocrs = "0.13"
-rten = "0.26"
+# The `rten` feature keeps the .rten model format loadable: rten 0.28 dropped
+# it from the defaults while the format is phased out, and ocr/NOTICE.md ties
+# StarBuddy's reading to these exact files.
+ocrs = { version = "0.14", features = ["rten"] }
+rten = "0.28"
 # Word boxes from the detector, so a line can be cut where a panel's column
 # ends rather than run across the gutter into the next one.
-rten-imageproc = "0.26"
+rten-imageproc = "0.28"
 base64 = "0.23"
 image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
 log = "0.4"
 # Told the moment the launcher rewrites build_manifest.id after patching:
 # inotify on Linux (Wine's files too), ReadDirectoryChangesW on Windows.
-notify = { version = "8", default-features = false }
+notify = { version = "9", default-features = false }
 tauri-plugin-log = "2"
 
 # Screen capture is a stream of one window on both platforms, taken from the
@@ -65,11 +68,16 @@ windows-capture = "2"
 # delivers, and asking whether this process is running as administrator.
 # Waiting for one WinRT call to answer. The trait that does the waiting lives
 # here rather than in `windows`, which does not re-export it.
-windows-future = "0.3"
+windows-future = "0.101"
+# The COM interfaces webview2-com hands out implement `Interface` from its own
+# windows-core generation. `windows` above has moved on, so importing the trait
+# from there would be the wrong one — same version as webview2-com's, for the
+# `cast` calls on its types.
+windows-core = "0.62"
 # Putting a hidden overlay's webview to sleep: the WebView2 interfaces behind
 # the controller tauri hands out. Same version as wry's, so it builds once.
 webview2-com = "0.39"
-windows = { version = "0.62", features = [
+windows = { version = "0.101", features = [
     "Graphics_Capture",
     "Security_Authorization_AppCapabilityAccess",
     "Wdk_System_SystemServices",
@@ -89,13 +97,13 @@ windows = { version = "0.62", features = [
 # asks the player which window instead and hands back a PipeWire stream of it —
 # the same road every screen-sharing app takes, and the only one that keeps
 # working when the game is behind something.
-ashpd = { version = "0.13", default-features = false, features = ["tokio", "screencast", "global_shortcuts"] }
+ashpd = { version = "0.14", default-features = false, features = ["tokio", "screencast", "global_shortcuts"] }
 # Reading the portal's stream of shortcut presses.
 futures-util = { version = "0.3", default-features = false, features = ["std"] }
 pipewire = "0.10"
 # Reaching the WebKitGTK settings of an overlay's webview, to switch off what
 # it never uses. Same version and features as wry's, so it builds once.
-webkit2gtk = { version = "2.0", features = ["v2_38"] }
+webkit2gtk = { version = "3.0", features = ["v2_38"] }
 
 # The OCR crates are unusable unoptimised: one refinery panel takes two and a
 # half minutes in a debug build against two seconds in a release one, which
