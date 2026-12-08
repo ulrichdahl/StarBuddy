@@ -49,7 +49,7 @@ use it rather than `artisan test` directly.
 | `app` | built from `backend/` | Laravel API (PHP-FPM) |
 | `queue` / `scheduler` / `reverb` | same image | Jobs, daily data syncs, websockets |
 | `bot` | built from `bot/` | Discord bot (slash commands, notifications) |
-| `db` / `redis` | postgres 17 / redis 7 | Data & cache |
+| `db` / `redis` | postgres 17 / redis 8 | Data & cache |
 | `backup` | postgres-backup-local | Nightly dumps, kept 14 days |
 
 Every long-running container has a Docker healthcheck (`docker compose ps`
