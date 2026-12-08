@@ -3,7 +3,8 @@
 #
 # Pulls the configured branch from GitHub; if nothing changed, exits
 # quietly. Otherwise: dumps the database, pulls, rebuilds images, rolls the
-# stack, runs migrations, re-registers bot slash commands, prunes old
+# stack — carrying the data across itself when the pull bumps the PostgreSQL
+# major — runs migrations, re-registers bot slash commands, prunes old
 # images. All output is timestamped for cron logs.
 #
 #   crontab -e:
@@ -85,11 +86,88 @@ fi
 
 git pull --ff-only --quiet origin "$BRANCH"
 
+# A PostgreSQL major upgrade cannot start on an older data directory — the
+# new server refuses it outright. If the pulled compose file pins a different
+# major than the data on disk (or the running container), the dump taken
+# above is the migration: wipe the data, let the new server initialise fresh,
+# and pour the dump back in before anything else connects.
+PG_MIGRATE=0
+DB_CONTAINER=$($COMPOSE ps -aq db 2>/dev/null || true)
+OLD_MAJOR=""
+if [ -n "$DB_CONTAINER" ]; then
+    RUN_IMAGE=$(docker inspect --format '{{.Config.Image}}' "$DB_CONTAINER" 2>/dev/null || true)
+    OLD_MAJOR=${RUN_IMAGE#postgres:}
+    OLD_MAJOR=${OLD_MAJOR%%[.-]*}
+fi
+# Only trust it when it really is a number; a stopped host-data install keeps
+# its version in the data directory instead. 17 and older keep PG_VERSION at
+# the root; 18+ under <major>/docker/.
+if ! [[ "$OLD_MAJOR" =~ ^[0-9]+$ ]]; then
+    OLD_MAJOR=""
+    for f in "$DATA_DIR/postgres/PG_VERSION" "$DATA_DIR/postgres"/*/docker/PG_VERSION; do
+        if [ -f "$f" ]; then
+            OLD_MAJOR=$(cat "$f")
+            break
+        fi
+    done
+fi
+NEW_MAJOR=$(sed -nE 's/^ *image: postgres:([0-9]+).*/\1/p' docker-compose.yml | head -1)
+if [ -n "$OLD_MAJOR" ] && [ -n "$NEW_MAJOR" ] && [ "$OLD_MAJOR" != "$NEW_MAJOR" ]; then
+    if [ -s "$DUMP" ]; then
+        PG_MIGRATE=1
+        log "postgres $OLD_MAJOR → $NEW_MAJOR upgrade: migrating via the pre-update dump"
+    else
+        log "ERROR: postgres $OLD_MAJOR → $NEW_MAJOR needs a dump to migrate from, but none was taken"
+        log "migrate by hand (HOSTING.md §6), then run the update again"
+        exit 1
+    fi
+fi
+
+if [ "$PG_MIGRATE" = 1 ]; then
+    PG_VOLUME=""
+    if [ -n "$DB_CONTAINER" ]; then
+        # The old container was created with the old mount path; accept both.
+        PG_VOLUME=$(docker inspect --format '{{range .Mounts}}{{if or (eq .Destination "/var/lib/postgresql/data") (eq .Destination "/var/lib/postgresql")}}{{.Name}}{{end}}{{end}}' "$DB_CONTAINER" 2>/dev/null || true)
+    fi
+    # -s stops it first: compose rm leaves running containers alone.
+    $COMPOSE rm -sf db >/dev/null 2>&1 || true
+    # The host-data directory first: there the volume is only a wrapper around
+    # it, and removing the wrapper would leave the old data in place. The wipe
+    # runs through a throwaway container: the directory belongs to the
+    # container's postgres user, which an ordinary host user cannot remove.
+    if [ -d "$DATA_DIR/postgres" ]; then
+        docker run --rm -v "$DATA_DIR:/data" "postgres:$NEW_MAJOR-alpine" rm -rf /data/postgres
+        mkdir -p "$DATA_DIR/postgres"
+    elif [ -n "$PG_VOLUME" ]; then
+        docker volume rm "$PG_VOLUME"
+    else
+        log "ERROR: cannot identify the database volume to wipe — migrate by hand (HOSTING.md §6)"
+        exit 1
+    fi
+    log "old database data removed"
+fi
+
 # Shown in every surface's footer: "0.1.6+8 (0da88ca)" style from git describe.
 export STARBUDDY_VERSION
 STARBUDDY_VERSION=$(git describe --tags --always 2>/dev/null | sed -E 's/^v//; s/-([0-9]+)-g([0-9a-f]+)$/+\1 (\2)/')
 log "building images (version $STARBUDDY_VERSION)"
 $COMPOSE build --pull --quiet
+
+if [ "$PG_MIGRATE" = 1 ]; then
+    # Bring the database up alone first: fresh init, then the dump goes back
+    # in before the app, queue or anything else can connect to it.
+    log "starting postgres $NEW_MAJOR on an empty data directory"
+    $COMPOSE up -d db
+    for _ in $(seq 1 60); do
+        if $COMPOSE exec -T db pg_isready -U "${DB_USER:-starbuddy}" -d "${DB_NAME:-starbuddy}" -q 2>/dev/null; then
+            break
+        fi
+        sleep 2
+    done
+    log "restoring $DUMP"
+    gunzip -c "$DUMP" | $COMPOSE exec -T db psql -q -v ON_ERROR_STOP=1 --single-transaction -U "${DB_USER:-starbuddy}" "${DB_NAME:-starbuddy}"
+    log "database restored"
+fi
 
 log "rolling the stack"
 $COMPOSE up -d --remove-orphans

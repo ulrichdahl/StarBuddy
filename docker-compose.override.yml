@@ -42,7 +42,7 @@ services:
   # replacing the named volumes production uses.
   db:
     volumes:
-      - ./data/postgres:/var/lib/postgresql/data
+      - ./data/postgres:/var/lib/postgresql
   backup:
     volumes:
       - ./data/backups:/backups

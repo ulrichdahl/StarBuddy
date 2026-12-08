@@ -49,7 +49,7 @@ use it rather than `artisan test` directly.
 | `app` | built from `backend/` | Laravel API (PHP-FPM) |
 | `queue` / `scheduler` / `reverb` | same image | Jobs, daily data syncs, websockets |
 | `bot` | built from `bot/` | Discord bot (slash commands, notifications) |
-| `db` / `redis` | postgres 17 / redis 8 | Data & cache |
+| `db` / `redis` | postgres 18 / redis 8 | Data & cache |
 | `backup` | postgres-backup-local | Nightly dumps, kept 14 days |
 
 Every long-running container has a Docker healthcheck (`docker compose ps`
@@ -393,6 +393,32 @@ crontab -e
 
 ```sh
 cd /srv/starbuddy/StarBuddy && ./scripts/update.sh
+```
+
+### PostgreSQL major upgrades
+
+A new PostgreSQL major refuses to start on an older data directory, so a jump
+like 17 → 18 has to move the data. `update.sh` does that by itself: it notices
+the pulled compose file pins a different major, keeps the pre-update dump it
+always takes, wipes the old data, starts the new server on an empty directory
+and restores the dump before the rest of the stack comes up.
+
+The 18 image also moves where the data lives: it mounts at
+`/var/lib/postgresql` and keeps the cluster under a versioned subdirectory
+(`postgres/18/docker/`), so one directory can hold several majors side by
+side — which is what makes `pg_upgrade --link` possible later. The compose
+file is already switched over; when managing mounts by hand, follow it.
+
+On Coolify, or when updating by hand, do it once manually instead:
+
+```sh
+# 1. dump the running stack
+docker exec <db-container> pg_dump -U starbuddy -d starbuddy --no-owner --no-acl | gzip > pg17.sql.gz
+# 2. switch db to postgres:18-alpine (and backup to postgres-backup-local:18),
+#    then recreate db with an empty volume or directory
+# 3. restore and migrate
+gunzip -c pg17.sql.gz | docker compose exec -T db psql -q -v ON_ERROR_STOP=1 -U starbuddy starbuddy
+docker compose exec -T app php artisan migrate --force
 ```
 
 ### Rollback
