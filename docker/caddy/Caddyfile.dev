@@ -2,6 +2,14 @@
 # docker-compose.override.yml): same backend routing as production, but the
 # SPA comes from the Vite dev server in the `frontend` container — hot module
 # reload included, since reverse_proxy passes the HMR websocket through.
+# Trust a proxy on the LAN that forwards a domain here (TLS in front), so
+# Laravel builds https links for it, the Discord callback included.
+{
+	servers {
+		trusted_proxies static private_ranges
+	}
+}
+
 :80 {
 	encode gzip
 
