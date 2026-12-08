@@ -68,11 +68,11 @@ windows-capture = "2"
 # delivers, and asking whether this process is running as administrator.
 # Waiting for one WinRT call to answer. The trait that does the waiting lives
 # here rather than in `windows`, which does not re-export it.
-windows-future = "0.3"
+windows-future = "0.101"
 # Putting a hidden overlay's webview to sleep: the WebView2 interfaces behind
 # the controller tauri hands out. Same version as wry's, so it builds once.
 webview2-com = "0.39"
-windows = { version = "0.62", features = [
+windows = { version = "0.101", features = [
     "Graphics_Capture",
     "Security_Authorization_AppCapabilityAccess",
     "Wdk_System_SystemServices",
