@@ -4291,6 +4291,7 @@ dependencies = [
  "webview2-com",
  "windows 0.101.0",
  "windows-capture",
+ "windows-core 0.62.2",
  "windows-future 0.101.0",
 ]
 

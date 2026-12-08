@@ -69,6 +69,11 @@ windows-capture = "2"
 # Waiting for one WinRT call to answer. The trait that does the waiting lives
 # here rather than in `windows`, which does not re-export it.
 windows-future = "0.101"
+# The COM interfaces webview2-com hands out implement `Interface` from its own
+# windows-core generation. `windows` above has moved on, so importing the trait
+# from there would be the wrong one — same version as webview2-com's, for the
+# `cast` calls on its types.
+windows-core = "0.62"
 # Putting a hidden overlay's webview to sleep: the WebView2 interfaces behind
 # the controller tauri hands out. Same version as wry's, so it builds once.
 webview2-com = "0.39"
