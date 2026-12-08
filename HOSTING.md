@@ -376,87 +376,9 @@ Coolify's own scheduled database backup on the `db` service as well. `update.sh`
 
 ## 6. Updating
 
-### Automatic (recommended)
-
-`scripts/update.sh` pulls the repo; when there are new commits it dumps the
-database, rebuilds, rolls the stack, migrates, and re-registers slash
-commands. It exits silently when up to date and locks against overlapping
-runs. Schedule it:
-
-```sh
-crontab -e
-# nightly at 04:17, log kept alongside the data
-17 4 * * * /srv/starbuddy/StarBuddy/scripts/update.sh >> /srv/starbuddy/update.log 2>&1
-```
-
-### Manual
-
-```sh
-cd /srv/starbuddy/StarBuddy && ./scripts/update.sh
-```
-
-### PostgreSQL major upgrades
-
-A new PostgreSQL major refuses to start on an older data directory, so a jump
-like 17 → 18 has to move the data. `update.sh` does that by itself: it notices
-the pulled compose file pins a different major, keeps the pre-update dump it
-always takes, wipes the old data, starts the new server on an empty directory
-and restores the dump before the rest of the stack comes up.
-
-The 18 image also moves where the data lives: it mounts at
-`/var/lib/postgresql` and keeps the cluster under a versioned subdirectory
-(`postgres/18/docker/`), so one directory can hold several majors side by
-side — which is what makes `pg_upgrade --link` possible later. The compose
-file is already switched over; when managing mounts by hand, follow it.
-
-On Coolify, or when updating by hand, do it once manually instead:
-
-```sh
-# 1. dump the running stack
-docker exec <db-container> pg_dump -U starbuddy -d starbuddy --no-owner --no-acl | gzip > pg17.sql.gz
-# 2. switch db to postgres:18-alpine (and backup to postgres-backup-local:18),
-#    then recreate db with an empty volume or directory
-# 3. restore and migrate
-gunzip -c pg17.sql.gz | docker compose exec -T db psql -q -v ON_ERROR_STOP=1 -U starbuddy starbuddy
-docker compose exec -T app php artisan migrate --force
-```
-
-Recreating with the old volume still in place is the trap: the 18 image
-refuses the 17 layout, the container restarts in a loop, and the deployment
-fails as unhealthy. Empty the volume before the new container starts — on
-Coolify that is a one-off `docker run --rm -v <project>_pg-data:/var/lib/postgresql
-alpine find /var/lib/postgresql -mindepth 1 -delete` between steps 2 and 3.
-The dump in step 1 should then be a `pg_dumpall`, so roles and every database
-come back even when the entrypoint recreates the default user and database.
-
-**Idea for the next major (not built yet):** a one-shot `pg-upgrade` service
-in `docker-compose.yml` that `db` waits on
-(`depends_on: pg-upgrade: condition: service_completed_successfully`), so the
-migration above happens automatically on every platform, Coolify included.
-Design sketch, worked out 2026-12-08 after the production 17→18 deploy failed:
-
-- The service mounts the docker socket and the `pg-data` volume, and runs a
-  small script (baked into a tiny image built from `docker/`, since Coolify
-  relocates bind mounts — see the note on `web`).
-- It reads the data major from the volume (`PG_VERSION` at the root for ≤17,
-  under `<major>/docker` for 18+) and compares with the target image's major.
-  Equal or newer: exit 0, `db` starts immediately — a no-op on every ordinary
-  deploy.
-- Older: throwaway container on the old major's image dumps (`pg_dumpall`,
-  superuser via a `PG_DUMP_USER`-style env — the Coolify host's superuser is
-  `starmaker`, not `postgres`), wipes the volume from a root container, starts
-  a throwaway container on the target image to init fresh and restore, exits 0.
-  Any failure leaves the volume untouched and the deployment fails loudly.
-- That makes `update.sh`'s host-side migration and this container the same
-  logic in two places; the script can be shared or `update.sh` can defer to it.
-
-### Rollback
-
-```sh
-git checkout vX.Y.Z
-sm build && sm up -d
-# restore the pre-update dump from data/backups/ if a migration changed data
-```
+Updating a running instance — cron auto-updates, Coolify redeploys, the
+PostgreSQL major-upgrade procedure and rollback — lives in its own document:
+**[UPDATING.md](UPDATING.md)**.
 
 ## 7. Troubleshooting
 
