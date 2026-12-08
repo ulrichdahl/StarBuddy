@@ -51,7 +51,7 @@ image = { version = "0.25", default-features = false, features = ["png", "jpeg"]
 log = "0.4"
 # Told the moment the launcher rewrites build_manifest.id after patching:
 # inotify on Linux (Wine's files too), ReadDirectoryChangesW on Windows.
-notify = { version = "8", default-features = false }
+notify = { version = "9", default-features = false }
 tauri-plugin-log = "2"
 
 # Screen capture is a stream of one window on both platforms, taken from the
