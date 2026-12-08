@@ -421,6 +421,14 @@ gunzip -c pg17.sql.gz | docker compose exec -T db psql -q -v ON_ERROR_STOP=1 -U 
 docker compose exec -T app php artisan migrate --force
 ```
 
+Recreating with the old volume still in place is the trap: the 18 image
+refuses the 17 layout, the container restarts in a loop, and the deployment
+fails as unhealthy. Empty the volume before the new container starts — on
+Coolify that is a one-off `docker run --rm -v <project>_pg-data:/var/lib/postgresql
+alpine find /var/lib/postgresql -mindepth 1 -delete` between steps 2 and 3.
+The dump in step 1 should then be a `pg_dumpall`, so roles and every database
+come back even when the entrypoint recreates the default user and database.
+
 ### Rollback
 
 ```sh
