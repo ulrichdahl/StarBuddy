@@ -429,6 +429,27 @@ alpine find /var/lib/postgresql -mindepth 1 -delete` between steps 2 and 3.
 The dump in step 1 should then be a `pg_dumpall`, so roles and every database
 come back even when the entrypoint recreates the default user and database.
 
+**Idea for the next major (not built yet):** a one-shot `pg-upgrade` service
+in `docker-compose.yml` that `db` waits on
+(`depends_on: pg-upgrade: condition: service_completed_successfully`), so the
+migration above happens automatically on every platform, Coolify included.
+Design sketch, worked out 2026-12-08 after the production 17→18 deploy failed:
+
+- The service mounts the docker socket and the `pg-data` volume, and runs a
+  small script (baked into a tiny image built from `docker/`, since Coolify
+  relocates bind mounts — see the note on `web`).
+- It reads the data major from the volume (`PG_VERSION` at the root for ≤17,
+  under `<major>/docker` for 18+) and compares with the target image's major.
+  Equal or newer: exit 0, `db` starts immediately — a no-op on every ordinary
+  deploy.
+- Older: throwaway container on the old major's image dumps (`pg_dumpall`,
+  superuser via a `PG_DUMP_USER`-style env — the Coolify host's superuser is
+  `starmaker`, not `postgres`), wipes the volume from a root container, starts
+  a throwaway container on the target image to init fresh and restore, exits 0.
+  Any failure leaves the volume untouched and the deployment fails loudly.
+- That makes `update.sh`'s host-side migration and this container the same
+  logic in two places; the script can be shared or `update.sh` can defer to it.
+
 ### Rollback
 
 ```sh
