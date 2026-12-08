@@ -4530,7 +4530,7 @@ dependencies = [
  "bytes",
  "dirs",
  "futures-util",
- "getrandom 0.3.4",
+ "getrandom 0.4.4",
  "h2",
  "hostname",
  "http",
