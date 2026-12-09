@@ -20,6 +20,11 @@ pub(crate) struct ClientPrefs {
     /// on Wayland the portal's token for the window, on Windows the window's
     /// own name. Absent means screen reading has never been switched on.
     pub(crate) screen_source: Option<String>,
+    /// Whether screen reading was switched on. Kept like the sharing switch
+    /// below: once the player turns it on it is picked up again at launch,
+    /// once the window it reads is there, and off stays off until the player
+    /// switches it on again.
+    pub(crate) screen_reading_on: bool,
     /// Whether each F8 refinery read is sent to the paired server to improve
     /// the reader. Off unless the player switches it on; the F9 training
     /// capture is its own explicit action and does not look at this.

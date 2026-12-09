@@ -222,6 +222,7 @@ pub fn run() {
             }
             main_window::setup(&handle);
             watcher::start_at_launch(&handle);
+            reading::start_at_launch(&handle);
             presence::start(&handle);
             udi::start(&handle);
             // A user.cfg replaced since (a reinstall, the player) gets the switch back.

@@ -14,6 +14,10 @@
 //!
 //! Off by default and off again when asked, because a client that watches the
 //! screen from the moment it starts is not something to discover afterwards.
+//! The switch itself is kept like location sharing's: once the player turns
+//! reading on, it is picked up again at launch — once the window it reads is
+//! there, which may be after StarBuddy is — and stays picked up until it is
+//! switched off again.
 
 use serde::Serialize;
 
@@ -83,17 +87,19 @@ pub fn state(app: &tauri::AppHandle) -> Reading {
 pub async fn start(app: tauri::AppHandle, _window: Option<String>) -> Result<Reading, String> {
     let remembered = crate::load_client_prefs(&app).screen_source;
     let token = crate::portal::start(remembered.clone()).await?;
+    let mut prefs = crate::load_client_prefs(&app);
     if token.is_some() && token != remembered {
-        let mut prefs = crate::load_client_prefs(&app);
         prefs.screen_source = token;
-        crate::save_client_prefs(&app, &prefs)?;
     }
+    prefs.screen_reading_on = true;
+    crate::save_client_prefs(&app, &prefs)?;
     Ok(state(&app))
 }
 
 #[cfg(target_os = "linux")]
 pub fn stop(app: &tauri::AppHandle) -> Reading {
     crate::portal::stop();
+    remember_switch(app, false);
     state(app)
 }
 
@@ -129,6 +135,7 @@ pub async fn start(app: tauri::AppHandle, window: Option<String>) -> Result<Read
     crate::wgc::start(&window)?;
     let mut prefs = crate::load_client_prefs(&app);
     prefs.screen_source = Some(window);
+    prefs.screen_reading_on = true;
     crate::save_client_prefs(&app, &prefs)?;
     Ok(state(&app))
 }
@@ -136,8 +143,9 @@ pub async fn start(app: tauri::AppHandle, window: Option<String>) -> Result<Read
 #[cfg(windows)]
 pub fn stop(app: &tauri::AppHandle) -> Reading {
     // The window stays remembered; stopping is about the stream, so switching
-    // back on does not ask again.
+    // back on does not ask again. The switch itself is kept as off.
     crate::wgc::stop();
+    remember_switch(app, false);
     state(app)
 }
 
@@ -164,6 +172,118 @@ pub fn stop(app: &tauri::AppHandle) -> Reading {
 #[cfg(not(any(target_os = "linux", windows)))]
 pub fn windows() -> Vec<String> {
     Vec::new()
+}
+
+/// Keep the switch as the player left it. Reading being on is an answer about
+/// the starts after this one, the way location sharing's is.
+fn remember_switch(app: &tauri::AppHandle, on: bool) {
+    let mut prefs = crate::load_client_prefs(app);
+    if prefs.screen_reading_on != on {
+        prefs.screen_reading_on = on;
+        if let Err(e) = crate::save_client_prefs(app, &prefs) {
+            log::warn!("could not keep the screen reading's switch: {e}");
+        }
+    }
+}
+
+/// How often the resume looks for the window it reads.
+const RESUME_TICK: std::time::Duration = std::time::Duration::from_secs(5);
+
+/// Tried this many times in a row without the stream coming up and the trying
+/// stops for the run: the remembered window is not coming back — the desktop's
+/// answer was taken back, the title changed — and asking every few seconds
+/// serves nobody. The next start of StarBuddy tries again.
+const RESUME_TRIES: u32 = 5;
+
+/// Pick the switch up again at launch: reading was on when StarBuddy last
+/// closed, so it is switched on again — once the window it reads is there.
+///
+/// The game often starts after StarBuddy does, so the window is waited for
+/// rather than given up on. And a stream whose window has gone — the game
+/// closed or crashed — is put away, so the window's next start is picked up
+/// too, without the player touching anything. The switch stays as the player
+/// left it: off, and none of this runs.
+pub fn start_at_launch(app: &tauri::AppHandle) {
+    let prefs = crate::load_client_prefs(app);
+    if !prefs.screen_reading_on || prefs.screen_source.is_none() || !state(app).available {
+        return;
+    }
+    let app = app.clone();
+    tauri::async_runtime::spawn(async move {
+        let mut tries = 0;
+        loop {
+            tauri::async_runtime::spawn_blocking(|| std::thread::sleep(RESUME_TICK))
+                .await
+                .ok();
+            if !crate::load_client_prefs(&app).screen_reading_on {
+                // Switched off mid-run, by the hotkey or the panel: idle until
+                // it is on again, and the tries start over when it is.
+                tries = 0;
+                continue;
+            }
+            if !window_there(&app) {
+                // Gone, or not there yet. A stream to a window that is not
+                // there is a dead one: put it away, so the window coming back
+                // is what starts it again.
+                if state(&app).on {
+                    put_away(&app);
+                    let _ = tauri::Emitter::emit(&app, "screen-reading", &state(&app));
+                }
+                tries = 0;
+                continue;
+            }
+            if state(&app).on {
+                continue;
+            }
+            match start(app.clone(), None).await {
+                Ok(_) => {
+                    tries = 0;
+                    log::info!("screen reading resumed at launch");
+                    let _ = tauri::Emitter::emit(&app, "screen-reading", &state(&app));
+                }
+                Err(e) => {
+                    tries += 1;
+                    log::warn!("screen reading did not resume: {e}");
+                    if tries >= RESUME_TRIES {
+                        log::warn!("screen reading stays off this run; the remembered window does not come back");
+                        return;
+                    }
+                }
+            }
+        }
+    });
+}
+
+/// The window reading is set to is there to be read: on Linux the game's
+/// process — it runs under Wine, and the stream's window is the game's — on
+/// Windows the remembered title among the open ones.
+#[cfg(target_os = "linux")]
+fn window_there(_app: &tauri::AppHandle) -> bool {
+    crate::main_window::game_running()
+}
+
+#[cfg(windows)]
+fn window_there(app: &tauri::AppHandle) -> bool {
+    crate::load_client_prefs(app).screen_source.is_some_and(|title| {
+        crate::wgc::open_windows().iter().any(|open| open.trim() == title.trim())
+    })
+}
+
+#[cfg(not(any(target_os = "linux", windows)))]
+fn window_there(_app: &tauri::AppHandle) -> bool {
+    false
+}
+
+/// Put a stream away whose window has gone, without touching the switch: the
+/// player's "on" stands, and the window's next start is what begins it again.
+#[cfg(target_os = "linux")]
+fn put_away(_app: &tauri::AppHandle) {
+    crate::portal::stop();
+}
+
+#[cfg(windows)]
+fn put_away(_app: &tauri::AppHandle) {
+    crate::wgc::stop();
 }
 
 /// The hotkey: on if it is off, off if it is on.
