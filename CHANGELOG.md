@@ -5,6 +5,14 @@ since the last live release inside the client instead. The live release
 workflow uses the matching section below as the GitHub release notes, and
 the client shows it under "What's new".
 
+## 1.2.1 — 2026-12-09
+
+**Screen reading keeps its switch: once you've turned it on, it turns itself back on.**
+
+### New
+
+- **Screen reading remembers whether it was on or off,** the way location sharing does. Switched on for a refinery run? It is switched on again the next time StarBuddy starts and the game's window is there — waited for rather than given up on, since the game often starts after StarBuddy does. Restart just the game mid-session and the reading picks up again without a touch. Off stays off until you switch it on again.
+
 ## 1.2.0 — 2026-12-01
 
 **Find your way back to a spot, and find your mates: a beacon window with a cockpit-style radar, and org mates shown where they are and when they are down.**
