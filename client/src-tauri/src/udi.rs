@@ -528,6 +528,8 @@ pub fn start(app: &tauri::AppHandle) {
         let mut seen: Option<Stamp> = None;
         let mut last_check: Option<Instant> = None;
         let mut last_profile: Option<Instant> = None;
+        // The last check could not reach the website: ask again in 30 s, not in 3 h.
+        let mut failed = false;
         // A patch seen and not yet installed for: when it was seen.
         let mut patch: Option<Instant> = None;
         let mut said = String::new();
@@ -582,7 +584,9 @@ pub fn start(app: &tauri::AppHandle) {
                     continue;
                 }
             }
-            let every = if behind {
+            let every = if failed {
+                Duration::from_secs(30)
+            } else if behind {
                 if running {
                     Duration::from_secs(30)
                 } else {
@@ -617,6 +621,8 @@ pub fn start(app: &tauri::AppHandle) {
                 "a patch"
             } else if first {
                 "StarBuddy started"
+            } else if failed {
+                "the last check failed"
             } else if behind {
                 "the file installed is for another game version"
             } else if new_send {
@@ -642,8 +648,9 @@ pub fn start(app: &tauri::AppHandle) {
                     r.game_version.as_deref().unwrap_or("?")
                 ),
                 Ok(_) => log::info!("UnitedDanes files already current"),
-                Err(e) => log::info!("UnitedDanes files not checked: {e}"),
+                Err(e) => log::info!("UnitedDanes files not checked: {e}; asking again in 30 s"),
             }
+            failed = result.is_err();
             if let Some(file) = load_client_prefs(&app).udi.installed.get(&dir).and_then(|i| i.game_version.clone()) {
                 if build.as_deref().and_then(version_of).is_some_and(|game| game != file) {
                     note(&mut said, format!("the website has StarLabels for {file} only; asking again every two minutes"));
