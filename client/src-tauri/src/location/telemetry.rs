@@ -92,9 +92,13 @@ pub struct Info {
 }
 
 impl Info {
-    /// The innermost place's name.
+    /// The innermost place's name, when it says more than the system and
+    /// its star: out in space the game may cut the list there, where the
+    /// screen's `ARC L2` says more than `Stanton`.
     pub fn here(&self) -> Option<&str> {
-        self.place.last().map(|p| p.name.as_str())
+        let p = self.place.last()?;
+        let vague = p.id.ends_with("SolarSystem") || p.id.ends_with("Star") || self.place.len() <= 2;
+        (!vague).then_some(p.name.as_str())
     }
 }
 
@@ -201,7 +205,7 @@ pub fn start(open: impl Fn() -> bool + Send + 'static, key: impl Fn() -> Option<
                     set_link(Link::Idle);
                 } else {
                     let pass = key();
-                    let wait = refused.as_ref().is_some_and(|(p, at)| Some(p) == pass.as_ref() && at.elapsed() < REFUSED_RETRY);
+                    let wait = refused.as_ref().is_some_and(|(p, at)| *p == pass.clone().unwrap_or_default() && at.elapsed() < REFUSED_RETRY);
                     if !wait {
                         // 4.10 needs none; a 5.0 game answers UNAUTHENTICATED.
                         let result = rt.block_on(listen(&open, pass.as_deref()));
@@ -621,6 +625,10 @@ mod tests {
         assert!(frame_info(&[game, ship].concat(), &mut info));
         assert_eq!(info.here(), Some("ARC-L2 Lively Pathway Station"));
         assert_eq!(info.vehicle.as_deref(), Some("Drake Cutlass Black"));
+        // Cut at the star: too vague to name.
+        let space = len(6, &len(2, &len(6, &[place("StantonSolarSystem", "Stanton System"), place("StantonStar", "Stanton")].concat())));
+        assert!(frame_info(&[len(9, &var(1, 3)), space].concat(), &mut info));
+        assert_eq!(info.here(), None);
         // Back in the menu, the place is gone.
         assert!(frame_info(&len(9, &var(1, 1)), &mut info));
         assert_eq!((info.game, info.here()), (Some("menu"), None));
@@ -645,6 +653,16 @@ mod tests {
         std::fs::write(profile.join("attributes.xml"), r#"<Attr name="GameTelemetryPassphrase" value=""/>"#).unwrap();
         assert_eq!(game_passphrase(&dir), None);
         let _ = std::fs::remove_dir_all(dir);
+    }
+
+    /// The real profile: SC_GAME_DIR=…/LIVE cargo test -- --ignored real_profile
+    #[test]
+    #[ignore]
+    fn the_real_profile_has_a_passphrase() {
+        let dir = std::env::var("SC_GAME_DIR").unwrap();
+        let p = game_passphrase(Path::new(&dir));
+        eprintln!("found: {}, {} characters", p.is_some(), p.as_ref().map_or(0, |p| p.len()));
+        assert!(p.is_some());
     }
 
     /// Against the running game: SC_TELEMETRY_PASSPHRASE=… cargo test -- --ignored live
