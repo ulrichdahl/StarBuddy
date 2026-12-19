@@ -551,7 +551,8 @@
       "servers": "Servers",
       "watcher": "Game.log",
       "reading": "Screen",
-      "presence": "Game status"
+      "presence": "Game status",
+      "telemetry": "Telemetry"
     },
     "btn": {
       "stop": "Stop",
@@ -562,7 +563,17 @@
     },
     "allRunning": "All running",
     "readingSource": "Reading {{source}}. Refinery reads and scanning need it.",
-    "trackerOpen": "Open window"
+    "trackerOpen": "Open window",
+    "telemetry": {
+      "idle": "Not in use",
+      "no-game": "No game",
+      "no-passphrase": "No passphrase",
+      "refused": "Refused",
+      "not-ready": "Not ready",
+      "connected": "Connected",
+      "failed": "Failed",
+      "inMenu": "Connected; the game is in its menu."
+    }
   },
   "refinery": {
     "lead": "Your refinery orders, read at the kiosk with the hotkey.",

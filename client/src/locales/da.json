@@ -551,7 +551,8 @@
       "servers": "Servere",
       "watcher": "Game.log",
       "reading": "Skærm",
-      "presence": "Spilstatus"
+      "presence": "Spilstatus",
+      "telemetry": "Telemetri"
     },
     "btn": {
       "stop": "Stop",
@@ -562,7 +563,17 @@
     },
     "allRunning": "Alle kører",
     "readingSource": "Læser {{source}}. Raffinaderiaflæsning og scanning bruger det.",
-    "trackerOpen": "Åbn vindue"
+    "trackerOpen": "Åbn vindue",
+    "telemetry": {
+      "idle": "Ikke i brug",
+      "no-game": "Intet spil",
+      "no-passphrase": "Ingen adgangskode",
+      "refused": "Afvist",
+      "not-ready": "Ikke klar",
+      "connected": "Forbundet",
+      "failed": "Fejl",
+      "inMenu": "Forbundet; spillet står i sin menu."
+    }
   },
   "refinery": {
     "lead": "Dine raffinaderiordrer, aflæst ved kiosken med genvejstasten.",

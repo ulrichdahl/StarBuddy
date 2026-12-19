@@ -405,6 +405,7 @@ pub fn telemetry_status(app: tauri::AppHandle) -> serde_json::Value {
         "typed": crate::prefs::load_client_prefs(&app).telemetry_passphrase.is_some_and(|p| !p.trim().is_empty()),
         "place": info.as_ref().and_then(|i| i.here().map(str::to_string)),
         "shard": info.as_ref().and_then(|i| i.shard.clone()),
+        "game": info.as_ref().and_then(|i| i.game),
     })
 }
 

@@ -4,11 +4,12 @@ Hjem er det, klienten åbner på. Den viser med det samme, om alt kører.
 
 ![Klientens Hjem-side](screens/client-home.jpg)
 
-## De fire statusbokse
+## Statusboksene
 
 - **Servere:** Star Citizens tjenester, fra RSI's statusside. Rav med nedtælling, når der er meldt vedligehold.
 - **Game.log:** om logovervågningen kører, og hvor mange hændelser den har sendt i denne session. `Start` og `Stop` den her.
 - **Skærm:** om skærmaflæsning er slået til. Raffinaderiaflæsning og scanning kræver det. Se [Skærmaflæsning](client-screen-reading).
+- **Telemetri:** om spillets telemetri er forbundet, og hvor spillet siger, du er, og på hvilken shard. Rød, når spillet afviste adgangskoden; grå, når intet bruger den, med navigationsvinduet lukket og spilstatus ikke delt. Se [Spillets telemetri](client-beacons).
 - **Spilstatus:** om du deler din spilstatus med din hoved-org: om du spiller, hvor, i hvilket skib og på hvilken shard. Den er slået fra, indtil du trykker `Del`. Slår du den fra, glemmer hjemmesiden den med det samme.
 
 ## Under boksene

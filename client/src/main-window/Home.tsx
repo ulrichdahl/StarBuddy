@@ -177,6 +177,37 @@ function PresenceCard() {
   );
 }
 
+interface TelemetryStatus {
+  link: "idle" | "no-game" | "no-passphrase" | "refused" | "not-ready" | "connected" | "failed";
+  place: string | null;
+  shard: string | null;
+  game: "menu" | "loading" | "in-game" | null;
+}
+
+/**
+ * The game's telemetry (location/telemetry.rs): whether frames come, and
+ * where the game says the player is. It runs while the beacon window is open
+ * or game status is shared.
+ */
+function TelemetryCard() {
+  const { t } = useTranslation();
+  const [status, setStatus] = useState<TelemetryStatus | null>(null);
+  useEffect(() => {
+    const ask = () => invoke<TelemetryStatus>("telemetry_status").then(setStatus).catch(() => {});
+    void ask();
+    const id = window.setInterval(ask, 3000);
+    return () => window.clearInterval(id);
+  }, []);
+  const link = status?.link ?? "idle";
+  const dot = link === "connected" ? "" : link === "not-ready" ? "warn" : link === "refused" || link === "no-passphrase" || link === "failed" ? "bad" : "off";
+  const where = [status?.place, status?.shard].filter(Boolean).join(" · ");
+  return (
+    <StatusBox label={t("home.short.telemetry")} dot={dot} state={t(`home.telemetry.${link}`)}>
+      {link === "connected" ? where || (status?.game === "in-game" ? t("telemetry.link.connected") : t("home.telemetry.inMenu")) : t(`telemetry.link.${link}`)}
+    </StatusBox>
+  );
+}
+
 const TRACKER_KEY = "starbuddy.homeTracker";
 
 /** The tracker Home last showed; the refinery orders until one is picked. */
@@ -399,6 +430,7 @@ export function Home({
         <ServersCard />
         <WatcherCard watcher={watcher} canStart={canStart} />
         <ReadingCard onReadingSettings={onReadingSettings} />
+        <TelemetryCard />
         <PresenceCard />
       </div>
       <div className="sb-cols sb-home-body">
