@@ -360,7 +360,8 @@ pub fn frame_info(msg: &[u8], info: &mut Info) -> bool {
         info.vehicle = None;
     }
     if let Some(debug) = bytes_field(game, 5) {
-        info.shard = string_field(debug, 10);
+        // In the menu the game names a `local_shard`: no shard to meet anyone on.
+        info.shard = string_field(debug, 10).filter(|s| !s.starts_with("local"));
         info.shard_name = string_field(debug, 11);
     }
     if let Some(state) = bytes_field(msg, 6).and_then(|a| bytes_field(a, 2)) {
@@ -629,6 +630,10 @@ mod tests {
         let space = len(6, &len(2, &len(6, &[place("StantonSolarSystem", "Stanton System"), place("StantonStar", "Stanton")].concat())));
         assert!(frame_info(&[len(9, &var(1, 3)), space].concat(), &mut info));
         assert_eq!(info.here(), None);
+        // The menu's own shard is none.
+        let mut menu = Info::default();
+        assert!(frame_info(&len(9, &[var(1, 1), len(5, &text(10, "local_shard"))].concat()), &mut menu));
+        assert_eq!(menu.shard, None);
         // Back in the menu, the place is gone.
         assert!(frame_info(&len(9, &var(1, 1)), &mut info));
         assert_eq!((info.game, info.here()), (Some("menu"), None));
