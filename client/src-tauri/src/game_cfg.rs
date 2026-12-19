@@ -1,9 +1,11 @@
 //! Two lines StarBuddy can keep in the game's user.cfg for the beacon window,
 //! each the player's choice:
 //!
-//! - telemetry: `grpc.client.server.enabled = 1` makes Star Citizen serve
-//!   its telemetry stream on 127.0.0.1:2942, which gives the ship's compass
-//!   heading and the game's own speed (location/telemetry.rs);
+//! - telemetry: `server.game.telemetry.enabled = 1` makes Star Citizen (5.0
+//!   on) serve its telemetry stream on 127.0.0.1:2942, which gives the ship's
+//!   compass heading, the game's own speed, the place and whether the player
+//!   is down (location/telemetry.rs); `server.game.telemetry.debug.displayinfo
+//!   = 1` adds the shard. 4.10's `grpc.client.server.enabled` is taken out;
 //! - position text: `r_DisplayInfo = 2` puts the debug text with the `Zone`
 //!   and `Pos` lines in the corner, which is where the position comes from,
 //!   and from level 2 `CamDir`, which way the player faces (location/orient.rs).
@@ -26,8 +28,10 @@ pub struct GameLines {
     pub display_info: Option<bool>,
 }
 
-const TELEMETRY_KEY: &str = "grpc.client.server.enabled";
-const TELEMETRY: &[u8] = b"grpc.client.server.enabled = 1\r\n";
+/// The lines StarBuddy keeps: any line setting one of these keys is its own.
+/// The passphrase and the actions switch are the player's, left alone.
+const TELEMETRY_KEYS: [&str; 3] = ["server.game.telemetry.enabled", "server.game.telemetry.debug.displayinfo", "grpc.client.server.enabled"];
+const TELEMETRY: &[u8] = b"server.game.telemetry.enabled = 1\r\nserver.game.telemetry.debug.displayinfo = 1\r\n";
 const DISPLAY_KEY: &str = "r_DisplayInfo";
 const DISPLAY: &[u8] = b"r_DisplayInfo = 2\r\n";
 /// The level that shows `CamDir`; 1 showed the position only.
@@ -53,10 +57,14 @@ fn append(out: &mut Vec<u8>, line: &[u8]) {
     out.extend_from_slice(line);
 }
 
-/// `body` with the telemetry line, or without it. Any line already setting
-/// the key goes, whatever its value; the rest is kept byte for byte.
+/// `body` with the telemetry lines, or without them. Any line already setting
+/// one of the keys goes, whatever its value; the rest is kept byte for byte.
 pub(crate) fn merge_telemetry(body: &[u8], on: bool) -> Vec<u8> {
-    let mut out: Vec<u8> = lines(body).filter(|l| !key_value(l).0.eq_ignore_ascii_case(TELEMETRY_KEY)).flatten().copied().collect();
+    let ours = |l: &[u8]| {
+        let key = key_value(l).0;
+        TELEMETRY_KEYS.iter().any(|k| key.eq_ignore_ascii_case(k))
+    };
+    let mut out: Vec<u8> = lines(body).filter(|l| !ours(l)).flatten().copied().collect();
     if on {
         append(&mut out, TELEMETRY);
     }
@@ -182,10 +190,13 @@ mod tests {
     fn the_telemetry_line_is_added_once_and_taken_out_again() {
         let cfg = b"g_language = english\r\nsys_MaxFPS = 60\r\n";
         let on = merge_telemetry(cfg, true);
-        assert_eq!(on, b"g_language = english\r\nsys_MaxFPS = 60\r\ngrpc.client.server.enabled = 1\r\n");
+        assert_eq!(on, [&cfg[..], TELEMETRY].concat());
         assert_eq!(merge_telemetry(&on, true), on);
         assert_eq!(merge_telemetry(&on, false), cfg);
-        assert_eq!(merge_telemetry(b"GRPC.client.server.enabled=0\r\nx = 1", true), b"x = 1\r\ngrpc.client.server.enabled = 1\r\n");
+        // 4.10's line goes; the player's passphrase stays.
+        let old = b"GRPC.client.server.enabled=1\r\nserver.game.telemetry.passphrase = x\r\nx = 1";
+        assert_eq!(merge_telemetry(old, true), [&b"server.game.telemetry.passphrase = x\r\nx = 1\r\n"[..], TELEMETRY].concat());
+        assert_eq!(merge_telemetry(old, false), b"server.game.telemetry.passphrase = x\r\nx = 1");
     }
 
     #[test]
@@ -204,6 +215,6 @@ mod tests {
     #[test]
     fn an_unanswered_line_is_left_alone() {
         let cfg = b"r_DisplayInfo = 0\r\n";
-        assert_eq!(merge(cfg, GameLines { telemetry: Some(true), display_info: None }), b"r_DisplayInfo = 0\r\ngrpc.client.server.enabled = 1\r\n");
+        assert_eq!(merge(cfg, GameLines { telemetry: Some(true), display_info: None }), [&cfg[..], TELEMETRY].concat());
     }
 }

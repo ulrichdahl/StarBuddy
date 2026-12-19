@@ -933,13 +933,35 @@
     "title": "Game settings for the beacon window",
     "ask": "New for the beacon window: StarBuddy can add two lines to the game's user.cfg, which the game reads as it starts. Turn on the ticked ones?",
     "display_info": "Position text in the corner (r_DisplayInfo = 2): where the beacon window reads your position and which way you face",
-    "telemetry": "Game telemetry: your ship's heading in a planet's atmosphere, even hovering still, and the game's own speed",
+    "telemetry": "Game telemetry: your ship's heading in a planet's atmosphere, the game's own speed, the place and shard by the game's own names, and whether you are down",
     "display_infoHint": "Adds r_DisplayInfo = 2 to user.cfg, so you need not type it in the console each time. A higher level you set yourself is kept.",
-    "telemetryHint": "Adds grpc.client.server.enabled = 1 to user.cfg. The game shares it with this computer only.",
+    "telemetryHint": "Adds server.game.telemetry.enabled = 1 and server.game.telemetry.debug.displayinfo = 1 (for the shard) to user.cfg. The game shares it with this computer only, and only with programs that know its passphrase.",
     "restart": "The game reads user.cfg as it starts: restart the game after a change.",
     "yes": "Turn on",
     "no": "Not now",
     "saidYes": "Done. It works from the next time you start the game.",
     "saidNo": "Left off. You can turn them on later under Settings › Game install."
+  },
+  "telemetry": {
+    "title": "Telemetry passphrase",
+    "link": {
+      "idle": "Not in use: the beacon window is closed and game status sharing is off.",
+      "no-game": "No answer from the game: it is not running, or Game Telemetry is off.",
+      "no-passphrase": "The game wants a passphrase, and none was found.",
+      "refused": "The game refused the passphrase. Copy it again from the game's options.",
+      "not-ready": "The game has no passphrase yet. Turn Game Telemetry on in the game's options.",
+      "connected": "Connected",
+      "failed": "The game's telemetry could not be read. The client's log has the details."
+    },
+    "source": {
+      "settings": "Using the passphrase typed here.",
+      "game": "Using the passphrase from the game's own settings.",
+      "none": "No passphrase found in the game's settings."
+    },
+    "placeholder": "Paste the passphrase",
+    "savedPlaceholder": "Saved: paste a new one to replace it",
+    "save": "Save",
+    "useGame": "Use the game's",
+    "hint": "The client reads the passphrase from the game by itself. Paste one only if that fails: in the game, Options › Comms, FOIP, VR & Head Tracking › Game Telemetry Passphrase copies it. It is kept on this computer and sent only to the game."
   }
 }
