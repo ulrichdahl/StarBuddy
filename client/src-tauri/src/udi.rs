@@ -464,7 +464,7 @@ fn watch_manifest(dir: &Path, wake: std::sync::Arc<tokio::sync::Notify>) -> Opti
     use notify::Watcher;
     let mut watcher = notify::recommended_watcher(move |event: notify::Result<notify::Event>| {
         if let Ok(event) = event {
-            if event.paths.iter().any(|p| p.file_name().is_some_and(|n| n == "build_manifest.id")) {
+            if event.paths.iter().any(|p| p.file_name().is_some_and(|n| n == "build_manifest.id" || n == "Data.p4k")) {
                 wake.notify_one();
             }
         }
@@ -478,98 +478,183 @@ fn watch_manifest(dir: &Path, wake: std::sync::Arc<tokio::sync::Notify>) -> Opti
     Some(watcher)
 }
 
-/// Keep installed files current: at start, when the game's build changes,
-/// and every few hours, never while the game runs. A new build is seen in the
-/// launcher's build_manifest.id the moment patching writes it (a file watch,
-/// with a timer behind it); once patching has settled the files are brought
-/// up to date and the status window says the game is safe to start. Game.log's
-/// branch is the fallback for a folder without a manifest.
+/// The game's version a build is for: "sc-alpha-5.0.0 5.0.205.33738" is
+/// "5.0.0", as the website names the StarLabels file it serves.
+fn version_of(build: &str) -> Option<&str> {
+    build.split_whitespace().next()?.rsplit('-').next().filter(|v| v.chars().next().is_some_and(|c| c.is_ascii_digit()))
+}
+
+/// What says the game's files changed: the launcher's build and when
+/// Data.p4k was last written (a patch rewrites it even when the build's name
+/// stays).
+#[derive(Clone, PartialEq, Debug)]
+struct Stamp {
+    build: Option<String>,
+    data: Option<std::time::SystemTime>,
+}
+
+fn stamp(dir: &Path) -> Stamp {
+    Stamp {
+        build: crate::game_dir::installed_build(dir),
+        data: std::fs::metadata(dir.join("Data.p4k")).and_then(|m| m.modified()).ok(),
+    }
+}
+
+/// Log why the files were not checked, once until the reason changes.
+fn note(said: &mut String, why: String) {
+    if why != *said {
+        log::info!("UnitedDanes files: {why}");
+        *said = why;
+    }
+}
+
+/// Keep installed files current. The language file must be in place before
+/// the game reads it, a few seconds after it starts: so a patch is caught as
+/// the launcher writes it (build_manifest.id and Data.p4k, watched and timed),
+/// and the files are brought up to date as soon as the launcher is done with
+/// them, or at once if the game is started before that. A file made for
+/// another version than the game's is asked for again every two minutes
+/// until the website has the new one (every 30 s while the game runs). Also
+/// at start and every few hours.
+///
+/// Nothing here waits for the game to be closed: a leftover StarCitizen.exe
+/// once kept a patch's file from being installed for an hour (2026-12-19).
+/// Every reason for not checking is logged, once when it changes.
 pub fn start(app: &tauri::AppHandle) {
     let app = app.clone();
     tauri::async_runtime::spawn(async move {
         let wake = std::sync::Arc::new(tokio::sync::Notify::new());
         let mut watched: Option<(String, notify::RecommendedWatcher)> = None;
+        let mut seen: Option<Stamp> = None;
         let mut last_check: Option<Instant> = None;
         let mut last_profile: Option<Instant> = None;
-        let mut last_build: Option<String> = None;
-        // A new build is in, but the launcher may still be writing it.
-        let mut patching = false;
+        // A patch seen and not yet installed for: when it was seen.
+        let mut patch: Option<Instant> = None;
+        let mut said = String::new();
         loop {
-            // Woken at once by the watch; the timer is for a folder that
-            // cannot be watched, and for waiting out a patch.
-            let wait = if patching { Duration::from_secs(5) } else { Duration::from_secs(60) };
+            // Often: a game started on a new build reads its language file within
+            // seconds, and each look is two small file reads.
+            let wait = if patch.is_some() { Duration::from_secs(3) } else { Duration::from_secs(5) };
             let _ = tokio::time::timeout(wait, wake.notified()).await;
 
             let prefs = load_client_prefs(&app);
-            let Some(dir) = crate::game_dir::detect_game_log(app.clone()) else { continue };
-            if !prefs.udi.installed.contains_key(&dir) {
+            let Some(dir) = crate::game_dir::detect_game_log(app.clone()) else {
+                note(&mut said, "no game folder found".into());
                 continue;
-            }
+            };
+            let Some(installed) = prefs.udi.installed.get(&dir).cloned() else {
+                note(&mut said, format!("never installed in {dir}: nothing to keep current"));
+                continue;
+            };
             if watched.as_ref().map(|(d, _)| d) != Some(&dir) {
                 watched = watch_manifest(Path::new(&dir), wake.clone()).map(|w| (dir.clone(), w));
+                seen = None;
             }
             let session = app.try_state::<crate::game_session::SessionState>().map(|s| s.current()).unwrap_or_default();
-            if session.running || crate::main_window::game_running() {
-                // Started before StarBuddy said it was ready: too late to tell,
-                // and the build is the one running now.
-                if std::mem::take(&mut patching) {
-                    last_build = crate::game_dir::installed_build(Path::new(&dir));
+            let running = session.running || crate::main_window::game_running();
+            let now = stamp(Path::new(&dir));
+            if let Some(before) = seen.as_ref().filter(|b| **b != now) {
+                if patch.is_none() {
+                    log::info!(
+                        "UnitedDanes files: the game's files changed ({} → {}); updating once the launcher is done",
+                        before.build.as_deref().unwrap_or("?"),
+                        now.build.as_deref().unwrap_or("?")
+                    );
+                    patch = Some(Instant::now());
                 }
-                continue;
             }
-            let manifest = crate::game_dir::installed_build(Path::new(&dir));
-            let from_manifest = manifest.is_some();
-            let build = manifest.or(session.branch.clone());
-            let new_build = build.is_some() && build != last_build;
-            // A build that changed while StarBuddy ran, not the one found at
-            // start: that is a patch, and the player is told when it is ready.
-            if new_build && last_build.is_some() && from_manifest {
-                patching = true;
-            }
-            if patching {
-                let still_writing = ["Data.p4k", "build_manifest.id"]
+            let first = seen.is_none();
+            seen = Some(now.clone());
+            let build = now.build.clone().or(session.branch.clone());
+            // The file installed is for another version than the game's.
+            let behind = match (build.as_deref().and_then(version_of), installed.game_version.as_deref()) {
+                (Some(game), Some(file)) => game != file,
+                _ => false,
+            };
+            if patch.is_some() {
+                let settling = ["Data.p4k", "build_manifest.id"]
                     .iter()
                     .any(|f| age(&Path::new(&dir).join(f)).is_some_and(|a| a < PATCH_SETTLED));
-                if still_writing {
+                // The game started before the launcher looked done: install now,
+                // it reads the language file in a few seconds.
+                if settling && !running {
+                    note(&mut said, "waiting for the launcher to finish writing the game's files".into());
                     continue;
                 }
             }
-            let due = last_check.is_none_or(|t| t.elapsed() >= Duration::from_secs(3 * 3600));
-            let profile_due = last_profile.is_none_or(|t| t.elapsed() >= Duration::from_secs(600));
-            if !(new_build || due || (prefs.udi.auto_install && profile_due)) {
+            let every = if behind {
+                if running {
+                    Duration::from_secs(30)
+                } else {
+                    Duration::from_secs(120)
+                }
+            } else {
+                Duration::from_secs(3 * 3600)
+            };
+            let due = first || last_check.is_none_or(|t| t.elapsed() >= every);
+            let profile_due = prefs.udi.auto_install && last_profile.is_none_or(|t| t.elapsed() >= Duration::from_secs(600));
+            if !(patch.is_some() || due || profile_due) {
                 continue;
             }
             if !matches!(token(&app, false).await, Ok(Some(_))) {
-                if patching {
-                    patching = false;
-                    last_build = build.clone();
+                note(&mut said, "not linked to UnitedDanes".into());
+                if patch.take().is_some() && !running {
                     tell_patched(&app, &dir, Err("not linked to UnitedDanes".into()));
                 }
                 continue;
             }
             let mut new_send = false;
-            if prefs.udi.auto_install && profile_due {
+            if profile_due {
                 last_profile = Some(Instant::now());
                 if let Ok(Some(p)) = udi_profile(app.clone()).await {
                     new_send = prefs.udi.revision != Some(p.revision);
                 }
             }
-            if !(new_build || due || new_send) {
+            if !(patch.is_some() || due || new_send) {
                 continue;
             }
-            if new_build {
-                log::info!("game build {} found; checking the UnitedDanes files", build.as_deref().unwrap_or("?"));
-            }
-            last_build = build.clone();
+            let why = if patch.is_some() {
+                "a patch"
+            } else if first {
+                "StarBuddy started"
+            } else if behind {
+                "the file installed is for another game version"
+            } else if new_send {
+                "new settings on UnitedDanes"
+            } else {
+                "the regular check"
+            };
+            log::info!(
+                "UnitedDanes files: checking for {} ({why}; game {}, file for {}{})",
+                build.as_deref().unwrap_or("?"),
+                if running { "running" } else { "not running" },
+                installed.game_version.as_deref().unwrap_or("?"),
+                patch.map(|t| format!(", patch seen {} s ago", t.elapsed().as_secs())).unwrap_or_default()
+            );
+            said.clear();
             last_check = Some(Instant::now());
             let result = install_into(&app, &dir, false).await;
             match &result {
-                Ok(r) if r.ini || r.cfg => log::info!("UnitedDanes files brought up to date (global.ini {}, user.cfg {})", r.ini, r.cfg),
-                Ok(_) => {}
+                Ok(r) if r.ini || r.cfg => log::info!(
+                    "UnitedDanes files brought up to date (global.ini {}, user.cfg {}, file for {})",
+                    r.ini,
+                    r.cfg,
+                    r.game_version.as_deref().unwrap_or("?")
+                ),
+                Ok(_) => log::info!("UnitedDanes files already current"),
                 Err(e) => log::info!("UnitedDanes files not checked: {e}"),
             }
-            if std::mem::take(&mut patching) {
-                tell_patched(&app, &dir, result.map(|_| ()));
+            if let Some(file) = load_client_prefs(&app).udi.installed.get(&dir).and_then(|i| i.game_version.clone()) {
+                if build.as_deref().and_then(version_of).is_some_and(|game| game != file) {
+                    note(&mut said, format!("the website has StarLabels for {file} only; asking again every two minutes"));
+                }
+            }
+            if patch.take().is_some() {
+                if running {
+                    log::info!("UnitedDanes files: installed while the game was starting");
+                } else {
+                    tell_patched(&app, &dir, result.map(|_| ()));
+                }
             }
         }
     });
@@ -614,6 +699,13 @@ mod tests {
         assert_ne!(t, mint().unwrap());
         assert!(!valid_token("short"));
         assert!(!valid_token(&format!("{}=", &t[..42])));
+    }
+
+    #[test]
+    fn a_build_names_the_game_version_its_file_is_for() {
+        assert_eq!(version_of("sc-alpha-5.0.0 5.0.205.33738"), Some("5.0.0"));
+        assert_eq!(version_of("sc-alpha-4.10.0"), Some("4.10.0"));
+        assert_eq!(version_of("weird"), None);
     }
 
     #[test]
