@@ -281,9 +281,9 @@ body {
   .sb-cols { flex-direction: column; align-items: stretch; }
 }
 
-/* The four status boxes along the top: state and switch on one line, what it
-   means under them. */
-/* As many boxes as there are things watched, as narrow as 190px before they wrap. */
+/* The status boxes along the top: dot, label and switch on one line, the state
+   under them, then what it means. As many boxes as there are things watched,
+   as narrow as 190px before they wrap. */
 .sb-status4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
 .sb-status {
   display: flex;
@@ -297,7 +297,7 @@ body {
 }
 .sb-status-line { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .sb-status-line .sb-eyebrow { margin: 0; white-space: nowrap; }
-.sb-status-state { font-weight: 600; font-size: 14px; color: #fff; white-space: nowrap; }
+.sb-status-state { font-weight: 600; font-size: 14px; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sb .sb-status-btn { margin-left: auto; flex: none; padding: 3px 8px; font-size: 10.5px; }
 .sb-status-sub { color: var(--muted); font-size: 11.5px; line-height: 1.35; }
 

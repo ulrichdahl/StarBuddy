@@ -21,8 +21,8 @@ function Card({ label, children, className = "" }: { label: string; children: Re
 }
 
 /**
- * One of the four status boxes along the top of Home: a dot, a short label,
- * the state and its switch on one line, and what it means under them.
+ * One of the status boxes along the top of Home: a dot, a short label and
+ * its switch on one line, the state under them, then what it means.
  */
 function StatusBox({
   label,
@@ -42,9 +42,9 @@ function StatusBox({
       <div className="sb-status-line">
         <span className={`sb-dot ${dot}`} />
         <span className="sb-eyebrow">{label}</span>
-        <span className="sb-status-state">{state}</span>
         {action}
       </div>
+      <div className="sb-status-state">{state}</div>
       <div className="sb-status-sub">{children}</div>
     </section>
   );
