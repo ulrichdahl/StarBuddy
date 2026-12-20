@@ -552,14 +552,16 @@
       "watcher": "Game.log",
       "reading": "Screen",
       "presence": "Game status",
-      "telemetry": "Telemetry"
+      "telemetry": "Telemetry",
+      "udi": "StarLabels"
     },
     "btn": {
       "stop": "Stop",
       "start": "Start",
       "off": "Turn off",
       "on": "Turn on",
-      "share": "Share"
+      "share": "Share",
+      "connect": "Connect"
     },
     "allRunning": "All running",
     "readingSource": "Reading {{source}}. Refinery reads and scanning need it.",
@@ -573,6 +575,18 @@
       "connected": "Connected",
       "failed": "Failed",
       "inMenu": "Connected; the game is in its menu."
+    },
+    "udi": {
+      "connected": "Connected",
+      "fresh": "New settings",
+      "notConnected": "Not connected",
+      "waiting": "Waiting",
+      "unreachable": "Unreachable",
+      "installed": "Installed for game {{version}}, {{when}}.",
+      "auto": "New versions install by themselves.",
+      "manual": "Install new versions under Tools.",
+      "hint": "UnitedDanes' StarLabels (names) and StarConfig (game settings), installed into the game for you.",
+      "unreachableHint": "uniteddanes.org could not be reached; asking again in a minute."
     }
   },
   "refinery": {

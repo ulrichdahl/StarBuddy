@@ -552,14 +552,16 @@
       "watcher": "Game.log",
       "reading": "Skærm",
       "presence": "Spilstatus",
-      "telemetry": "Telemetri"
+      "telemetry": "Telemetri",
+      "udi": "StarLabels"
     },
     "btn": {
       "stop": "Stop",
       "start": "Start",
       "off": "Slå fra",
       "on": "Slå til",
-      "share": "Del"
+      "share": "Del",
+      "connect": "Forbind"
     },
     "allRunning": "Alle kører",
     "readingSource": "Læser {{source}}. Raffinaderiaflæsning og scanning bruger det.",
@@ -573,6 +575,18 @@
       "connected": "Forbundet",
       "failed": "Fejl",
       "inMenu": "Forbundet; spillet står i sin menu."
+    },
+    "udi": {
+      "connected": "Forbundet",
+      "fresh": "Nye indstillinger",
+      "notConnected": "Ikke forbundet",
+      "waiting": "Venter",
+      "unreachable": "Kan ikke nås",
+      "installed": "Installeret til spil {{version}}, {{when}}.",
+      "auto": "Nye versioner installeres af sig selv.",
+      "manual": "Installér nye versioner under Værktøjer.",
+      "hint": "UnitedDanes' StarLabels (navne) og StarConfig (spilindstillinger), installeret i spillet for dig.",
+      "unreachableHint": "uniteddanes.org kunne ikke nås; spørger igen om et minut."
     }
   },
   "refinery": {

@@ -208,6 +208,122 @@ function TelemetryCard() {
   );
 }
 
+interface UdiStatus {
+  linked: boolean;
+  auto_install: boolean;
+  revision: number | null;
+  game_version: string | null;
+  installed_at: string | null;
+}
+interface UdiProfile {
+  revision: number;
+}
+
+/**
+ * United Danes' StarLabels and StarConfig (udi.rs): connected once the
+ * player has sent settings from uniteddanes.org; Connect opens that page and
+ * waits for the Send, as the card under Tools does.
+ */
+function UdiBox() {
+  const { t, i18n } = useTranslation();
+  const [status, setStatus] = useState<UdiStatus | null>(null);
+  const [profile, setProfile] = useState<UdiProfile | null | undefined>(undefined);
+  const [error, setError] = useState<string | null>(null);
+  const [waiting, setWaiting] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const refresh = async () => {
+    const s = await invoke<UdiStatus>("udi_status").catch(() => null);
+    if (s) setStatus(s);
+    try {
+      setProfile(await invoke<UdiProfile | null>("udi_profile"));
+      setError(null);
+    } catch (e) {
+      setError(String(e));
+    }
+  };
+  useEffect(() => {
+    void refresh();
+    // Quickly while waiting for the Send on the page, else now and then.
+    const id = window.setInterval(() => void refresh(), waiting ? 5_000 : 60_000);
+    const stop = waiting ? window.setTimeout(() => setWaiting(false), 30 * 60_000) : 0;
+    return () => {
+      window.clearInterval(id);
+      window.clearTimeout(stop);
+    };
+  }, [waiting]);
+  useEffect(() => {
+    if (waiting && profile) setWaiting(false);
+  }, [waiting, profile]);
+  const connect = async () => {
+    setError(null);
+    try {
+      await invoke("udi_link", { lang: i18n.language.slice(0, 2), tool: "labels" });
+      setWaiting(true);
+    } catch (e) {
+      setError(String(e));
+    }
+  };
+  const install = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      await invoke("udi_install");
+      await refresh();
+    } catch (e) {
+      setError(String(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+  const connected = !!profile;
+  const fresh = connected && profile.revision !== status?.revision;
+  const unreachable = profile === undefined && error !== null;
+  const dot = connected ? (fresh ? "warn" : "") : unreachable ? "bad" : waiting ? "warn" : "off";
+  const state = connected
+    ? fresh
+      ? t("home.udi.fresh")
+      : t("home.udi.connected")
+    : unreachable
+      ? t("home.udi.unreachable")
+      : waiting
+        ? t("home.udi.waiting")
+        : t("home.udi.notConnected");
+  const installed = status?.installed_at
+    ? t("home.udi.installed", {
+        version: status.game_version ?? "?",
+        when: new Date(Number(status.installed_at) * 1000).toLocaleString(i18n.language, { dateStyle: "short", timeStyle: "short" }),
+      })
+    : null;
+  return (
+    <StatusBox
+      label={t("home.short.udi")}
+      dot={dot}
+      state={state}
+      action={
+        !connected ? (
+          <button type="button" className="sb-status-btn" disabled={profile === undefined && !error} onClick={() => void connect()}>
+            {t("home.btn.connect")}
+          </button>
+        ) : fresh ? (
+          <button type="button" className="sb-status-btn" disabled={busy} onClick={() => void install()}>
+            {t("udi.install")}
+          </button>
+        ) : undefined
+      }
+    >
+      {error && !unreachable
+        ? error
+        : unreachable
+          ? t("home.udi.unreachableHint")
+          : waiting
+            ? t("udi.waiting")
+            : connected
+              ? [installed, status?.auto_install ? t("home.udi.auto") : t("home.udi.manual")].filter(Boolean).join(" ")
+              : t("home.udi.hint")}
+    </StatusBox>
+  );
+}
+
 const TRACKER_KEY = "starbuddy.homeTracker";
 
 /** The tracker Home last showed; the refinery orders until one is picked. */
@@ -431,6 +547,7 @@ export function Home({
         <WatcherCard watcher={watcher} canStart={canStart} />
         <ReadingCard onReadingSettings={onReadingSettings} />
         <TelemetryCard />
+        <UdiBox />
         <PresenceCard />
       </div>
       <div className="sb-cols sb-home-body">

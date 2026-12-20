@@ -10,6 +10,7 @@ Home is what the client opens on. It shows at a glance whether everything is run
 - **Game.log:** whether the log watcher is running, and how many events it has sent this session. `Start` and `Stop` it here.
 - **Screen:** whether screen reading is on. Refinery reads and scanning need it. See [Screen reading](client-screen-reading).
 - **Telemetry:** whether the game's telemetry is connected, and where the game says you are and on which shard. Red when the game refused the passphrase; grey when nothing needs it, with the beacon window closed and game status not shared. See [Game telemetry](client-beacons).
+- **StarLabels:** whether the client is connected to UnitedDanes' StarLabels and StarConfig, and for which game version the files were installed. `Connect` opens the setup page on uniteddanes.org; press `Send to StarBuddy` there. Amber with `Install` when new settings are waiting. See [StarLabels](starlabels).
 - **Game status:** whether you share your game status with your main org: whether you play, where, in which ship and on which shard. It is off until you press `Share`. Turned off, the website forgets it at once.
 
 ## Below the boxes
