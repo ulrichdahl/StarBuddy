@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "patch": "4.10",
-    "updated": "2026-09-03",
+    "patch": "5.0",
+    "updated": "2026-12-21",
     "source": "Data.p4k > Game2.dcb > libs/foundry/records/crafting/qualityquantization/quantization_<material>.xml",
     "notes": "Every material's eight quality bands, read out of the game's own DataCore rather than scraped: a terminal never shows a quality that is not one of these. Extract with `unp4k extract <Data.p4k> \"*.dcb\"` then `starbreaker dcb extract --dcb Game2.dcb -o <dir> --format xml`, and read the mappedValue of each band. A material matches a resource type by name, by \"<name> (...)\" for its ore and raw variants, and by anything in `also`. The 500 that crafting materials also carry is not from here - it is what dismantling looted spawned gear returns - so the sync adds it to every refined and gem row instead."
   },
@@ -156,6 +156,110 @@
     {
       "name": "Tungsten",
       "bands": [363, 530, 662, 787, 858, 902, 964, 1000]
+    },
+    {
+      "name": "Amioshi Plague",
+      "bands": [313, 566, 636, 732, 852, 906, 984, 1000]
+    },
+    {
+      "name": "Blue Bilva",
+      "bands": [358, 584, 632, 795, 895, 929, 985, 1000]
+    },
+    {
+      "name": "Bluemoon Fungus",
+      "also": ["Miner's Horn"],
+      "bands": [328, 584, 686, 765, 810, 907, 967, 1000]
+    },
+    {
+      "name": "Decari Pod",
+      "bands": [393, 505, 655, 790, 883, 940, 998, 1000]
+    },
+    {
+      "name": "Degnous Root",
+      "bands": [252, 524, 634, 785, 829, 934, 980, 1000]
+    },
+    {
+      "name": "Fotia Seedpod",
+      "bands": [386, 539, 687, 785, 830, 905, 989, 1000]
+    },
+    {
+      "name": "Gasping Weevil Eggs",
+      "bands": [305, 354, 600, 748, 841, 927, 988, 1000]
+    },
+    {
+      "name": "Golden Medmon",
+      "bands": [361, 508, 687, 743, 882, 901, 984, 1000]
+    },
+    {
+      "name": "Heart of the Woods",
+      "bands": [398, 544, 604, 771, 896, 945, 993, 1000]
+    },
+    {
+      "name": "Jumping Limes",
+      "bands": [312, 525, 680, 722, 815, 926, 985, 1000]
+    },
+    {
+      "name": "Kopion Horn",
+      "bands": [259, 511, 661, 776, 838, 947, 992, 1000]
+    },
+    {
+      "name": "Lunes",
+      "bands": [302, 520, 672, 750, 872, 934, 978, 1000]
+    },
+    {
+      "name": "Marok Gem",
+      "bands": [281, 505, 679, 734, 866, 903, 987, 1000]
+    },
+    {
+      "name": "Oza",
+      "bands": [270, 561, 654, 708, 871, 944, 966, 1000]
+    },
+    {
+      "name": "Pingala Seeds",
+      "bands": [368, 513, 601, 730, 884, 947, 980, 1000]
+    },
+    {
+      "name": "Pitambu",
+      "bands": [329, 599, 697, 781, 820, 911, 979, 1000]
+    },
+    {
+      "name": "Prota",
+      "bands": [368, 533, 678, 788, 809, 931, 987, 1000]
+    },
+    {
+      "name": "Quasi Grazer Egg",
+      "also": ["Desert Quasi Grazer Egg", "Boreal Quasi Grazer Egg", "Grassland Quasi Grazer Egg"],
+      "bands": [349, 545, 625, 790, 889, 918, 978, 1000]
+    },
+    {
+      "name": "Quasi Grazer Tongue",
+      "bands": [254, 548, 661, 776, 858, 907, 968, 1000]
+    },
+    {
+      "name": "Ranta Dung",
+      "bands": [263, 558, 692, 739, 856, 920, 996, 1000]
+    },
+    {
+      "name": "Revenant Pod",
+      "bands": [379, 541, 694, 793, 881, 919, 962, 1000]
+    },
+    {
+      "name": "Sunset Berries",
+      "bands": [266, 555, 679, 711, 830, 938, 973, 1000]
+    },
+    {
+      "name": "Valakkar Fang",
+      "also": ["Irradiated Valakkar Fang"],
+      "bands": [294, 529, 640, 761, 868, 902, 951, 1000]
+    },
+    {
+      "name": "Valakkar Pearl",
+      "also": ["Irradiated Valakkar Pearl"],
+      "bands": [396, 584, 660, 790, 834, 912, 964, 1000]
+    },
+    {
+      "name": "Yormandi Eye",
+      "bands": [391, 515, 663, 794, 807, 938, 978, 1000]
     }
   ]
 }
