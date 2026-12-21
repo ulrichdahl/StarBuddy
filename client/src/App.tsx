@@ -154,6 +154,8 @@ function App() {
         <UpdateBanner update={update} dismissed={updateDismissed} onDismiss={() => setUpdateDismissed(true)} />
         <TelemetryBanner />
         <Home
+          connection={connection}
+          onConnection={setConnection}
           watcher={watcher}
           canStart={canStart}
           onReadingSettings={() => {

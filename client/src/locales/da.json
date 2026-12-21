@@ -553,7 +553,8 @@
       "reading": "Skærm",
       "presence": "Spilstatus",
       "telemetry": "Telemetri",
-      "udi": "StarLabels"
+      "udi": "StarLabels",
+      "website": "Hjemmeside"
     },
     "btn": {
       "stop": "Stop",
@@ -561,7 +562,10 @@
       "off": "Slå fra",
       "on": "Slå til",
       "share": "Del",
-      "connect": "Forbind"
+      "connect": "Forbind",
+      "open": "Åbn",
+      "link": "Forbind",
+      "signIn": "Log ind"
     },
     "allRunning": "Alle kører",
     "readingSource": "Læser {{source}}. Raffinaderiaflæsning og scanning bruger det.",
@@ -587,6 +591,18 @@
       "manual": "Installér nye versioner under Værktøjer.",
       "hint": "UnitedDanes' StarLabels (navne) og StarConfig (spilindstillinger), installeret i spillet for dig.",
       "unreachableHint": "uniteddanes.org kunne ikke nås; spørger igen om et minut."
+    },
+    "website": {
+      "connected": "Forbundet",
+      "unreachable": "Kan ikke nås",
+      "notLinked": "Ikke forbundet",
+      "rejected": "Logget ud",
+      "waiting": "Venter",
+      "as": "Logget ind som {{name}} på {{host}}.",
+      "unreachableHint": "{{host}} svarer ikke; spørger igen hvert 30. sekund.",
+      "hint": "Forbind klienten med StarBuddy-hjemmesiden for din org, events og deling.",
+      "rejectedHint": "Hjemmesiden accepterer ikke længere denne computer. Log ind igen.",
+      "approve": "Godkend koden {{code}} i browseren."
     }
   },
   "refinery": {

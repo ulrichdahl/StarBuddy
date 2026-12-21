@@ -250,6 +250,7 @@ pub fn run() {
             pairing::pair_browser_start,
             pairing::pair_browser_cancel,
             pairing::unpair,
+            pairing::server_reachable,
             pairing::sync_events,
             pairing::fetch_status,
             rsi_status::rsi_status_latest,

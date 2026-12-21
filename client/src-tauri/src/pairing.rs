@@ -93,6 +93,21 @@ pub fn get_connection(app: tauri::AppHandle) -> ConnectionView {
     view(load_settings(&app).as_ref())
 }
 
+/// Whether the paired website answers its health check (`/up`), for
+/// Home; None when not paired.
+#[tauri::command]
+pub async fn server_reachable(app: tauri::AppHandle) -> Option<bool> {
+    let settings = load_settings(&app).filter(|s| !s.token.is_empty())?;
+    let url = format!("{}/up", settings.server_url.trim_end_matches('/'));
+    let ok = http::client()
+        .get(url)
+        .timeout(std::time::Duration::from_secs(8))
+        .send()
+        .await
+        .is_ok_and(|r| r.status().is_success());
+    Some(ok)
+}
+
 #[tauri::command]
 pub fn unpair(app: tauri::AppHandle) -> Result<ConnectionView, String> {
     let path = settings_path(&app)?;

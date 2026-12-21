@@ -4,7 +4,9 @@ import { listen } from "@tauri-apps/api/event";
 import { useTranslation } from "react-i18next";
 import { asSeverity, localTime, onRsiStatus, type RsiStatusUpdate } from "../status";
 import { TRACKER_HOOKS, TRACKER_KINDS, type TrackerKind } from "../overlay/trackers";
-import { kindLabel, type HotkeyInfo, type Reading } from "./types";
+import { openUrl } from "@tauri-apps/plugin-opener";
+import { kindLabel, type ConnectionView, type HotkeyInfo, type Reading } from "./types";
+import { DEFAULT_SERVER } from "./ServerPanel";
 import type { Watcher } from "./WatcherPanel";
 
 /** The overlay windows the player can pin over the game, with their hotkey actions. */
@@ -324,6 +326,94 @@ function UdiBox() {
   );
 }
 
+interface BrowserStart {
+  user_code: string;
+  verification_uri_complete: string;
+}
+interface BrowserOutcome {
+  state: "done" | "denied" | "expired" | "error";
+  message: string | null;
+  connection: ConnectionView | null;
+}
+
+/**
+ * The StarBuddy website this client is paired with: whether it answers, and
+ * Open to go there. Not paired: Link signs in with the browser on the
+ * default website, as the first-run setup does.
+ */
+function WebsiteBox({ connection, onConnection }: { connection: ConnectionView | null; onConnection: (c: ConnectionView) => void }) {
+  const { t } = useTranslation();
+  const [up, setUp] = useState<boolean | null>(null);
+  const [waiting, setWaiting] = useState<BrowserStart | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const paired = !!connection?.paired;
+  useEffect(() => {
+    if (!paired) {
+      setUp(null);
+      return;
+    }
+    const ask = () => invoke<boolean | null>("server_reachable").then(setUp).catch(() => setUp(false));
+    void ask();
+    const id = window.setInterval(ask, 30_000);
+    return () => window.clearInterval(id);
+  }, [paired, connection?.server_url]);
+  useEffect(() => {
+    const un = listen<BrowserOutcome>("pair-browser", (e) => {
+      setWaiting(null);
+      const o = e.payload;
+      if (o.state === "done" && o.connection) onConnection(o.connection);
+      else setError(o.state === "denied" ? t("server.browser.denied") : o.state === "expired" ? t("server.browser.expired") : (o.message ?? t("server.browser.failed")));
+    }).catch(() => null);
+    return () => void un.then((f) => f?.());
+  }, []);
+  const signIn = async () => {
+    setError(null);
+    try {
+      setWaiting(await invoke<BrowserStart>("pair_browser_start", { serverUrl: connection?.rejected ? connection.server_url : DEFAULT_SERVER }));
+    } catch (e) {
+      setError(String(e));
+    }
+  };
+  const host = (connection?.server_url ?? "").replace(/^https?:\/\//, "");
+  const dot = paired ? (up === false ? "bad" : up ? "" : "off") : connection?.rejected ? "bad" : waiting ? "warn" : "off";
+  const state = paired
+    ? up === false
+      ? t("home.website.unreachable")
+      : t("home.website.connected")
+    : connection?.rejected
+      ? t("home.website.rejected")
+      : waiting
+        ? t("home.website.waiting")
+        : t("home.website.notLinked");
+  const action = paired ? (
+    <button type="button" className="sb-status-btn" onClick={() => void openUrl(connection!.server_url).catch(() => {})}>
+      {t("home.btn.open")}
+    </button>
+  ) : waiting ? (
+    <button type="button" className="sb-status-btn" onClick={() => void openUrl(waiting.verification_uri_complete).catch(() => {})}>
+      {t("home.btn.open")}
+    </button>
+  ) : (
+    <button type="button" className="sb-status-btn" onClick={() => void signIn()}>
+      {connection?.rejected ? t("home.btn.signIn") : t("home.btn.link")}
+    </button>
+  );
+  return (
+    <StatusBox label={t("home.short.website")} dot={dot} state={state} action={action}>
+      {error ??
+        (paired
+          ? up === false
+            ? t("home.website.unreachableHint", { host })
+            : t("home.website.as", { name: connection!.user_name, host })
+          : waiting
+            ? t("home.website.approve", { code: waiting.user_code })
+            : connection?.rejected
+              ? t("home.website.rejectedHint")
+              : t("home.website.hint"))}
+    </StatusBox>
+  );
+}
+
 const TRACKER_KEY = "starbuddy.homeTracker";
 
 /** The tracker Home last showed; the refinery orders until one is picked. */
@@ -531,10 +621,14 @@ function OverlaysCard() {
  * pin over the game.
  */
 export function Home({
+  connection,
+  onConnection,
   watcher,
   canStart,
   onReadingSettings,
 }: {
+  connection: ConnectionView | null;
+  onConnection: (c: ConnectionView) => void;
   watcher: Watcher;
   canStart: boolean;
   /** Settings, opened on its Screen reading tab. */
@@ -544,6 +638,7 @@ export function Home({
     <div className="sb-home">
       <div className="sb-status4">
         <ServersCard />
+        <WebsiteBox connection={connection} onConnection={onConnection} />
         <WatcherCard watcher={watcher} canStart={canStart} />
         <ReadingCard onReadingSettings={onReadingSettings} />
         <TelemetryCard />

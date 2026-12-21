@@ -553,7 +553,8 @@
       "reading": "Screen",
       "presence": "Game status",
       "telemetry": "Telemetry",
-      "udi": "StarLabels"
+      "udi": "StarLabels",
+      "website": "Website"
     },
     "btn": {
       "stop": "Stop",
@@ -561,7 +562,10 @@
       "off": "Turn off",
       "on": "Turn on",
       "share": "Share",
-      "connect": "Connect"
+      "connect": "Connect",
+      "open": "Open",
+      "link": "Link",
+      "signIn": "Sign in"
     },
     "allRunning": "All running",
     "readingSource": "Reading {{source}}. Refinery reads and scanning need it.",
@@ -587,6 +591,18 @@
       "manual": "Install new versions under Tools.",
       "hint": "UnitedDanes' StarLabels (names) and StarConfig (game settings), installed into the game for you.",
       "unreachableHint": "uniteddanes.org could not be reached; asking again in a minute."
+    },
+    "website": {
+      "connected": "Connected",
+      "unreachable": "Unreachable",
+      "notLinked": "Not linked",
+      "rejected": "Signed out",
+      "waiting": "Waiting",
+      "as": "Signed in as {{name}} on {{host}}.",
+      "unreachableHint": "{{host}} does not answer; asking again every 30 seconds.",
+      "hint": "Link the client to the StarBuddy website for your org, events and sharing.",
+      "rejectedHint": "The website no longer accepts this computer. Sign in again.",
+      "approve": "Approve code {{code}} in the browser."
     }
   },
   "refinery": {

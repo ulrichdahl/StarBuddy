@@ -7,6 +7,7 @@ Home is what the client opens on. It shows at a glance whether everything is run
 ## The status boxes
 
 - **Servers:** the Star Citizen services, from RSI's status page. Amber with a countdown when maintenance is announced.
+- **Website:** whether the StarBuddy website the client is linked to answers, and who you are signed in as. `Open` opens it in the browser. Not linked, `Link` signs in on starbuddy.uniteddanes.org with the browser: approve the code it shows. Red with `Sign in` when the website no longer accepts this computer.
 - **Game.log:** whether the log watcher is running, and how many events it has sent this session. `Start` and `Stop` it here.
 - **Screen:** whether screen reading is on. Refinery reads and scanning need it. See [Screen reading](client-screen-reading).
 - **Telemetry:** whether the game's telemetry is connected, and where the game says you are and on which shard. Red when the game refused the passphrase; grey when nothing needs it, with the beacon window closed and game status not shared. See [Game telemetry](client-beacons).
