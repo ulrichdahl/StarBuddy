@@ -106,6 +106,78 @@ export function TelemetryPanel() {
       ))}
       <p className="hint">{t("gameLines.restart")}</p>
       {error && <p className="error">{error}</p>}
+      <TelemetryLink />
     </section>
+  );
+}
+
+/** How the link to the game's telemetry stands (location/telemetry.rs). */
+interface TelemetryStatus {
+  link: "idle" | "no-game" | "no-passphrase" | "refused" | "not-ready" | "connected" | "failed";
+  /** Where the passphrase comes from: typed here, or the game's own profile. */
+  source: "settings" | "game" | null;
+  typed: boolean;
+  place: string | null;
+  shard: string | null;
+}
+
+/**
+ * From 5.0 the game asks every program for its telemetry passphrase. The
+ * client reads it from the game's profile; one typed here wins. The stored
+ * one is never shown back.
+ */
+function TelemetryLink() {
+  const { t } = useTranslation();
+  const [status, setStatus] = useState<TelemetryStatus | null>(null);
+  const [typed, setTyped] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  useEffect(() => {
+    const ask = () => invoke<TelemetryStatus>("telemetry_status").then(setStatus).catch(() => {});
+    void ask();
+    const id = window.setInterval(ask, 3000);
+    return () => window.clearInterval(id);
+  }, []);
+  const save = async (passphrase: string) => {
+    setError(null);
+    try {
+      setStatus(await invoke<TelemetryStatus>("telemetry_passphrase_set", { passphrase }));
+      setTyped("");
+    } catch (e) {
+      setError(String(e));
+    }
+  };
+  if (!status) return null;
+  return (
+    <div>
+      <h3>{t("telemetry.title")}</h3>
+      <p>
+        <span className={`sb-dot ${status.link === "connected" ? "" : status.link === "refused" || status.link === "no-passphrase" || status.link === "failed" ? "bad" : "off"}`} />{" "}
+        {t(`telemetry.link.${status.link}`)}
+        {status.link === "connected" && status.place && ` · ${status.place}`}
+        {status.link === "connected" && status.shard && ` · ${status.shard}`}
+      </p>
+      <p className="hint">{status.source ? t(`telemetry.source.${status.source}`) : t("telemetry.source.none")}</p>
+      <div className="row">
+        <input
+          type="password"
+          autoComplete="off"
+          placeholder={status.typed ? t("telemetry.savedPlaceholder") : t("telemetry.placeholder")}
+          aria-label={t("telemetry.placeholder")}
+          value={typed}
+          onChange={(e) => setTyped(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && typed.trim() && void save(typed)}
+        />
+        <button disabled={!typed.trim()} onClick={() => void save(typed)}>
+          {t("telemetry.save")}
+        </button>
+        {status.typed && (
+          <button className="sb-ghost" onClick={() => void save("")}>
+            {t("telemetry.useGame")}
+          </button>
+        )}
+      </div>
+      <p className="hint">{t("telemetry.hint")}</p>
+      {error && <p className="error">{error}</p>}
+    </div>
   );
 }

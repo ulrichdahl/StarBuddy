@@ -58,6 +58,8 @@ function App() {
   const [connection, setConnection] = useState<ConnectionView | null>(null);
   const [update, setUpdate] = useState<UpdateCheck | null>(null);
   const [updateDismissed, setUpdateDismissed] = useState(false);
+  /** When the last update check answered, for Home's Version box. */
+  const [updateCheckedAt, setUpdateCheckedAt] = useState<Date | null>(null);
   // First-run setup: on the first start of a client that is not paired, and
   // again whenever Settings asks for it.
   const [setupOpen, setSetupOpen] = useState(false);
@@ -69,23 +71,25 @@ function App() {
   // A client left running hears of a new build too: ask again every half
   // hour (GitHub allows 60 unauthenticated calls an hour). A newer build than
   // the one dismissed shows the banner again.
+  // Also from Home's Version box, on the player's word: then a dismissed
+  // banner comes back if there is anything newer.
+  const checkUpdate = async (asked = false) => {
+    const info = await invoke<UpdateCheck>("check_for_update");
+    setUpdateCheckedAt(new Date());
+    setUpdate((old) => {
+      if (asked || (old && (old.latest !== info.latest || old.latest_dev !== info.latest_dev))) setUpdateDismissed(false);
+      return info;
+    });
+    return info;
+  };
   useEffect(() => {
-    const every = window.setInterval(() => {
-      invoke<UpdateCheck>("check_for_update")
-        .then((info) => {
-          setUpdate((old) => {
-            if (old && (old.latest !== info.latest || old.latest_dev !== info.latest_dev)) setUpdateDismissed(false);
-            return info;
-          });
-        })
-        .catch(() => {});
-    }, 30 * 60_000);
+    const every = window.setInterval(() => void checkUpdate().catch(() => {}), 30 * 60_000);
     return () => window.clearInterval(every);
   }, []);
 
   useEffect(() => {
     // Errors (offline, rate-limited, odd tag) mean "no update info", never an update.
-    invoke<UpdateCheck>("check_for_update").then(setUpdate).catch(() => {});
+    void checkUpdate().catch(() => {});
     invoke<{ version: string }>("app_version").then((v) => setVersion(v.version)).catch(() => {});
     // The pairing, for every section that talks to the website, not only for
     // the Settings panel that changes it.
@@ -154,6 +158,11 @@ function App() {
         <UpdateBanner update={update} dismissed={updateDismissed} onDismiss={() => setUpdateDismissed(true)} />
         <TelemetryBanner />
         <Home
+          update={update}
+          updateCheckedAt={updateCheckedAt}
+          onCheckUpdate={() => checkUpdate(true)}
+          connection={connection}
+          onConnection={setConnection}
           watcher={watcher}
           canStart={canStart}
           onReadingSettings={() => {

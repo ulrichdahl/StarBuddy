@@ -551,18 +551,68 @@
       "servers": "Servers",
       "watcher": "Game.log",
       "reading": "Screen",
-      "presence": "Game status"
+      "presence": "Game status",
+      "telemetry": "Telemetry",
+      "udi": "StarLabels",
+      "website": "Website",
+      "version": "StarBuddy"
     },
     "btn": {
       "stop": "Stop",
       "start": "Start",
       "off": "Turn off",
       "on": "Turn on",
-      "share": "Share"
+      "share": "Share",
+      "connect": "Connect",
+      "open": "Open",
+      "link": "Link",
+      "signIn": "Sign in",
+      "check": "Check"
     },
     "allRunning": "All running",
     "readingSource": "Reading {{source}}. Refinery reads and scanning need it.",
-    "trackerOpen": "Open window"
+    "trackerOpen": "Open window",
+    "telemetry": {
+      "idle": "Not in use",
+      "no-game": "No game",
+      "no-passphrase": "No passphrase",
+      "refused": "Refused",
+      "not-ready": "Not ready",
+      "connected": "Connected",
+      "failed": "Failed",
+      "inMenu": "Connected; the game is in its menu."
+    },
+    "udi": {
+      "connected": "Connected",
+      "fresh": "New settings",
+      "notConnected": "Not connected",
+      "waiting": "Waiting",
+      "unreachable": "Unreachable",
+      "installed": "Installed for game {{version}}, {{when}}.",
+      "auto": "New versions install by themselves.",
+      "manual": "Install new versions under Tools.",
+      "hint": "UnitedDanes' StarLabels (names) and StarConfig (game settings), installed into the game for you.",
+      "unreachableHint": "uniteddanes.org could not be reached; asking again in a minute."
+    },
+    "website": {
+      "connected": "Connected",
+      "unreachable": "Unreachable",
+      "notLinked": "Not linked",
+      "rejected": "Signed out",
+      "waiting": "Waiting",
+      "as": "Signed in as {{name}} on {{host}}.",
+      "unreachableHint": "{{host}} does not answer; asking again every 30 seconds.",
+      "hint": "Link the client to the StarBuddy website for your org, events and sharing.",
+      "rejectedHint": "The website no longer accepts this computer. Sign in again.",
+      "approve": "Approve code {{code}} in the browser."
+    },
+    "version": {
+      "current": "Up to date.",
+      "newer": "Version {{version}} is out: see above.",
+      "checkedAt": "Checked {{time}}.",
+      "notChecked": "Not checked yet.",
+      "checking": "Checking…"
+    }
   },
   "refinery": {
     "lead": "Your refinery orders, read at the kiosk with the hotkey.",
@@ -933,13 +983,35 @@
     "title": "Game settings for the beacon window",
     "ask": "New for the beacon window: StarBuddy can add two lines to the game's user.cfg, which the game reads as it starts. Turn on the ticked ones?",
     "display_info": "Position text in the corner (r_DisplayInfo = 2): where the beacon window reads your position and which way you face",
-    "telemetry": "Game telemetry: your ship's heading in a planet's atmosphere, even hovering still, and the game's own speed",
+    "telemetry": "Game telemetry: your ship's heading in a planet's atmosphere, the game's own speed, the place and shard by the game's own names, and whether you are down",
     "display_infoHint": "Adds r_DisplayInfo = 2 to user.cfg, so you need not type it in the console each time. A higher level you set yourself is kept.",
-    "telemetryHint": "Adds grpc.client.server.enabled = 1 to user.cfg. The game shares it with this computer only.",
+    "telemetryHint": "Adds server.game.telemetry.enabled = 1 and server.game.telemetry.debug.displayinfo = 1 (for the shard) to user.cfg. The game shares it with this computer only, and only with programs that know its passphrase.",
     "restart": "The game reads user.cfg as it starts: restart the game after a change.",
     "yes": "Turn on",
     "no": "Not now",
     "saidYes": "Done. It works from the next time you start the game.",
     "saidNo": "Left off. You can turn them on later under Settings › Game install."
+  },
+  "telemetry": {
+    "title": "Telemetry passphrase",
+    "link": {
+      "idle": "Not in use: the beacon window is closed and game status sharing is off.",
+      "no-game": "No answer from the game: it is not running, or Game Telemetry is off.",
+      "no-passphrase": "The game wants a passphrase, and none was found.",
+      "refused": "The game refused the passphrase. Copy it again from the game's options.",
+      "not-ready": "The game has no passphrase yet. Turn Game Telemetry on in the game's options.",
+      "connected": "Connected",
+      "failed": "The game's telemetry could not be read. The client's log has the details."
+    },
+    "source": {
+      "settings": "Using the passphrase typed here.",
+      "game": "Using the passphrase from the game's own settings.",
+      "none": "No passphrase found in the game's settings."
+    },
+    "placeholder": "Paste the passphrase",
+    "savedPlaceholder": "Saved: paste a new one to replace it",
+    "save": "Save",
+    "useGame": "Use the game's",
+    "hint": "The client reads the passphrase from the game by itself. Paste one only if that fails: in the game, Options › Comms, FOIP, VR & Head Tracking › Game Telemetry Passphrase copies it. It is kept on this computer and sent only to the game."
   }
 }

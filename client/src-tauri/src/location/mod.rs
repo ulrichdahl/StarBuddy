@@ -201,8 +201,11 @@ fn here(state: &State) -> Option<Here> {
         pos: frame.pos,
         location: fix.location.clone(),
         server: fix.server.clone(),
-        area: match (&state.log_place, &fix.location) {
-            (Some((code, name)), Some(screen)) if same_place(screen, code) => name.clone(),
+        // The game's own name for the place, from its telemetry, when it is
+        // on; else Game.log's when it agrees with the screen; else the screen's.
+        area: match (telemetry::info().as_ref().and_then(|i| i.here().map(str::to_string)), &state.log_place, &fix.location) {
+            (Some(name), _, _) => name,
+            (None, Some((code, name)), Some(screen)) if same_place(screen, code) => name.clone(),
             _ => fix.area(place.as_deref()),
         },
         place,
@@ -218,7 +221,7 @@ fn refresh(state: &mut State) {
     // The game's own number while it has one, the debug text's in quantum
     // travel and on foot.
     state.view.speed = match (flight, read) {
-        (Some(_), Some(r)) if r > QUANTUM => Some(r),
+        (Some(f), Some(r)) if f.quantum || r > QUANTUM => Some(r),
         (Some(f), _) => Some(f.speed),
         (None, r) => r,
     };
@@ -373,9 +376,10 @@ pub fn start(app: &AppHandle) {
         state.planets = orient::Planets::load(centres.unwrap_or_default());
     }
     let open = |app: &AppHandle| app.get_webview_window(&format!("overlay-{WINDOW}")).is_some();
-    let a = app.clone();
-    // Presence tells mates when the player is down (telemetry::life).
-    telemetry::start(move || open(&a) || crate::prefs::load_client_prefs(&a).share_presence);
+    let (a, b) = (app.clone(), app.clone());
+    // Presence tells mates when the player is down (telemetry::life), and
+    // where (telemetry::info).
+    telemetry::start(move || open(&a) || crate::prefs::load_client_prefs(&a).share_presence, move || telemetry::passphrase(&b).map(|(p, _)| p));
     let app = app.clone();
     std::thread::Builder::new()
         .name("location".into())

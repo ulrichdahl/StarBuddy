@@ -34,6 +34,19 @@ pub(crate) const MISSION_COMPLETED: &str = "mission_completed";
 /// from before them refuses a request carrying one, so they travel apart.
 pub(crate) const TRAVEL_KINDS: [&str; 4] = ["quantum_arrived", "vehicle_released", "location", "jurisdiction"];
 
+/// 5.0 dropped the `Contract Complete: ` prefix: a finished contract is
+/// `<EndMission> … MissionId[<id>] … CompletionType[Complete]`, then a
+/// notification of the contract's bare title with the same MissionId.
+static END_MISSION_RE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"^<([^>]+)>.*<EndMission> .*?MissionId\[([0-9a-fA-F-]{36})\].*?CompletionType\[(\w+)\]").unwrap()
+});
+/// Any queued notification, its text and its MissionId.
+static NOTIFICATION_RE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r#"^<([^>]+)>.*Added notification "(.*): " \[\d+\] to queue\..*MissionId: \[([0-9a-fA-F-]{36})\]"#).unwrap()
+});
+/// Notifications about a contract that are not its title.
+const NOT_A_TITLE: [&str; 7] = ["New Objective:", "Objective Complete:", "Objective Withdrawn:", "Objective Failed:", "Contract ", "Received Blueprint:", "Journal Entry"];
+
 static MISSION_ID_RE: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"MissionId: \[([0-9a-fA-F-]{36})\]").unwrap());
 /// Who is playing: written at login, `... geid 2020… - accountId … - name DK-Raven - state STATE_CURRENT`.
@@ -119,6 +132,12 @@ pub(crate) struct LogParser {
     character: Option<Character>,
     /// Ship id → (destination, the selection line).
     selected: HashMap<String, (String, String)>,
+    /// 5.0: contracts ended complete, by MissionId, waiting for the title
+    /// notification that follows: (when it ended, the EndMission line).
+    ended: HashMap<String, (String, String)>,
+    /// MissionIds already told as completed, so the two ways of writing it
+    /// never count a contract twice.
+    told: HashSet<String>,
 }
 
 impl LogParser {
@@ -131,7 +150,35 @@ impl LogParser {
 
     fn event(&mut self, line: &str, localization: &HashMap<String, String>, file: &str) -> Option<LogEvent> {
         if let Some(e) = parse_line(line, localization, file) {
+            if e.kind == MISSION_COMPLETED {
+                if let Some(id) = &e.mission_id {
+                    self.ended.remove(id);
+                    if !self.told.insert(id.clone()) {
+                        return None;
+                    }
+                }
+            }
             return Some(e);
+        }
+        if let Some(c) = END_MISSION_RE.captures(line) {
+            let id = c[2].to_ascii_lowercase();
+            if &c[3] == "Complete" && !self.told.contains(&id) {
+                self.ended.insert(id, (c[1].to_string(), line.to_string()));
+            }
+            return None;
+        }
+        if let Some(c) = NOTIFICATION_RE.captures(line) {
+            let id = c[3].to_ascii_lowercase();
+            let text = c[2].trim();
+            if !NOT_A_TITLE.iter().any(|p| text.starts_with(p)) {
+                if let Some((at, _)) = self.ended.remove(&id) {
+                    self.told.insert(id.clone());
+                    let detail: String = MARKUP_RE.replace_all(text, "").trim().chars().take(255).collect();
+                    let mut e = LogEvent::new(MISSION_COMPLETED, &at, detail, file, line);
+                    e.mission_id = Some(id);
+                    return Some(e);
+                }
+            }
         }
         if let Some(c) = LOGIN_RE.captures(line) {
             self.character = Some(Character { geid: c[1].to_string(), account_id: c[2].to_string(), name: c[3].to_string() });
@@ -709,5 +756,57 @@ mod tests {
         let characters: HashSet<_> = result.events.iter().filter_map(|e| e.character.as_ref()).map(|c| c.name.as_str()).collect();
         println!("characters: {characters:?}");
         assert!(result.files_scanned > 0);
+    }
+
+    #[test]
+    fn a_5_0_contract_is_complete_by_its_end_and_named_by_the_title_after() {
+        let names = HashMap::new();
+        let mut p = LogParser::default();
+        let mut feed = |l: &str| p.feed(l, &names, "Game.log");
+        // Accepted, objectives, then the end and the bare title (5.0).
+        assert!(feed(r#"<2026-12-19T13:29:24.661Z> [Notice] <SHUDEvent_OnNotification> Added notification "Contract Accepted:  Deep space hit <EM4>[50 Rep] [BP]</EM4>: " [31] to queue. New queue size: 1, MissionId: [0717afe6-73bd-4bb4-945f-c932b20aaa02], ObjectiveId: [] [Team_CoreGameplayFeatures][Missions][Comms]"#).is_none());
+        assert!(feed(r#"<2026-12-19T13:35:08.037Z> [Notice] <SHUDEvent_OnNotification> Added notification "New Objective: Neutralize Kinnojo Latimer: " [36] to queue. New queue size: 2, MissionId: [0717afe6-73bd-4bb4-945f-c932b20aaa02], ObjectiveId: [aa4b952c-216e-1c8a-4968-946151006699] [Team_CoreGameplayFeatures][Missions][Comms]"#).is_none());
+        assert!(feed(r#"<2026-12-19T13:37:10.465Z> [Notice] <EndMission> Ending mission for player. MissionId[0717afe6-73bd-4bb4-945f-c932b20aaa02] Player[RavenMind] PlayerId[204821589375] CompletionType[Complete] Reason[Mission Ended] [Team_MissionFeatures][Missions]"#).is_none());
+        let e = feed(r#"<2026-12-19T13:37:10.470Z> [Notice] <SHUDEvent_OnNotification> Added notification "Deep space hit <EM4>[50 Rep] [BP]</EM4>: " [37] to queue. New queue size: 1, MissionId: [0717afe6-73bd-4bb4-945f-c932b20aaa02], ObjectiveId: [] [Team_CoreGameplayFeatures][Missions][Comms]"#).expect("a mission");
+        assert_eq!(e.kind, MISSION_COMPLETED);
+        assert_eq!(e.detail, "Deep space hit");
+        assert_eq!(e.timestamp, "2026-12-19T13:37:10.465Z");
+        assert_eq!(e.mission_id.as_deref(), Some("0717afe6-73bd-4bb4-945f-c932b20aaa02"));
+        // Shown again later: told once.
+        assert!(feed(r#"<2026-12-19T13:37:11.000Z> [Notice] <SHUDEvent_OnNotification> Added notification "Deep space hit <EM4>[50 Rep] [BP]</EM4>: " [37] to queue. New queue size: 1, MissionId: [0717afe6-73bd-4bb4-945f-c932b20aaa02], ObjectiveId: [] [Team_CoreGameplayFeatures][Missions][Comms]"#).is_none());
+    }
+
+    #[test]
+    fn a_5_0_contract_failed_or_abandoned_is_no_mission() {
+        let names = HashMap::new();
+        let mut p = LogParser::default();
+        let mut feed = |l: &str| p.feed(l, &names, "Game.log");
+        assert!(feed(r#"<2026-12-19T13:00:00.000Z> [Notice] <EndMission> Ending mission for player. MissionId[e32caaf6-9db4-42dc-a4f8-4c954a38d389] Player[RavenMind] PlayerId[204821589375] CompletionType[Fail] Reason[Mission Ended] [Team_MissionFeatures][Missions]"#).is_none());
+        assert!(feed(r#"<2026-12-19T13:00:00.100Z> [Notice] <SHUDEvent_OnNotification> Added notification "Need someone taken out <EM4>[25/50 Rep] [BP]</EM4>: " [9] to queue. New queue size: 1, MissionId: [e32caaf6-9db4-42dc-a4f8-4c954a38d389], ObjectiveId: [] [Team_CoreGameplayFeatures][Missions][Comms]"#).is_none());
+    }
+
+    #[test]
+    fn a_4_x_contract_with_both_lines_counts_once() {
+        let names = HashMap::new();
+        let mut p = LogParser::default();
+        let mut feed = |l: &str| p.feed(l, &names, "Game.log");
+        assert!(feed(r#"<2026-01-29T18:23:04.557Z> [Notice] <SHUDEvent_OnNotification> Added notification "Contract Complete: Ship In Distress <EM4>[300 Rep] [BP]*</EM4>: " [59] to queue. New queue size: 2, MissionId: [97a792bb-1518-4003-a6b5-5078d0d131ff], ObjectiveId: [] [Team_CoreGameplayFeatures][Missions][Comms]"#).is_some());
+        assert!(feed(r#"<2026-01-29T18:23:04.600Z> [Notice] <EndMission> Ending mission for player. MissionId[97a792bb-1518-4003-a6b5-5078d0d131ff] Player[RavenMind] PlayerId[1] CompletionType[Complete] Reason[Mission Ended] [Team_MissionFeatures][Missions]"#).is_none());
+        assert!(feed(r#"<2026-01-29T18:23:04.700Z> [Notice] <SHUDEvent_OnNotification> Added notification "Ship In Distress: " [60] to queue. New queue size: 1, MissionId: [97a792bb-1518-4003-a6b5-5078d0d131ff], ObjectiveId: [] [Team_CoreGameplayFeatures][Missions][Comms]"#).is_none());
+    }
+
+    /// The 5.0 logs on this machine: SC_LOG_DIR=…/LIVE/logbackups cargo test -- --ignored missions_in_real
+    #[test]
+    #[ignore]
+    fn missions_in_real_logs() {
+        let dir = std::env::var("SC_LOG_DIR").unwrap();
+        let names = HashMap::new();
+        for entry in fs::read_dir(dir).unwrap().flatten() {
+            let text = String::from_utf8_lossy(&fs::read(entry.path()).unwrap()).into_owned();
+            let ends = text.matches("CompletionType[Complete]").count();
+            let mut p = LogParser::default();
+            let got: Vec<String> = text.lines().filter_map(|l| p.feed(l, &names, "x")).filter(|e| e.kind == MISSION_COMPLETED).map(|e| e.detail).collect();
+            eprintln!("{:?}: {} ends complete, {} missions {:?}", entry.file_name(), ends, got.len(), got);
+        }
     }
 }

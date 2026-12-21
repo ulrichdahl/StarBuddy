@@ -47,19 +47,23 @@ Dine org-kammeraters beacons er deres at ændre. Eksport og import af beacons sk
 
 ## Spillets telemetri
 
-Star Citizen kan dele noget af det, skibets instrumenter viser, med programmer på din egen computer. Når det er slået til, får navigationsvinduet:
+Star Citizen kan dele noget af det, du ser i spillet, med programmer på din egen computer. Slå det til i spillet under `Options` › `Comms, FOIP, VR & Head Tracking` › `Game Telemetry`, eller lad klienten tilføje det til `user.cfg` (se nedenfor). Slå også `Game Telemetry Debug Info` til: det tilføjer shardet. Når det er slået til, får klienten:
 
 - skibets kompaskurs i en planets atmosfære, så du får vejvisning, før vinduet har lært, hvordan planeten drejer,
-- spillets egen fart, mens du sidder i et skib, mere præcis end den, der regnes ud fra positionen.
+- spillets egen fart, mens du sidder i et skib, mere præcis end den, der regnes ud fra positionen, og om du er i quantum travel,
+- hvor du er, med spillets eget navn (`ARC-L2 Lively Pathway Station`), shardet og skibet, du flyver, til dine org-kammerater og en ny beacons navn,
+- om du er nede, til dine org-kammerater.
 
-Selve positionen kommer stadig fra `r_DisplayInfo`. Til fods og i rummet virker vinduet som uden.
+Selve positionen kommer stadig fra `r_DisplayInfo`: telemetrien har ingen koordinater. Uden telemetrien kommer stedet fra skærmen og shardet fra spillets log som før.
+
+Spillet deler det kun med programmer, der kender dets adgangskode. Klienten læser selv adgangskoden fra spillets indstillinger, så du skal ikke gøre noget. Virker det ikke, så kopiér den med `Game Telemetry Passphrase` i spillets indstillinger og indsæt den under `Indstillinger` › `Spilinstallation` › `Adgangskode til telemetri`, som også viser, om klienten er forbundet. Trykker du `Regenerate` i spillet, finder klienten selv den nye; en, du har indsat, skal indsættes igen.
 
 ## Spilindstillinger
 
 Klienten spørger én gang på Hjem, om den skal tilføje to linjer til spillets `user.cfg`. Sæt flueben ved dem, du vil have:
 
 - **Positionstekst:** `r_DisplayInfo = 2`, så debugteksten er der fra start, og du ikke skal skrive det i konsollen. Trin 2 tilføjer linjen `CamDir`, som radaren skal bruge. Et trin på 3 eller mere, du selv har sat, beholdes.
-- **Spillets telemetri:** `grpc.client.server.enabled = 1`, til kursen og farten ovenfor. Spillet deler den kun med din egen computer.
+- **Spillets telemetri:** `server.game.telemetry.enabled = 1` og `server.game.telemetry.debug.displayinfo = 1`, til kursen, farten, stedet og shardet ovenfor. Spillet deler den kun med din egen computer. 4.10-linjen `grpc.client.server.enabled` tages ud.
 
 Du kan ændre dine svar under `Indstillinger` › `Spilinstallation` › `Spilindstillinger til navigationsvinduet`. Klienten holder linjerne i `user.cfg`, også når StarConfig fra United Danes skriver den fil. Spillet læser `user.cfg`, når det starter, så genstart spillet efter en ændring.
 

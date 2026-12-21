@@ -231,6 +231,8 @@ pub fn run() {
         })
         .invoke_handler(tauri::generate_handler![
             location::location_view,
+            location::telemetry::telemetry_status,
+            location::telemetry::telemetry_passphrase_set,
             location::location_track,
             game_cfg::game_lines_get,
             game_cfg::game_lines_set,
@@ -248,6 +250,7 @@ pub fn run() {
             pairing::pair_browser_start,
             pairing::pair_browser_cancel,
             pairing::unpair,
+            pairing::server_reachable,
             pairing::sync_events,
             pairing::fetch_status,
             rsi_status::rsi_status_latest,
