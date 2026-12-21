@@ -370,6 +370,13 @@ button.chip .muted {
 .update-notes { margin-top: 6px; font-size: 13px; }
 .update-notes summary { cursor: pointer; color: var(--muted); }
 .update-notes pre { margin: 6px 0 0; white-space: pre-wrap; font: inherit; color: var(--muted); max-height: 220px; overflow: auto; }
+.update-notes .sb-notes { margin-top: 6px; color: var(--muted); max-height: 260px; overflow: auto; padding-right: 6px; }
+.sb-notes h4 { margin: 10px 0 4px; font-size: 13px; color: var(--text); text-transform: uppercase; letter-spacing: 0.06em; }
+.sb-notes p { margin: 0 0 6px; }
+.sb-notes ul { margin: 0 0 6px; padding-left: 18px; }
+.sb-notes li { margin: 2px 0; }
+.sb-notes strong { color: var(--text); font-weight: 600; }
+.sb-notes code { font-family: var(--mono, monospace); font-size: 12px; }
 
 /* Setting a hotkey by holding it: the bar is the four seconds it has to be
    held for, which is what keeps a combination from being taken while the hand
