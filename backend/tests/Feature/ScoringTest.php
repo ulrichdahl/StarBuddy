@@ -65,14 +65,17 @@ class ScoringTest extends TestCase
             ['location', '2956-11-11T09:00:00Z', 'Stanton3_Area18'],                // again this month: 0
             ['quantum_arrived', '2956-11-12T09:00:00Z', 'rs_ext_nyx-pyro_jp1'],     // Pyro wins 8
             ['quantum_arrived', '2956-11-12T10:00:00Z', 'MISSION_QT_Beacon_926062414358'], // one-off: 0
+            ['quantum_arrived', '2956-11-12T10:30:00Z', '990545406243'],            // 5.0 bare number: 0
+            ['quantum_arrived', '2956-11-12T10:40:00Z', 'PyroSolarSystem/RR_P2_L4'], // named by telemetry: Pyro 8
             ['jurisdiction', '2956-11-12T11:00:00Z', 'ArcCorp'],                     // 2
             ['vehicle_released', '2956-11-12T12:00:00Z', '939134497401'],           // stored only
             ['blueprint', '2956-11-12T12:30:00Z', 'Karna Rifle'],                    // never scores
         ])->json();
 
-        $this->assertSame(2 * 10 + 5 + 5 + 3 + 8 + 2, $res['points']);
+        $this->assertSame(2 * 10 + 5 + 5 + 3 + 8 + 8 + 2, $res['points']);
         $this->assertSame(1, $res['refinery_completed']);
-        $this->assertSame(11, $res['accepted']);
+        $this->assertSame(13, $res['accepted']);
+        $this->assertSame('pyro', DB::table('score_events')->where('detail', 'PyroSolarSystem/RR_P2_L4')->value('system'));
 
         $row = DB::table('score_events')->where('detail', 'levski_all-001')->first();
         $this->assertSame('nyx', $row->system);

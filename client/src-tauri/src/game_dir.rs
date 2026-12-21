@@ -47,6 +47,14 @@ static NOTIFICATION_RE: LazyLock<Regex> = LazyLock::new(|| {
 /// Notifications about a contract that are not its title.
 const NOT_A_TITLE: [&str; 7] = ["New Objective:", "Objective Complete:", "Objective Withdrawn:", "Objective Failed:", "Contract ", "Received Blueprint:", "Journal Entry"];
 
+/// 5.0 names a quantum destination only by its object number
+/// (`990545406243`), not by its place (`OOC_Stanton_3_ArcCorp`): such an
+/// arrival says nothing about where the player went until the live watcher
+/// names it from the game's telemetry (watcher.rs).
+pub(crate) fn bare_destination(e: &LogEvent) -> bool {
+    e.kind == "quantum_arrived" && !e.detail.is_empty() && e.detail.bytes().all(|b| b.is_ascii_digit())
+}
+
 static MISSION_ID_RE: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"MissionId: \[([0-9a-fA-F-]{36})\]").unwrap());
 /// Who is playing: written at login, `... geid 2020… - accountId … - name DK-Raven - state STATE_CURRENT`.
@@ -521,6 +529,10 @@ fn scan_file(
     let mut parser = LogParser::default();
     for line in text.lines() {
         if let Some(ev) = parser.feed(line, localization, &file) {
+            // An old log has no telemetry to name a bare destination by.
+            if bare_destination(&ev) {
+                continue;
+            }
             if seen.insert((ev.kind.clone(), ev.timestamp.clone(), ev.detail.clone())) {
                 events.push(ev);
             }
@@ -808,5 +820,13 @@ mod tests {
             let got: Vec<String> = text.lines().filter_map(|l| p.feed(l, &names, "x")).filter(|e| e.kind == MISSION_COMPLETED).map(|e| e.detail).collect();
             eprintln!("{:?}: {} ends complete, {} missions {:?}", entry.file_name(), ends, got.len(), got);
         }
+    }
+
+    #[test]
+    fn a_5_0_quantum_destination_is_a_bare_number() {
+        let e = |d: &str| LogEvent::new("quantum_arrived", "t", d.to_string(), "f", "");
+        assert!(bare_destination(&e("990545406243")));
+        assert!(!bare_destination(&e("OOC_Stanton_3_ArcCorp")));
+        assert!(!bare_destination(&LogEvent::new("location", "t", "810966700".into(), "f", "")));
     }
 }

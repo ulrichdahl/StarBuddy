@@ -379,7 +379,11 @@ pub fn start(app: &AppHandle) {
     let (a, b) = (app.clone(), app.clone());
     // Presence tells mates when the player is down (telemetry::life), and
     // where (telemetry::info).
-    telemetry::start(move || open(&a) || crate::prefs::load_client_prefs(&a).share_presence, move || telemetry::passphrase(&b).map(|(p, _)| p));
+    // The log watcher names 5.0's quantum destinations by it (watcher.rs).
+    telemetry::start(
+        move || open(&a) || crate::prefs::load_client_prefs(&a).share_presence || crate::watcher::running(&a),
+        move || telemetry::passphrase(&b).map(|(p, _)| p),
+    );
     let app = app.clone();
     std::thread::Builder::new()
         .name("location".into())

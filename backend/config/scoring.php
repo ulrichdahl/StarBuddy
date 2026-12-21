@@ -24,6 +24,10 @@ return [
         '/^unattendedvehiclemarker_/i',
         '/\.socpak$/i',
         '/_\d{9,}$/',
+        // 5.0 logs name a quantum destination only by its object number;
+        // the client names it from the game's telemetry instead
+        // (`PyroSolarSystem/RR_P2_L4`), or not at all.
+        '/^\d+$/',
     ],
 
     // Which system a place or jurisdiction is in, first match wins. Pyro

@@ -995,7 +995,7 @@
   "telemetry": {
     "title": "Telemetry passphrase",
     "link": {
-      "idle": "Not in use: the beacon window is closed and game status sharing is off.",
+      "idle": "Not in use: the beacon window is closed, game status is not shared and the Game.log watcher is off.",
       "no-game": "No answer from the game: it is not running, or Game Telemetry is off.",
       "no-passphrase": "The game wants a passphrase, and none was found.",
       "refused": "The game refused the passphrase. Copy it again from the game's options.",

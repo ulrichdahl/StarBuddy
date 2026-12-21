@@ -102,6 +102,17 @@ impl Info {
     }
 }
 
+impl Info {
+    /// The place as a stable key, `<system id>/<place id>`
+    /// (`PyroSolarSystem/RR_P2_L4`): ids, not names, so it is the same in
+    /// every language, and the system leads so the website knows the system.
+    /// None while the place says no more than the system and its star.
+    pub fn place_code(&self) -> Option<String> {
+        self.here()?;
+        Some(format!("{}/{}", self.place.first()?.id, self.place.last()?.id))
+    }
+}
+
 static INFO: LazyLock<Mutex<Option<(Info, Instant)>>> = LazyLock::new(Mutex::default);
 
 /// How the link to the game stands, for Settings.
@@ -627,10 +638,11 @@ mod tests {
         assert!(frame_info(&[game, ship].concat(), &mut info));
         assert_eq!(info.here(), Some("ARC-L2 Lively Pathway Station"));
         assert_eq!(info.vehicle.as_deref(), Some("Drake Cutlass Black"));
+        assert_eq!(info.place_code().as_deref(), Some("StantonSolarSystem/RR_ARC_L2"));
         // Cut at the star: too vague to name.
         let space = len(6, &len(2, &len(6, &[place("StantonSolarSystem", "Stanton System"), place("StantonStar", "Stanton")].concat())));
         assert!(frame_info(&[len(9, &var(1, 3)), space].concat(), &mut info));
-        assert_eq!(info.here(), None);
+        assert_eq!((info.here(), info.place_code()), (None, None));
         // The menu's own shard is none.
         let mut menu = Info::default();
         assert!(frame_info(&len(9, &[var(1, 1), len(5, &text(10, "local_shard"))].concat()), &mut menu));

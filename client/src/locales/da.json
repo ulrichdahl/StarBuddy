@@ -995,7 +995,7 @@
   "telemetry": {
     "title": "Adgangskode til telemetri",
     "link": {
-      "idle": "Ikke i brug: navigationsvinduet er lukket, og deling af spilstatus er slået fra.",
+      "idle": "Ikke i brug: navigationsvinduet er lukket, spilstatus deles ikke, og Game.log-overvågningen er slået fra.",
       "no-game": "Intet svar fra spillet: det kører ikke, eller Game Telemetry er slået fra.",
       "no-passphrase": "Spillet vil have en adgangskode, og der blev ikke fundet nogen.",
       "refused": "Spillet afviste adgangskoden. Kopiér den igen fra spillets indstillinger.",
