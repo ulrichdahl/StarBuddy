@@ -255,8 +255,8 @@ struct Arrival {
 }
 
 /// How long the place may take to change after an arrival, and how long an
-/// arrival waits at most before it is named by what telemetry says, or
-/// dropped when it says nothing.
+/// arrival waits at most before it is named by what telemetry says, or sent
+/// by its number when telemetry says nothing.
 const ARRIVAL_SETTLE: std::time::Duration = std::time::Duration::from_secs(4);
 const ARRIVAL_WAIT: std::time::Duration = std::time::Duration::from_secs(20);
 
@@ -264,7 +264,8 @@ fn place_now() -> Option<String> {
     crate::location::telemetry::info().and_then(|i| i.place_code())
 }
 
-/// The arrivals whose place is known now, named by it; the rest stay.
+/// The arrivals whose place is known now, named by it, and those that waited
+/// long enough without, by their number; the rest stay.
 fn named_arrivals(waiting: &mut Vec<Arrival>) -> Vec<LogEvent> {
     let now = place_now();
     let mut ready = Vec::new();
@@ -277,15 +278,15 @@ fn named_arrivals(waiting: &mut Vec<Arrival>) -> Vec<LogEvent> {
         if !moved && age < ARRIVAL_WAIT {
             return true;
         }
+        let mut e = a.event.clone();
         match &now {
             Some(place) => {
-                log::info!("quantum arrival {} named {place} by the game's telemetry", a.event.detail);
-                let mut e = a.event.clone();
+                log::info!("quantum arrival {} named {place} by the game's telemetry", e.detail);
                 e.detail = place.clone();
-                ready.push(e);
             }
-            None => log::info!("quantum arrival {} dropped: no telemetry to name it", a.event.detail),
+            None => log::info!("quantum arrival {} sent by its number: no telemetry to name it", e.detail),
         }
+        ready.push(e);
         false
     });
     ready

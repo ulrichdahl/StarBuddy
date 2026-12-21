@@ -65,14 +65,14 @@ class ScoringTest extends TestCase
             ['location', '2956-11-11T09:00:00Z', 'Stanton3_Area18'],                // again this month: 0
             ['quantum_arrived', '2956-11-12T09:00:00Z', 'rs_ext_nyx-pyro_jp1'],     // Pyro wins 8
             ['quantum_arrived', '2956-11-12T10:00:00Z', 'MISSION_QT_Beacon_926062414358'], // one-off: 0
-            ['quantum_arrived', '2956-11-12T10:30:00Z', '990545406243'],            // 5.0 bare number: 0
+            ['quantum_arrived', '2956-11-12T10:30:00Z', '990545406243'],            // 5.0 bare number: 3
             ['quantum_arrived', '2956-11-12T10:40:00Z', 'PyroSolarSystem/RR_P2_L4'], // named by telemetry: Pyro 8
             ['jurisdiction', '2956-11-12T11:00:00Z', 'ArcCorp'],                     // 2
             ['vehicle_released', '2956-11-12T12:00:00Z', '939134497401'],           // stored only
             ['blueprint', '2956-11-12T12:30:00Z', 'Karna Rifle'],                    // never scores
         ])->json();
 
-        $this->assertSame(2 * 10 + 5 + 5 + 3 + 8 + 8 + 2, $res['points']);
+        $this->assertSame(2 * 10 + 5 + 5 + 3 + 8 + 3 + 8 + 2, $res['points']);
         $this->assertSame(1, $res['refinery_completed']);
         $this->assertSame(13, $res['accepted']);
         $this->assertSame('pyro', DB::table('score_events')->where('detail', 'PyroSolarSystem/RR_P2_L4')->value('system'));
@@ -82,9 +82,28 @@ class ScoringTest extends TestCase
         $this->assertSame('<2956-11-10T13:00:00Z> raw levski_all-001', $row->raw);
         $this->assertSame($this->mine->id, $row->org_id);
 
+        $this->assertNull(DB::table('score_events')->where('detail', '990545406243')->value('system'));
+
         // Next month the place scores again.
         $this->ingest($this->me, [['location', '2956-12-01T09:00:00Z', 'Stanton3_Area18']]);
         $this->assertSame(2, DB::table('score_events')->where('place', 'place:stanton3_area18')->count());
+    }
+
+    public function test_a_named_arrival_and_its_bare_number_are_one_trip(): void
+    {
+        $arrival = fn (string $detail) => ['events' => [[
+            'kind' => 'quantum_arrived', 'timestamp' => '2956-11-12T10:30:00Z',
+            'detail' => $detail, 'destination_id' => '990545406243',
+        ]]];
+
+        // Named live from telemetry, then the same log line from a rescan.
+        $this->actingAs($this->me)->postJson('/api/ingest/events', $arrival('PyroSolarSystem/RR_P2_L4'))
+            ->assertOk()->assertJsonPath('accepted', 1);
+        $this->actingAs($this->me)->postJson('/api/ingest/events', $arrival('990545406243'))
+            ->assertOk()->assertJsonPath('accepted', 0);
+
+        $this->assertSame(1, DB::table('score_events')->where('user_id', $this->me->id)->count());
+        $this->assertSame('pyro', DB::table('score_events')->where('user_id', $this->me->id)->value('system'));
     }
 
     public function test_the_org_score_is_points_per_contributing_pilot(): void

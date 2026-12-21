@@ -48,9 +48,10 @@ static NOTIFICATION_RE: LazyLock<Regex> = LazyLock::new(|| {
 const NOT_A_TITLE: [&str; 7] = ["New Objective:", "Objective Complete:", "Objective Withdrawn:", "Objective Failed:", "Contract ", "Received Blueprint:", "Journal Entry"];
 
 /// 5.0 names a quantum destination only by its object number
-/// (`990545406243`), not by its place (`OOC_Stanton_3_ArcCorp`): such an
-/// arrival says nothing about where the player went until the live watcher
-/// names it from the game's telemetry (watcher.rs).
+/// (`990545406243`), not by its place (`OOC_Stanton_3_ArcCorp`). The number
+/// differs from shard to shard, so the live watcher names the arrival from
+/// the game's telemetry when it can (watcher.rs); without telemetry the
+/// trip is sent by its number all the same.
 pub(crate) fn bare_destination(e: &LogEvent) -> bool {
     e.kind == "quantum_arrived" && !e.detail.is_empty() && e.detail.bytes().all(|b| b.is_ascii_digit())
 }
@@ -111,6 +112,12 @@ pub struct LogEvent {
     /// quantum_arrived: the line where the destination was picked.
     #[serde(default)]
     pub raw_selected: Option<String>,
+    /// quantum_arrived on 5.0: the destination's object number, which the
+    /// log names it by. The detail may be the place telemetry named it
+    /// instead; this keeps the arrival the same event either way, so a
+    /// rescan of the log does not count it twice.
+    #[serde(default)]
+    pub destination_id: Option<String>,
     /// Who was logged in when it happened; sent once per request.
     #[serde(default)]
     pub character: Option<Character>,
@@ -128,6 +135,7 @@ impl LogEvent {
             mission_id: None,
             ship_id: None,
             raw_selected: None,
+            destination_id: None,
             character: None,
         }
     }
@@ -204,6 +212,9 @@ impl LogParser {
             let mut e = LogEvent::new("quantum_arrived", &c[1], dest, file, line);
             e.ship_id = Some(c[2].to_string());
             e.raw_selected = Some(selected);
+            if bare_destination(&e) {
+                e.destination_id = Some(e.detail.clone());
+            }
             return Some(e);
         }
         if let Some(c) = RELEASED_RE.captures(line) {
@@ -529,10 +540,6 @@ fn scan_file(
     let mut parser = LogParser::default();
     for line in text.lines() {
         if let Some(ev) = parser.feed(line, localization, &file) {
-            // An old log has no telemetry to name a bare destination by.
-            if bare_destination(&ev) {
-                continue;
-            }
             if seen.insert((ev.kind.clone(), ev.timestamp.clone(), ev.detail.clone())) {
                 events.push(ev);
             }
@@ -828,5 +835,28 @@ mod tests {
         assert!(bare_destination(&e("990545406243")));
         assert!(!bare_destination(&e("OOC_Stanton_3_ArcCorp")));
         assert!(!bare_destination(&LogEvent::new("location", "t", "810966700".into(), "f", "")));
+    }
+
+    #[test]
+    fn a_5_0_arrival_is_kept_by_its_number() {
+        let names = HashMap::new();
+        let mut p = LogParser::default();
+        let sel = "<2026-12-21T19:02:11.100Z> [Notice] <Player Selected Quantum Target - Local> [ItemNavigation][CL][2236] | NOT AUTH | RSI_Zeus_CL_995497770600[995497770600]|CSCItemNavigation::OnPlayerSelectedQuantumTarget|Player has selected point 990401286133 as their destination, routing locally [Team_CGP4][QuantumTravel]";
+        let arr = "<2026-12-21T19:03:40.250Z> [Notice] <Quantum Drive Arrived - Arrived at Final Destination> [ItemNavigation][CL][2236] | NOT AUTH | RSI_Zeus_CL_995497770600[995497770600]|CSCItemNavigation::OnQuantumDriveArrived|Quantum Drive has arrived at final destination [Team_CGP4][QuantumTravel]";
+        assert!(p.feed(sel, &names, "Game.log").is_none());
+        let e = p.feed(arr, &names, "Game.log").expect("an arrival");
+        assert_eq!(e.detail, "990401286133");
+        assert_eq!(e.destination_id.as_deref(), Some("990401286133"));
+
+        // An old log has no telemetry to name it by: the scan keeps it anyway.
+        let dir = std::env::temp_dir().join(format!("sb-bare-{}", std::process::id()));
+        fs::create_dir_all(&dir).unwrap();
+        let log = dir.join("Game.log");
+        fs::write(&log, format!("{sel}\n{arr}\n")).unwrap();
+        let (mut events, mut seen) = (Vec::new(), HashSet::new());
+        scan_file(&log, &names, &mut events, &mut seen);
+        fs::remove_dir_all(&dir).ok();
+        assert_eq!(events.len(), 1);
+        assert_eq!(events[0].destination_id.as_deref(), Some("990401286133"));
     }
 }

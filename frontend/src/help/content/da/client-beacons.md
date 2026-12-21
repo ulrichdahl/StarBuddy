@@ -53,7 +53,7 @@ Star Citizen kan dele noget af det, du ser i spillet, med programmer på din ege
 - spillets egen fart, mens du sidder i et skib, mere præcis end den, der regnes ud fra positionen, og om du er i quantum travel,
 - hvor du er, med spillets eget navn (`ARC-L2 Lively Pathway Station`), shardet og skibet, du flyver, til dine org-kammerater og en ny beacons navn,
 - om du er nede, til dine org-kammerater,
-- hvor et quantum-spring førte dig hen, til orgens rejserangliste: fra 5.0 navngiver spillets log ikke længere destinationen, så uden telemetri tæller et spring ikke (steder, du besøger, tæller stadig).
+- hvor et quantum-spring førte dig hen, til orgens rejserangliste: fra 5.0 navngiver spillets log kun destinationen med et nummer, der skifter fra server til server. Telemetrien giver det rigtige sted; uden den tæller springet stadig, med grundpoint for et ukendt system.
 
 Selve positionen kommer stadig fra `r_DisplayInfo`: telemetrien har ingen koordinater. Uden telemetrien kommer stedet fra skærmen og shardet fra spillets log som før.
 

@@ -53,7 +53,7 @@ Star Citizen can share some of what you see in the game with programs on your ow
 - the game's own speed while you sit in a ship, more exact than the one worked out from the position, and whether you are in quantum travel,
 - where you are by the game's own name (`ARC-L2 Lively Pathway Station`), the shard and the ship you fly, for your org mates and a new beacon's name,
 - whether you are down, for your org mates,
-- where a quantum jump took you, for your org's travel ranking: from 5.0 the game's log no longer names the destination, so without telemetry a jump does not count (places you visit still do).
+- where a quantum jump took you, for your org's travel ranking: from 5.0 the game's log names the destination only by a number that changes from server to server. Telemetry gives the real place; without it the jump still counts, at the base points of an unknown system.
 
 The position itself still comes from `r_DisplayInfo`: the telemetry has no coordinates. Without the telemetry, the place comes from the screen and the shard from the game's log, as before.
 
