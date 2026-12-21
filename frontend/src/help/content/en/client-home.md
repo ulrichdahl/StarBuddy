@@ -13,6 +13,7 @@ Home is what the client opens on. It shows at a glance whether everything is run
 - **Telemetry:** whether the game's telemetry is connected, and where the game says you are and on which shard. Red when the game refused the passphrase; grey when nothing needs it, with the beacon window closed and game status not shared. See [Game telemetry](client-beacons).
 - **StarLabels:** whether the client is connected to UnitedDanes' StarLabels and StarConfig, and for which game version the files were installed. `Connect` opens the setup page on uniteddanes.org; press `Send to StarBuddy` there. Amber with `Install` when new settings are waiting. See [StarLabels](starlabels).
 - **Game status:** whether you share your game status with your main org: whether you play, where, in which ship and on which shard. It is off until you press `Share`. Turned off, the website forgets it at once.
+- **StarBuddy:** the client's version and when it last looked for a new one; it looks every half hour by itself. `Check` looks now, and a newer version shows the update banner at the top, also one you dismissed.
 
 ## Below the boxes
 

@@ -13,6 +13,7 @@ Hjem er det, klienten åbner på. Den viser med det samme, om alt kører.
 - **Telemetri:** om spillets telemetri er forbundet, og hvor spillet siger, du er, og på hvilken shard. Rød, når spillet afviste adgangskoden; grå, når intet bruger den, med navigationsvinduet lukket og spilstatus ikke delt. Se [Spillets telemetri](client-beacons).
 - **StarLabels:** om klienten er forbundet til UnitedDanes' StarLabels og StarConfig, og til hvilken spilversion filerne blev installeret. `Forbind` åbner opsætningssiden på uniteddanes.org; tryk `Send til StarBuddy` der. Rav med `Installér`, når nye indstillinger venter. Se [StarLabels](starlabels).
 - **Spilstatus:** om du deler din spilstatus med din hoved-org: om du spiller, hvor, i hvilket skib og på hvilken shard. Den er slået fra, indtil du trykker `Del`. Slår du den fra, glemmer hjemmesiden den med det samme.
+- **StarBuddy:** klientens version, og hvornår den sidst kiggede efter en ny; det gør den selv hver halve time. `Tjek` kigger nu, og en nyere version viser opdateringsbanneret øverst, også et, du har lukket.
 
 ## Under boksene
 

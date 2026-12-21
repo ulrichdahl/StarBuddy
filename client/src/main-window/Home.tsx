@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { asSeverity, localTime, onRsiStatus, type RsiStatusUpdate } from "../status";
 import { TRACKER_HOOKS, TRACKER_KINDS, type TrackerKind } from "../overlay/trackers";
 import { openUrl } from "@tauri-apps/plugin-opener";
-import { kindLabel, type ConnectionView, type HotkeyInfo, type Reading } from "./types";
+import { kindLabel, type ConnectionView, type HotkeyInfo, type Reading, type UpdateCheck } from "./types";
 import { DEFAULT_SERVER } from "./ServerPanel";
 import type { Watcher } from "./WatcherPanel";
 
@@ -414,6 +414,47 @@ function WebsiteBox({ connection, onConnection }: { connection: ConnectionView |
   );
 }
 
+/**
+ * This client's version and the last update check (App asks every half
+ * hour); Check asks now. A newer version shows the update banner above.
+ */
+function VersionBox({ update, checkedAt, onCheck }: { update: UpdateCheck | null; checkedAt: Date | null; onCheck: () => Promise<UpdateCheck> }) {
+  const { t, i18n } = useTranslation();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const check = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      await onCheck();
+    } catch (e) {
+      setError(String(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+  const newer = update?.update_available ? update.latest : update?.dev_update_available ? update.latest_dev : null;
+  const when = checkedAt ? checkedAt.toLocaleTimeString(i18n.language, { hour: "2-digit", minute: "2-digit" }) : null;
+  const dot = error ? "bad" : newer ? "warn" : update ? "" : "off";
+  return (
+    <StatusBox
+      label={t("home.short.version")}
+      dot={dot}
+      state={update ? `v${update.current.replace(/^v/, "")}` : t("home.unknown")}
+      action={
+        <button type="button" className="sb-status-btn" disabled={busy} onClick={() => void check()}>
+          {busy ? t("home.version.checking") : t("home.btn.check")}
+        </button>
+      }
+    >
+      {error ??
+        [newer ? t("home.version.newer", { version: newer.replace(/^v/, "") }) : update ? t("home.version.current") : null, when ? t("home.version.checkedAt", { time: when }) : t("home.version.notChecked")]
+          .filter(Boolean)
+          .join(" ")}
+    </StatusBox>
+  );
+}
+
 const TRACKER_KEY = "starbuddy.homeTracker";
 
 /** The tracker Home last showed; the refinery orders until one is picked. */
@@ -621,12 +662,18 @@ function OverlaysCard() {
  * pin over the game.
  */
 export function Home({
+  update,
+  updateCheckedAt,
+  onCheckUpdate,
   connection,
   onConnection,
   watcher,
   canStart,
   onReadingSettings,
 }: {
+  update: UpdateCheck | null;
+  updateCheckedAt: Date | null;
+  onCheckUpdate: () => Promise<UpdateCheck>;
   connection: ConnectionView | null;
   onConnection: (c: ConnectionView) => void;
   watcher: Watcher;
@@ -644,6 +691,7 @@ export function Home({
         <TelemetryCard />
         <UdiBox />
         <PresenceCard />
+        <VersionBox update={update} checkedAt={updateCheckedAt} onCheck={onCheckUpdate} />
       </div>
       <div className="sb-cols sb-home-body">
         <div className="sb-col sb-col-wide">

@@ -554,7 +554,8 @@
       "presence": "Game status",
       "telemetry": "Telemetry",
       "udi": "StarLabels",
-      "website": "Website"
+      "website": "Website",
+      "version": "StarBuddy"
     },
     "btn": {
       "stop": "Stop",
@@ -565,7 +566,8 @@
       "connect": "Connect",
       "open": "Open",
       "link": "Link",
-      "signIn": "Sign in"
+      "signIn": "Sign in",
+      "check": "Check"
     },
     "allRunning": "All running",
     "readingSource": "Reading {{source}}. Refinery reads and scanning need it.",
@@ -603,6 +605,13 @@
       "hint": "Link the client to the StarBuddy website for your org, events and sharing.",
       "rejectedHint": "The website no longer accepts this computer. Sign in again.",
       "approve": "Approve code {{code}} in the browser."
+    },
+    "version": {
+      "current": "Up to date.",
+      "newer": "Version {{version}} is out: see above.",
+      "checkedAt": "Checked {{time}}.",
+      "notChecked": "Not checked yet.",
+      "checking": "Checking…"
     }
   },
   "refinery": {
