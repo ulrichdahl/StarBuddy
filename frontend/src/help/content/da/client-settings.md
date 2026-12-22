@@ -6,7 +6,7 @@
 | --- | --- |
 | Generelt | Åbn StarBuddy som overlay eller vindue, server og log ind, `Kør opsætning igen`, deling af spilstatus, og sproget |
 | Genvejstaster | Alle genvejstaster, og `Nulstil alle genveje`. Se [Vinduer over spillet](client-overlays) |
-| Spilinstallation | Hvor spillet ligger, `Scan loghistorik` og logovervågningen. Se [Installér og par](client-setup) |
+| Spilinstallation | Hvor spillet ligger, `Scan loghistorik`, logovervågningen og spillets telemetri: om den er forbundet, og dens adgangskode. Se [Installér og par](client-setup) og [Spillets telemetri](client-beacons) |
 | Skærmaflæsning | Skærmaflæsning til eller fra, raffinaderiordre-området og deling af aflæsninger til træning. Se [Skærmaflæsning](client-screen-reading) |
 | Opdateringer | Din version, `Søg efter opdateringer`, og hvad der er ændret |
 | Fejlsøgning | Den sidste genvejstast StarBuddy modtog, KDE-vinduesreglen på Linux, og systemoplysninger, du kan indsætte, når du beder om hjælp |

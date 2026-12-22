@@ -13,6 +13,9 @@ use Illuminate\Support\Facades\Schedule;
 Schedule::command('starbuddy:sync-item-catalog')->dailyAt('04:40'); // ~125 wiki pages, done well before 05:00
 Schedule::command('starbuddy:sync-blueprints')->dailyAt('05:00');
 Schedule::command('starbuddy:sync-items')->dailyAt('05:10');
+// Recipes the wiki has not published yet, from the game files; before
+// resource types, which learn new materials from recipe ingredients.
+Schedule::command('starbuddy:sync-game-blueprints')->dailyAt('05:12');
 Schedule::command('starbuddy:sync-resource-types')->dailyAt('05:15');
 Schedule::command('starbuddy:sync-scan-signatures')->dailyAt('05:20');
 // Both signature and band references live in the repo, so a nightly run only
