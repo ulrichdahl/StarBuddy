@@ -118,7 +118,7 @@ if [ -n "$OLD_MAJOR" ] && [ -n "$NEW_MAJOR" ] && [ "$OLD_MAJOR" != "$NEW_MAJOR" 
         log "postgres $OLD_MAJOR → $NEW_MAJOR upgrade: migrating via the pre-update dump"
     else
         log "ERROR: postgres $OLD_MAJOR → $NEW_MAJOR needs a dump to migrate from, but none was taken"
-        log "migrate by hand (HOSTING.md §6), then run the update again"
+        log "migrate by hand (UPDATING.md), then run the update again"
         exit 1
     fi
 fi
@@ -141,7 +141,7 @@ if [ "$PG_MIGRATE" = 1 ]; then
     elif [ -n "$PG_VOLUME" ]; then
         docker volume rm "$PG_VOLUME"
     else
-        log "ERROR: cannot identify the database volume to wipe — migrate by hand (HOSTING.md §6)"
+        log "ERROR: cannot identify the database volume to wipe — migrate by hand (UPDATING.md)"
         exit 1
     fi
     log "old database data removed"

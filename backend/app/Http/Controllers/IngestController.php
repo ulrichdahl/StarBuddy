@@ -37,6 +37,9 @@ class IngestController extends Controller
             'events.*.raw_selected' => ['nullable', 'string', 'max:4000'],
             'events.*.ship_id' => ['nullable', 'string', 'max:64'],
             'events.*.mission_id' => ['nullable', 'string', 'max:64'],
+            // quantum_arrived on 5.0: the destination's object number. The
+            // detail may be the place the game's telemetry named instead.
+            'events.*.destination_id' => ['nullable', 'string', 'max:32'],
             // The character the log was written by, from the login line.
             'character' => ['nullable', 'array'],
             'character.geid' => ['nullable', 'string', 'max:32'],
@@ -50,7 +53,9 @@ class IngestController extends Controller
 
         $events = collect($data['events'])->map(fn ($e) => [
             ...$e,
-            'fingerprint' => sha1("{$e['kind']}|{$e['timestamp']}|{$e['detail']}"),
+            // A 5.0 arrival is the same event whether the client named it
+            // from telemetry or sent it by its number (a later rescan).
+            'fingerprint' => sha1("{$e['kind']}|{$e['timestamp']}|".($e['destination_id'] ?? $e['detail'])),
         ])->unique('fingerprint');
 
         $existing = DB::table('ingest_events')
@@ -95,6 +100,7 @@ class IngestController extends Controller
                     'raw_selected' => $e['raw_selected'] ?? null,
                     'ship_id' => $e['ship_id'] ?? null,
                     'mission_id' => $e['mission_id'] ?? null,
+                    'destination_id' => $e['destination_id'] ?? null,
                     'character' => $character,
                 ], fn ($v, $k) => $v !== null || in_array($k, ['detail', 'item_class'], true), ARRAY_FILTER_USE_BOTH);
                 $id = DB::table('ingest_events')->insertGetId([

@@ -37,9 +37,15 @@ pub(crate) struct Outbox {
     pub events: Vec<LogEvent>,
 }
 
-/// The identity the server deduplicates on too.
+/// The identity the server deduplicates on too: a 5.0 quantum arrival is
+/// its destination's number, whether telemetry named it or not.
 fn key(event: &LogEvent) -> (&str, &str, &str) {
-    (&event.timestamp, &event.detail, &event.kind)
+    (&event.timestamp, event.destination_id.as_deref().unwrap_or(&event.detail), &event.kind)
+}
+
+fn owned(event: &LogEvent) -> (String, String, String) {
+    let (a, b, c) = key(event);
+    (a.to_string(), b.to_string(), c.to_string())
 }
 
 impl Outbox {
@@ -57,10 +63,10 @@ impl Outbox {
         let mut seen: HashSet<(String, String, String)> = self
             .events
             .iter()
-            .map(|e| (e.timestamp.clone(), e.detail.clone(), e.kind.clone()))
+            .map(owned)
             .collect();
         for event in events {
-            if seen.insert((event.timestamp.clone(), event.detail.clone(), event.kind.clone())) {
+            if seen.insert(owned(event)) {
                 self.events.push(event.clone());
             }
         }
@@ -245,6 +251,19 @@ mod tests {
             file: "Game.log".into(),
             ..Default::default()
         }
+    }
+
+    #[test]
+    fn a_named_arrival_and_its_number_are_one_event() {
+        let mut outbox = Outbox::default();
+        let mut named = event("2026-12-21T19:03:40.250Z", "PyroSolarSystem/RR_P2_L4", "quantum_arrived");
+        named.destination_id = Some("990401286133".into());
+        let mut bare = named.clone();
+        bare.detail = "990401286133".into();
+        outbox.add(&[named, bare.clone()]);
+        assert_eq!(outbox.len(), 1);
+        outbox.remove(&[bare]);
+        assert!(outbox.is_empty());
     }
 
     #[test]

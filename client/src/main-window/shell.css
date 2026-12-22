@@ -281,9 +281,10 @@ body {
   .sb-cols { flex-direction: column; align-items: stretch; }
 }
 
-/* The four status boxes along the top: state and switch on one line, what it
-   means under them. */
-.sb-status4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+/* The status boxes along the top: dot, label and switch on one line, the state
+   under them, then what it means. As many boxes as there are things watched,
+   as narrow as 190px before they wrap. */
+.sb-status4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
 .sb-status {
   display: flex;
   flex-direction: column;
@@ -296,16 +297,18 @@ body {
 }
 .sb-status-line { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .sb-status-line .sb-eyebrow { margin: 0; white-space: nowrap; }
-.sb-status-state { font-weight: 600; font-size: 14px; color: #fff; white-space: nowrap; }
+.sb-status-state { font-weight: 600; font-size: 14px; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sb .sb-status-btn { margin-left: auto; flex: none; padding: 3px 8px; font-size: 10.5px; }
 .sb-status-sub { color: var(--muted); font-size: 11.5px; line-height: 1.35; }
-@media (max-width: 1100px) { .sb-status4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 620px) { .sb-status4 { grid-template-columns: 1fr; } }
+
 
 /* Home fills the window down to the footer; the log card takes what is left
    and scrolls inside, so a long log never pushes the page. */
 .sb-main > .sb-home { flex: 1 1 auto; min-height: 420px; }
-.sb-home-body { flex: 1 1 0; min-height: 0; align-items: stretch; }
+/* Never shorter than the tracker's and Game.log's least heights (150 + 140 and
+   the gap) and the overlay list: a smaller window scrolls the page rather than
+   let the cards spill out under the fan-site footer. */
+.sb-home-body { flex: 1 1 0; min-height: 330px; align-items: stretch; }
 .sb-home-body > .sb-col { min-height: 0; }
 .sb-home-body > .sb-col:not(.sb-col-wide) { align-self: flex-start; }
 .sb-card.sb-card-fill { flex: 1 1 0; min-height: 140px; }

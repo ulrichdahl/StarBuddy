@@ -1,7 +1,7 @@
 {
  "_meta": {
-  "patch": "4.10",
-  "updated": "2026-09-13",
+  "patch": "5.0",
+  "updated": "2026-12-21",
   "source": "Data.p4k > Game2.dcb > BlueprintPoolRecord + ContractGenerator + ScenarioProgress, mission titles and contractors resolved against global.ini",
   "notes": "Regenerate with scripts/extract-blueprint-pools.py after a game patch, then run php artisan starbuddy:sync-blueprint-pools.",
   "generator": "scripts/extract-blueprint-pools.py"
@@ -1169,14 +1169,6 @@
       {
        "title": "Orison Relief: Large Fabrication Order",
        "unreleased": false
-      },
-      {
-       "title": "Orison Relief: Medium Fabrication Order",
-       "unreleased": false
-      },
-      {
-       "title": "Orison Relief: Small Fabrication Order",
-       "unreleased": false
       }
      ]
     }
@@ -1584,7 +1576,7 @@
       },
       {
        "title": "Disable Outlaw Stronghold at …",
-       "unreleased": false
+       "unreleased": true
       },
       {
        "title": "Eliminate Fuel Stores",
@@ -1600,7 +1592,7 @@
       },
       {
        "title": "Reduce Outlaw's Operational Readiness",
-       "unreleased": false
+       "unreleased": true
       },
       {
        "title": "Take Outlaws at … Offline",
@@ -1684,7 +1676,7 @@
       },
       {
        "title": "Disable Outlaw Stronghold at …",
-       "unreleased": false
+       "unreleased": true
       },
       {
        "title": "Eliminate Fuel Stores",
@@ -1700,7 +1692,7 @@
       },
       {
        "title": "Reduce Outlaw's Operational Readiness",
-       "unreleased": false
+       "unreleased": true
       },
       {
        "title": "Take Headhunter Stronghold Offline",
@@ -1985,7 +1977,7 @@
   {
    "key": "bp_missionreward_foxwellenforcement_escortships",
    "record": "BlueprintPoolRecord.BP_MISSIONREWARD_FoxwellEnforcement_EscortShips",
-   "awardable": true,
+   "awardable": false,
    "blueprints": [
     {
      "key": "bp_craft_volt_rifle_energy_01_camo01",
@@ -2020,27 +2012,27 @@
      "missions": [
       {
        "title": "Orange Level Contract: Protect Our Client’s Interests",
-       "unreleased": false
+       "unreleased": true
       },
       {
        "title": "Orange Level Contract: Ship Protection Needed",
-       "unreleased": false
+       "unreleased": true
       },
       {
        "title": "Red Level Contract: Save Ships at …",
-       "unreleased": false
+       "unreleased": true
       },
       {
        "title": "Red Level Contract: Support VIP Clients",
-       "unreleased": false
+       "unreleased": true
       },
       {
        "title": "Yellow Level Contract: Defend …",
-       "unreleased": false
+       "unreleased": true
       },
       {
        "title": "Yellow Level Contract: Stand Up to Aggressors",
-       "unreleased": false
+       "unreleased": true
       }
      ]
     }
@@ -2112,11 +2104,11 @@
       },
       {
        "title": "Orange Level Contract: Destroy Outlaw Infrastructure",
-       "unreleased": false
+       "unreleased": true
       },
       {
        "title": "Orange Level Contract: Take Out Fuel Supplies",
-       "unreleased": false
+       "unreleased": true
       },
       {
        "title": "Orange Level Contract: … Needs Assistance",
@@ -2136,7 +2128,7 @@
       },
       {
        "title": "Red Level Contract: Fuel Container Demolition",
-       "unreleased": false
+       "unreleased": true
       },
       {
        "title": "Red Level Contract: Recoup Stolen Cargo Haul",
@@ -2168,7 +2160,7 @@
       },
       {
        "title": "Yellow Level Contract: Disrupt Operations",
-       "unreleased": false
+       "unreleased": true
       },
       {
        "title": "Yellow Level Contract: Limiting Potential Threat",
@@ -2999,6 +2991,10 @@
      "chance": 1.0,
      "missions": [
       {
+       "title": "Living Vanduul Sample",
+       "unreleased": false
+      },
+      {
        "title": "Recover Vanduul Corpses",
        "unreleased": false
       },
@@ -3175,6 +3171,1154 @@
    ]
   },
   {
+   "key": "bp_missionreward_nyx_missionboard_01",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_01",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_hdgw_pistol_ballistic_01_mag",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "FTL Courier",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "COURIER NEEDED: SUPPLY – EXP: U",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_02",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_02",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_gmni_pistol_ballistic_01_mag",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "FTL Courier",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "COURIER NEEDED: SUPPLY – EXP: U",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_03",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_03",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_klwe_lmg_energy_01_mag",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Eckhart Security",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Remove Hostile Forces",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_04",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_04",
+   "awardable": false,
+   "blueprints": [
+    {
+     "key": "bp_craft_behr_rifle_ballistic_01_mag",
+     "weight": 1.0
+    }
+   ],
+   "sources": []
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_05",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_05",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_crlf_medgun_vial_01",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Eckhart Security",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Track Down …",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_06",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_06",
+   "awardable": false,
+   "blueprints": [
+    {
+     "key": "bp_craft_behr_rifle_ballistic_01",
+     "weight": 1.0
+    }
+   ],
+   "sources": []
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_07",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_07",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_behr_optics_holo_x1_s1",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_behr_optics_tsco_x16_s3",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_behr_optics_tsco_x8_s3",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Eckhart Security",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Chase Down …",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_08",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_08",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_klwe_lmg_energy_01",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Eckhart Security",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Crash the Party",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_09",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_09",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_rrs_specialist_heavy_arms_01_02_01",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_rrs_specialist_heavy_core_01_02_01",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_rrs_specialist_heavy_helmet_01_02_01",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_rrs_specialist_heavy_legs_01_02_01",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Eckhart Security",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Ferret Out …",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_10",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_10",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_arma_barrel_comp_s1",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_arma_barrel_comp_s2",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_arma_barrel_comp_s3",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_nvtc_ubarrel_flsh_s1_03",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_volt_ubarrel_flsh_s1",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Eckhart Security",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Crash the Party",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_11",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_11",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_gmni_optics_tsco_x4_s2",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_hdgw_optics_tsco_x4_s2",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_klwe_optics_disp_x8_s3",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_arma_barrel_stab_s1",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_arma_barrel_stab_s2",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Eckhart Security",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Pursue Wanted Criminal: …",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_12",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_12",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_klwe_ubarrel_lasr_s1_02",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_klwe_ubarrel_lasr_s1",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_klwe_optics_rdot_x1_s1",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_klwe_optics_tsco_2_5x_s2",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_nvtc_optics_holo_x3_s1",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Eckhart Security",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Ferret Out …",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_13",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_13",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_gmni_pistol_ballistic_01_tan01",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Red Wind Linehaul",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Recover Missing Haul",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_14",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_14",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_hdgw_pistol_ballistic_01",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Red Wind Linehaul",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Recover Lost Cargo",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_15",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_15",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_ksar_shotgun_energy_01_tan01",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Covalex Independent Contractors",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Large Multi-Pickup Supply Run",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_16",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_16",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_grin_tractor_01",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Covalex Independent Contractors",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Large Multi-Pickup Construction Run",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_17",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_17",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_mining_gadget_grin_waveshift",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "…",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Salvaged Quantum Drive Pick-Up",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_18",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_18",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_mining_gadget_thcn_boremax",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Rayari Incorporated",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Additional Resources For Research",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_19",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_19",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_mining_gadget_shin_okunis",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Shubin Interstellar",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Small Purchase Order: Ship Mined Materials",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_20",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_20",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_mining_gadget_thcn_stalwart",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Shubin Interstellar",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Small Purchase Order: Ship Mined Materials",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_21",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_21",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_mining_gadget_shin_sabir",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Shubin Interstellar",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Med. Purchase Order: Ship Mined Materials",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_22",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_22",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_mining_gadget_grin_optimax",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Shubin Interstellar",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Med. Purchase Order: Ship Mined Materials",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_23",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_23",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_grin_tool_resource_salvage_repair_01_filled",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Cornerstone Developments",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Help with a Mining Extractor",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_24",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_24",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_grin_multitool_resource_healing_01",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Hockrow Agency",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Generator Demolition Contract",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_25",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_25",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_vgl_armor_light_arms_01_01_02",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_vgl_armor_light_helmet_01_01_02",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Hockrow Agency",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": null,
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_26",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_26",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_vgl_armor_light_legs_01_01_02",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_vgl_armor_light_core_01_01_02",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Hockrow Agency",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Install Server Killer",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_27",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_27",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_arma_barrel_supp_s1_03",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_arma_barrel_supp_s2_03",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_arma_barrel_supp_s3_03",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Hockrow Agency",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Generator Strike",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_28",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_28",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_volt_optics_tsco_x8_s3",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Hockrow Agency",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Recover Data From Multiple Locations",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_29",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_29",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_nvtc_optics_rdot_x1_s1_lamp",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Hockrow Agency",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Multi-Location Data Recovery",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_30",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_30",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_cds_legacy_armor_medium_arms_01_01_02",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Bounty Hunters Guild",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": null,
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_31",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_31",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_cds_legacy_armor_medium_core_01_01_02",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Bounty Hunters Guild",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": null,
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_32",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_32",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_cds_legacy_armor_medium_helmet_01_01_02",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Bounty Hunters Guild",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": null,
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_33",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_33",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_cds_legacy_armor_medium_legs_01_01_02",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Bounty Hunters Guild",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": null,
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_34",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_34",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_lbco_optics_tsco_x16_s3",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Bounty Hunters Guild",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": null,
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_35",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_35",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_arma_barrel_flhd_s1",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_arma_barrel_flhd_s2",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_arma_barrel_flhd_s3",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Bounty Hunters Guild",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": null,
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_36",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_36",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_ksar_pistol_energy_01",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_ksar_pistol_energy_01_tint01",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_ksar_pistol_energy_01_tint02",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_ksar_pistol_energy_01_tint03",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_ksar_pistol_energy_01_lr01",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_ksar_pistol_energy_01_lr02",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_ksar_pistol_energy_01_lr03",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_ksar_pistol_energy_01_lr04",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_ksar_pistol_energy_01_mag",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Northrock Service Group",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Outlaw Supply Raid",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_37",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_37",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_asad_rifle_energy_01",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_asad_rifle_energy_01_tint01",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_asad_rifle_energy_01_tint02",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_asad_rifle_energy_01_tint03",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_asad_rifle_energy_01_tint04",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_asad_rifle_energy_01_lr01",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_asad_rifle_energy_01_lr02",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_asad_rifle_energy_01_lr03",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_asad_rifle_energy_01_lr04",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_asad_rifle_energy_01_mag",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Eckhart Security",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Clear the Board",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_38",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_38",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_ksar_lmg_energy_01",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_ksar_lmg_energy_01_tint01",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_ksar_lmg_energy_01_tint02",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_ksar_lmg_energy_01_tint03",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_ksar_lmg_energy_01_lr01",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_ksar_lmg_energy_01_lr02",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_ksar_lmg_energy_01_lr03",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_ksar_lmg_energy_01_lr04",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_ksar_lmg_energy_01_store01",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_ksar_lmg_energy_01_mag",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Cornerstone Developments",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Need A Few Batteries Hooked Up to Relays",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_missionreward_nyx_missionboard_39",
+   "record": "BlueprintPoolRecord.BP_MISSIONREWARD_NYX_Missionboard_39",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_ruso_armor_light_core_01_01_01",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_ruso_armor_light_arms_01_01_01",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_ruso_armor_light_legs_01_01_01",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_ruso_armor_light_helmet_01_01_01",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_rsi_explorer_undersuit_01_01_ruso",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_behr_glauncher_ballistic_01_cen01",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_klwe_sniper_energy_01_cen01",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_gmni_pistol_ballistic_01_cen01",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_ksar_shotgun_energy_01_cen01",
+     "weight": 1.0
+    },
+    {
+     "key": "bp_craft_utfl_melee_01_grey01",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Hockrow Agency",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Multi-Location Demolition Run",
+       "unreleased": false
+      },
+      {
+       "title": "Return Stolen Goods to Owner",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
    "key": "bp_missionreward_rayari_recoveritem_hathorloot",
    "record": "BlueprintPoolRecord.BP_MISSIONREWARD_Rayari_RecoverItem_HathorLoot",
    "awardable": true,
@@ -3335,22 +4479,22 @@
    "sources": [
     {
      "kind": "contract",
-     "contractor": "Vaughn",
-     "chance": 1.0,
+     "contractor": "Bounty Hunters Guild",
+     "chance": 0.75,
      "missions": [
       {
-       "title": "End of a Salamander",
+       "title": "High-Risk Bounty: … at QV Breaker Station",
        "unreleased": true
       }
      ]
     },
     {
      "kind": "contract",
-     "contractor": "Bounty Hunters Guild",
-     "chance": 0.75,
+     "contractor": "Vaughn",
+     "chance": 1.0,
      "missions": [
       {
-       "title": "High-Risk Bounty: … at QV Breaker Station",
+       "title": "End of a Salamander",
        "unreleased": true
       }
      ]
@@ -3511,37 +4655,6 @@
     },
     {
      "kind": "contract",
-     "contractor": "InterSec Defense Solutions",
-     "chance": 1.0,
-     "missions": [
-      {
-       "title": "Eliminate Vanduul Ship",
-       "unreleased": false
-      },
-      {
-       "title": "Neutralize UEE Threat: …",
-       "unreleased": false
-      },
-      {
-       "title": "Neutralize Vanduul Target",
-       "unreleased": false
-      },
-      {
-       "title": "New Defense Contract: … Elimination",
-       "unreleased": false
-      },
-      {
-       "title": "Preemptive Strike On …",
-       "unreleased": false
-      },
-      {
-       "title": "Terrorist … to be Neutralized",
-       "unreleased": false
-      }
-     ]
-    },
-    {
-     "kind": "contract",
      "contractor": "Eckhart Security",
      "chance": 1.0,
      "missions": [
@@ -3598,6 +4711,37 @@
       },
       {
        "title": "Ship Needs Emergency Assistance",
+       "unreleased": false
+      }
+     ]
+    },
+    {
+     "kind": "contract",
+     "contractor": "InterSec Defense Solutions",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Eliminate Vanduul Ship",
+       "unreleased": false
+      },
+      {
+       "title": "Neutralize UEE Threat: …",
+       "unreleased": false
+      },
+      {
+       "title": "Neutralize Vanduul Target",
+       "unreleased": false
+      },
+      {
+       "title": "New Defense Contract: … Elimination",
+       "unreleased": false
+      },
+      {
+       "title": "Preemptive Strike On …",
+       "unreleased": false
+      },
+      {
+       "title": "Terrorist … to be Neutralized",
        "unreleased": false
       }
      ]
@@ -4083,256 +5227,244 @@
    ]
   },
   {
+   "key": "bp_reward_behr_lasercannon_s1_mr02",
+   "record": "BlueprintPoolRecord.BP_REWARD_BEHR_LaserCannon_S1_mr02",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_behr_lasercannon_s1_mr02",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "InterSec Defense Solutions",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Draw Out Maulers",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_reward_behr_lasercannon_s2_mr02",
+   "record": "BlueprintPoolRecord.BP_REWARD_BEHR_LaserCannon_S2_mr02",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_behr_lasercannon_s2_mr02",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "InterSec Defense Solutions",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Draw Out Maulers",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_reward_behr_lasercannon_s3_mr02",
+   "record": "BlueprintPoolRecord.BP_REWARD_BEHR_LaserCannon_S3_mr02",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_behr_lasercannon_s3_mr02",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "InterSec Defense Solutions",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Draw Out Maulers",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
    "key": "bp_reward_behr_pistol_ballistic_01_mr01",
    "record": "BlueprintPoolRecord.BP_REWARD_behr_pistol_ballistic_01_mr01",
-   "awardable": true,
+   "awardable": false,
    "blueprints": [
     {
      "key": "bp_craft_behr_pistol_ballistic_01_mr01",
      "weight": 1.0
     }
    ],
-   "sources": [
-    {
-     "kind": "event",
-     "event": "ORS",
-     "min_points": 43200
-    }
-   ]
+   "sources": []
   },
   {
    "key": "bp_reward_behr_rifle_ballistic_01_mr01",
    "record": "BlueprintPoolRecord.BP_REWARD_behr_rifle_ballistic_01_mr01",
-   "awardable": true,
+   "awardable": false,
    "blueprints": [
     {
      "key": "bp_craft_behr_rifle_ballistic_01_mr01",
      "weight": 1.0
     }
    ],
-   "sources": [
-    {
-     "kind": "event",
-     "event": "ORS",
-     "min_points": 123840
-    }
-   ]
+   "sources": []
   },
   {
    "key": "bp_reward_cds_combat_heavy_arms_01_02_02",
    "record": "BlueprintPoolRecord.BP_REWARD_cds_combat_heavy_arms_01_02_02",
-   "awardable": true,
+   "awardable": false,
    "blueprints": [
     {
      "key": "bp_craft_cds_combat_heavy_arms_01_02_02",
      "weight": 1.0
     }
    ],
-   "sources": [
-    {
-     "kind": "event",
-     "event": "ORS",
-     "min_points": 288000
-    }
-   ]
+   "sources": []
   },
   {
    "key": "bp_reward_cds_combat_heavy_core_01_02_02",
    "record": "BlueprintPoolRecord.BP_REWARD_cds_combat_heavy_core_01_02_02",
-   "awardable": true,
+   "awardable": false,
    "blueprints": [
     {
      "key": "bp_craft_cds_combat_heavy_core_01_02_02",
      "weight": 1.0
     }
    ],
-   "sources": [
-    {
-     "kind": "event",
-     "event": "ORS",
-     "min_points": 288000
-    }
-   ]
+   "sources": []
   },
   {
    "key": "bp_reward_cds_combat_heavy_helmet_01_02_02",
    "record": "BlueprintPoolRecord.BP_REWARD_cds_combat_heavy_helmet_01_02_02",
-   "awardable": true,
+   "awardable": false,
    "blueprints": [
     {
      "key": "bp_craft_cds_combat_heavy_helmet_01_02_02",
      "weight": 1.0
     }
    ],
-   "sources": [
-    {
-     "kind": "event",
-     "event": "ORS",
-     "min_points": 288000
-    }
-   ]
+   "sources": []
   },
   {
    "key": "bp_reward_cds_combat_heavy_legs_01_02_02",
    "record": "BlueprintPoolRecord.BP_REWARD_cds_combat_heavy_legs_01_02_02",
-   "awardable": true,
+   "awardable": false,
    "blueprints": [
     {
      "key": "bp_craft_cds_combat_heavy_legs_01_02_02",
      "weight": 1.0
     }
    ],
-   "sources": [
-    {
-     "kind": "event",
-     "event": "ORS",
-     "min_points": 288000
-    }
-   ]
+   "sources": []
   },
   {
    "key": "bp_reward_cds_combat_light_arms_02_02_01",
    "record": "BlueprintPoolRecord.BP_REWARD_cds_combat_light_arms_02_02_01",
-   "awardable": true,
+   "awardable": false,
    "blueprints": [
     {
      "key": "bp_craft_cds_combat_light_arms_02_02_01",
      "weight": 1.0
     }
    ],
-   "sources": [
-    {
-     "kind": "event",
-     "event": "ORS",
-     "min_points": 72000
-    }
-   ]
+   "sources": []
   },
   {
    "key": "bp_reward_cds_combat_light_core_02_02_01",
    "record": "BlueprintPoolRecord.BP_REWARD_cds_combat_light_core_02_02_01",
-   "awardable": true,
+   "awardable": false,
    "blueprints": [
     {
      "key": "bp_craft_cds_combat_light_core_02_02_01",
      "weight": 1.0
     }
    ],
-   "sources": [
-    {
-     "kind": "event",
-     "event": "ORS",
-     "min_points": 72000
-    }
-   ]
+   "sources": []
   },
   {
    "key": "bp_reward_cds_combat_light_helmet_02_02_01",
    "record": "BlueprintPoolRecord.BP_REWARD_cds_combat_light_helmet_02_02_01",
-   "awardable": true,
+   "awardable": false,
    "blueprints": [
     {
      "key": "bp_craft_cds_combat_light_helmet_02_02_01",
      "weight": 1.0
     }
    ],
-   "sources": [
-    {
-     "kind": "event",
-     "event": "ORS",
-     "min_points": 72000
-    }
-   ]
+   "sources": []
   },
   {
    "key": "bp_reward_cds_combat_light_legs_02_02_01",
    "record": "BlueprintPoolRecord.BP_REWARD_cds_combat_light_legs_02_02_01",
-   "awardable": true,
+   "awardable": false,
    "blueprints": [
     {
      "key": "bp_craft_cds_combat_light_legs_02_02_01",
      "weight": 1.0
     }
    ],
-   "sources": [
-    {
-     "kind": "event",
-     "event": "ORS",
-     "min_points": 72000
-    }
-   ]
+   "sources": []
   },
   {
    "key": "bp_reward_cds_combat_medium_arms_01_02_01",
    "record": "BlueprintPoolRecord.BP_REWARD_cds_combat_medium_arms_01_02_01",
-   "awardable": true,
+   "awardable": false,
    "blueprints": [
     {
      "key": "bp_craft_cds_combat_medium_arms_01_02_01",
      "weight": 1.0
     }
    ],
-   "sources": [
-    {
-     "kind": "event",
-     "event": "ORS",
-     "min_points": 164160
-    }
-   ]
+   "sources": []
   },
   {
    "key": "bp_reward_cds_combat_medium_core_01_02_01",
    "record": "BlueprintPoolRecord.BP_REWARD_cds_combat_medium_core_01_02_01",
-   "awardable": true,
+   "awardable": false,
    "blueprints": [
     {
      "key": "bp_craft_cds_combat_medium_core_01_02_01",
      "weight": 1.0
     }
    ],
-   "sources": [
-    {
-     "kind": "event",
-     "event": "ORS",
-     "min_points": 164160
-    }
-   ]
+   "sources": []
   },
   {
    "key": "bp_reward_cds_combat_medium_helmet_01_02_01",
    "record": "BlueprintPoolRecord.BP_REWARD_cds_combat_medium_helmet_01_02_01",
-   "awardable": true,
+   "awardable": false,
    "blueprints": [
     {
      "key": "bp_craft_cds_combat_medium_helmet_01_02_01",
      "weight": 1.0
     }
    ],
-   "sources": [
-    {
-     "kind": "event",
-     "event": "ORS",
-     "min_points": 164160
-    }
-   ]
+   "sources": []
   },
   {
    "key": "bp_reward_cds_combat_medium_legs_01_02_01",
    "record": "BlueprintPoolRecord.BP_REWARD_cds_combat_medium_legs_01_02_01",
-   "awardable": true,
+   "awardable": false,
    "blueprints": [
     {
      "key": "bp_craft_cds_combat_medium_legs_01_02_01",
      "weight": 1.0
     }
    ],
-   "sources": [
-    {
-     "kind": "event",
-     "event": "ORS",
-     "min_points": 164160
-    }
-   ]
+   "sources": []
   },
   {
    "key": "bp_reward_cds_combat_superheavy_backpack_01_03_01",
@@ -4409,20 +5541,14 @@
   {
    "key": "bp_reward_cds_undersuit_01_02_02",
    "record": "BlueprintPoolRecord.BP_REWARD_cds_undersuit_01_02_02",
-   "awardable": true,
+   "awardable": false,
    "blueprints": [
     {
      "key": "bp_craft_cds_undersuit_01_02_02",
      "weight": 1.0
     }
    ],
-   "sources": [
-    {
-     "kind": "event",
-     "event": "ORS",
-     "min_points": 288000
-    }
-   ]
+   "sources": []
   },
   {
    "key": "bp_reward_collectormaterial_001",
@@ -4441,7 +5567,15 @@
      "chance": 1.0,
      "missions": [
       {
-       "title": "Extra Special Wolf",
+       "title": "Clipper Fight Now",
+       "unreleased": false
+      },
+      {
+       "title": "Ironclad Work Harder",
+       "unreleased": false
+      },
+      {
+       "title": "Starlite Shine Brighter",
        "unreleased": false
       }
      ]
@@ -4465,12 +5599,136 @@
      "chance": 1.0,
      "missions": [
       {
-       "title": "Clipper Fight Now",
+       "title": "Extra Special Wolf",
+       "unreleased": false
+      },
+      {
+       "title": "Ironclad Fight Better",
+       "unreleased": false
+      },
+      {
+       "title": "Starlite Shine Brighter",
        "unreleased": false
       }
      ]
     }
    ]
+  },
+  {
+   "key": "bp_reward_collectormaterial_003",
+   "record": "BlueprintPoolRecord.BP_REWARD_CollectorMaterial_003",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_carryable_2h_cy_collectormaterial_003",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Wikelo",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Ironclad Fight Better",
+       "unreleased": false
+      },
+      {
+       "title": "Ironclad Work Harder",
+       "unreleased": false
+      },
+      {
+       "title": "Pitbull No Bark",
+       "unreleased": false
+      },
+      {
+       "title": "Tiburon? You want?",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_reward_collectormaterial_004",
+   "record": "BlueprintPoolRecord.BP_REWARD_CollectorMaterial_004",
+   "awardable": false,
+   "blueprints": [
+    {
+     "key": "bp_craft_carryable_2h_cy_collectormaterial_004",
+     "weight": 1.0
+    }
+   ],
+   "sources": []
+  },
+  {
+   "key": "bp_reward_collectormaterial_005",
+   "record": "BlueprintPoolRecord.BP_REWARD_CollectorMaterial_005",
+   "awardable": false,
+   "blueprints": [
+    {
+     "key": "bp_craft_carryable_2h_cy_collectormaterial_005",
+     "weight": 1.0
+    }
+   ],
+   "sources": []
+  },
+  {
+   "key": "bp_reward_collectormaterial_006",
+   "record": "BlueprintPoolRecord.BP_REWARD_CollectorMaterial_006",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_carryable_2h_cy_collectormaterial_006",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Wikelo",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Ironclad Fight Better",
+       "unreleased": false
+      },
+      {
+       "title": "Ironclad Work Harder",
+       "unreleased": false
+      },
+      {
+       "title": "Tiburon? You want?",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_reward_collectormaterial_007",
+   "record": "BlueprintPoolRecord.BP_REWARD_CollectorMaterial_007",
+   "awardable": false,
+   "blueprints": [
+    {
+     "key": "bp_craft_carryable_2h_cy_collectormaterial_007",
+     "weight": 1.0
+    }
+   ],
+   "sources": []
+  },
+  {
+   "key": "bp_reward_collectormaterial_008",
+   "record": "BlueprintPoolRecord.BP_REWARD_CollectorMaterial_008",
+   "awardable": false,
+   "blueprints": [
+    {
+     "key": "bp_craft_carryable_2h_cy_collectormaterial_008",
+     "weight": 1.0
+    }
+   ],
+   "sources": []
   },
   {
    "key": "bp_reward_ds_combat_medium_helmet_01_02_01",
@@ -4485,20 +5743,206 @@
    "sources": []
   },
   {
+   "key": "bp_reward_gmni_lmg_ballistic_01_collector02",
+   "record": "BlueprintPoolRecord.BP_REWARD_gmni_lmg_ballistic_01_collector02",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_gmni_lmg_ballistic_01_collector02",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Wikelo",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Big Style LMG",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_reward_kap_combat_heavy_arms_01_04_01",
+   "record": "BlueprintPoolRecord.BP_REWARD_kap_combat_heavy_arms_01_04_01",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_kap_combat_heavy_arms_01_04_01",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Wikelo",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Monolith Armor Very Smooth",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_reward_kap_combat_heavy_backpack_01_04_01",
+   "record": "BlueprintPoolRecord.BP_REWARD_kap_combat_heavy_backpack_01_04_01",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_kap_combat_heavy_backpack_01_04_01",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Wikelo",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Monolith Armor Very Smooth",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_reward_kap_combat_heavy_core_01_04_01",
+   "record": "BlueprintPoolRecord.BP_REWARD_kap_combat_heavy_core_01_04_01",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_kap_combat_heavy_core_01_04_01",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Wikelo",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Monolith Armor Very Smooth",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_reward_kap_combat_heavy_helmet_01_04_01",
+   "record": "BlueprintPoolRecord.BP_REWARD_kap_combat_heavy_helmet_01_04_01",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "kap_combat_heavy_helmet_01_04_01",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Wikelo",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Monolith Armor Very Smooth",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_reward_kap_combat_heavy_legs_01_04_01",
+   "record": "BlueprintPoolRecord.BP_REWARD_kap_combat_heavy_legs_01_04_01",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_kap_combat_heavy_legs_01_04_01",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "Wikelo",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Monolith Armor Very Smooth",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
    "key": "bp_reward_klwe_smg_energy_01_mr01",
    "record": "BlueprintPoolRecord.BP_REWARD_klwe_smg_energy_01_mr01",
-   "awardable": true,
+   "awardable": false,
    "blueprints": [
     {
      "key": "bp_craft_klwe_smg_energy_01_mr01",
      "weight": 1.0
     }
    ],
+   "sources": []
+  },
+  {
+   "key": "bp_reward_lbco_rifle_energy_01_mag",
+   "record": "BlueprintPoolRecord.BP_REWARD_lbco_rifle_energy_01_mag",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_lbco_rifle_energy_01_mag",
+     "weight": 1.0
+    }
+   ],
    "sources": [
     {
-     "kind": "event",
-     "event": "ORS",
-     "min_points": 230400
+     "kind": "contract",
+     "contractor": "InterSec Defense Solutions",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": null,
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_reward_lbco_rifle_energy_01_mr01",
+   "record": "BlueprintPoolRecord.BP_REWARD_lbco_rifle_energy_01_mr01",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_lbco_rifle_energy_01_mr01",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "InterSec Defense Solutions",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": null,
+       "unreleased": false
+      }
+     ]
     }
    ]
   },
@@ -4520,6 +5964,222 @@
      "missions": [
       {
        "title": "Your Best Shot",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_reward_omc_utility_heavy_arms_01_03_01",
+   "record": "BlueprintPoolRecord.BP_REWARD_omc_utility_heavy_arms_01_03_01",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_omc_utility_heavy_arms_01_03_01",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "InterSec Defense Solutions",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Counterstrike Against Vanduul Raiders",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_reward_omc_utility_heavy_core_01_03_01",
+   "record": "BlueprintPoolRecord.BP_REWARD_omc_utility_heavy_core_01_03_01",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_omc_utility_heavy_core_01_03_01",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "InterSec Defense Solutions",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Intercept Vanduul Fleet",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_reward_omc_utility_heavy_helmet_01_03_01",
+   "record": "BlueprintPoolRecord.BP_REWARD_omc_utility_heavy_helmet_01_03_01",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_omc_utility_heavy_helmet_01_03_01",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "InterSec Defense Solutions",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Intercept Vanduul Fleet",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_reward_omc_utility_heavy_legs_01_03_01",
+   "record": "BlueprintPoolRecord.BP_REWARD_omc_utility_heavy_legs_01_03_01",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_omc_utility_heavy_legs_01_03_01",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "InterSec Defense Solutions",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Counterstrike Against Vanduul Raiders",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_reward_qrt_utility_heavy_arms_01_04_01",
+   "record": "BlueprintPoolRecord.BP_REWARD_qrt_utility_heavy_arms_01_04_01",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_qrt_utility_heavy_arms_01_04_01",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "InterSec Defense Solutions",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Neutralize Vanduul and Shattered Blade Threat",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_reward_qrt_utility_heavy_backpack_01_05_01",
+   "record": "BlueprintPoolRecord.BP_REWARD_qrt_utility_heavy_backpack_01_05_01",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_qrt_utility_heavy_backpack_01_05_01",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "InterSec Defense Solutions",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Stop Vanduul and Shattered Blade Hostilities",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_reward_qrt_utility_heavy_core_01_04_01",
+   "record": "BlueprintPoolRecord.BP_REWARD_qrt_utility_heavy_core_01_04_01",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_qrt_utility_heavy_core_01_04_01",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "InterSec Defense Solutions",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Stop Vanduul and Shattered Blade Hostilities",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_reward_qrt_utility_heavy_helmet_01_04_01",
+   "record": "BlueprintPoolRecord.BP_REWARD_qrt_utility_heavy_helmet_01_04_01",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_qrt_utility_heavy_helmet_01_04_01",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "InterSec Defense Solutions",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Stop Vanduul and Shattered Blade Hostilities",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_reward_qrt_utility_heavy_legs_01_04_01",
+   "record": "BlueprintPoolRecord.BP_REWARD_qrt_utility_heavy_legs_01_04_01",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_qrt_utility_heavy_legs_01_04_01",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "InterSec Defense Solutions",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Neutralize Vanduul and Shattered Blade Threat",
        "unreleased": false
       }
      ]
@@ -4551,6 +6211,30 @@
    ]
   },
   {
+   "key": "bp_reward_vgl_flightsuit_01_03_01",
+   "record": "BlueprintPoolRecord.BP_REWARD_vgl_flightsuit_01_03_01",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_vgl_flightsuit_01_03_01",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "InterSec Defense Solutions",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Interdict Vanduul Maulers",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
    "key": "bp_reward_vgl_flightsuit_helmet_01_02_01",
    "record": "BlueprintPoolRecord.BP_REWARD_vgl_flightsuit_helmet_01_02_01",
    "awardable": true,
@@ -4568,6 +6252,30 @@
      "missions": [
       {
        "title": "Suit Up Take Off",
+       "unreleased": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bp_reward_vgl_flightsuit_helmet_01_11_01",
+   "record": "BlueprintPoolRecord.BP_REWARD_vgl_flightsuit_helmet_01_11_01",
+   "awardable": true,
+   "blueprints": [
+    {
+     "key": "bp_craft_vgl_flightsuit_helmet_01_11_01",
+     "weight": 1.0
+    }
+   ],
+   "sources": [
+    {
+     "kind": "contract",
+     "contractor": "InterSec Defense Solutions",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": "Interdict Vanduul Maulers",
        "unreleased": false
       }
      ]
@@ -4661,7 +6369,7 @@
   {
    "key": "bp_rewards_assistshipincombata",
    "record": "BlueprintPoolRecord.BP_REWARDS_AssistShipInCombatA",
-   "awardable": true,
+   "awardable": false,
    "blueprints": [
     {
      "key": "bp_craft_espr_ballisticcannon_s1",
@@ -4696,7 +6404,7 @@
      "missions": [
       {
        "title": "Assist People's Alliance Vessel Tranquility",
-       "unreleased": false
+       "unreleased": true
       }
      ]
     }
@@ -4705,7 +6413,7 @@
   {
    "key": "bp_rewards_assistshipincombatb",
    "record": "BlueprintPoolRecord.BP_REWARDS_AssistShipInCombatB",
-   "awardable": true,
+   "awardable": false,
    "blueprints": [
     {
      "key": "bp_craft_vgl_flightsuit_01_01_01",
@@ -4728,7 +6436,7 @@
      "missions": [
       {
        "title": "Assist People's Alliance Vessel Tranquility",
-       "unreleased": false
+       "unreleased": true
       }
      ]
     }
@@ -4873,7 +6581,7 @@
   {
    "key": "bp_rewards_eckhartsecurityescortshipseasy",
    "record": "BlueprintPoolRecord.BP_REWARDS_EckhartSecurityEscortShipsEasy",
-   "awardable": true,
+   "awardable": false,
    "blueprints": [
     {
      "key": "bp_craft_shld_asas_s01_shimmer_scitem",
@@ -4904,27 +6612,27 @@
      "missions": [
       {
        "title": "Executive Protection Detail",
-       "unreleased": false
+       "unreleased": true
       },
       {
        "title": "Experienced Protection Detail Needed",
-       "unreleased": false
+       "unreleased": true
       },
       {
        "title": "Low Risk Protection Detail",
-       "unreleased": false
+       "unreleased": true
       },
       {
        "title": "Protection Detail Needed. High Risk.",
-       "unreleased": false
+       "unreleased": true
       },
       {
        "title": "Top Tier Operator Needed",
-       "unreleased": false
+       "unreleased": true
       },
       {
        "title": "VIP Client Needs Protection",
-       "unreleased": false
+       "unreleased": true
       }
      ]
     }
@@ -4933,7 +6641,7 @@
   {
    "key": "bp_rewards_eckhartsecurityescortshipshardplus",
    "record": "BlueprintPoolRecord.BP_REWARDS_EckhartSecurityEscortShipsHardPlus",
-   "awardable": true,
+   "awardable": false,
    "blueprints": [
     {
      "key": "bp_craft_apar_ballisticscattergun_s1",
@@ -4968,15 +6676,15 @@
      "missions": [
       {
        "title": "Protection Detail Needed. High Risk.",
-       "unreleased": false
+       "unreleased": true
       },
       {
        "title": "Top Tier Operator Needed",
-       "unreleased": false
+       "unreleased": true
       },
       {
        "title": "VIP Client Needs Protection",
-       "unreleased": false
+       "unreleased": true
       }
      ]
     }
@@ -4985,7 +6693,7 @@
   {
    "key": "bp_rewards_eckhartsecurityescortshipsmed",
    "record": "BlueprintPoolRecord.BP_REWARDS_EckhartSecurityEscortShipsMed",
-   "awardable": true,
+   "awardable": false,
    "blueprints": [
     {
      "key": "bp_craft_shld_asas_s01_veil_scitem",
@@ -5016,19 +6724,19 @@
      "missions": [
       {
        "title": "Experienced Protection Detail Needed",
-       "unreleased": false
+       "unreleased": true
       },
       {
        "title": "Protection Detail Needed. High Risk.",
-       "unreleased": false
+       "unreleased": true
       },
       {
        "title": "Top Tier Operator Needed",
-       "unreleased": false
+       "unreleased": true
       },
       {
        "title": "VIP Client Needs Protection",
-       "unreleased": false
+       "unreleased": true
       }
      ]
     }
@@ -5076,7 +6784,7 @@
      "missions": [
       {
        "title": "Deal with … and Support Forces",
-       "unreleased": false
+       "unreleased": true
       },
       {
        "title": "High-Risk Bounty: …",
@@ -5299,6 +7007,17 @@
        "unreleased": false
       }
      ]
+    },
+    {
+     "kind": "contract",
+     "contractor": "Eckhart Security",
+     "chance": 1.0,
+     "missions": [
+      {
+       "title": null,
+       "unreleased": true
+      }
+     ]
     }
    ]
   },
@@ -5360,7 +7079,7 @@
       },
       {
        "title": "URGENT CAPITAL FLEET REFUEL",
-       "unreleased": false
+       "unreleased": true
       },
       {
        "title": "URGENT CONVOY REFUEL",

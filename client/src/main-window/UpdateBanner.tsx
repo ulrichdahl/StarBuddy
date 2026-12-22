@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Channel, invoke } from "@tauri-apps/api/core";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { useTranslation } from "react-i18next";
+import { Notes } from "./Notes";
 
 type InstallProgress = { phase: "downloading"; done: number; total: number | null } | { phase: "installing" };
 import type { UpdateCheck } from "./types";
@@ -67,7 +68,7 @@ export function UpdateBanner({
         {(offeredUpdate === "dev" ? update.dev_notes : update.notes) && (
           <details className="update-notes">
             <summary>{t("update.notes")}</summary>
-            <pre>{offeredUpdate === "dev" ? update.dev_notes : update.notes}</pre>
+            <Notes text={(offeredUpdate === "dev" ? update.dev_notes : update.notes) ?? ""} />
           </details>
         )}
         {progressText && <p className="hint">{progressText}</p>}

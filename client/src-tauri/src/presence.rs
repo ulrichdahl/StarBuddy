@@ -3,7 +3,8 @@
 //! watcher reads them (game_session.rs). While the beacon window reads the
 //! screen, also the place by the star map's name (`ARC L2`, then the station
 //! once inside): no coordinates. With the game's telemetry on, whether the
-//! player is down or dead (location/telemetry.rs), for a medic to see.
+//! player is down or dead (location/telemetry.rs), for a medic to see, and
+//! the place, shard and ship as the game itself names them.
 //!
 //! A report goes when the session changes and every minute while the game
 //! runs; the server counts a player gone quiet for five minutes as not
@@ -26,16 +27,21 @@ const HEARTBEAT: Duration = Duration::from_secs(60);
 type Place = (String, String);
 
 fn report(session: &GameSession, place: Option<&Place>) -> Value {
+    // The game's telemetry, when on, knows the shard, the place and the ship
+    // exactly; Game.log and the screen are the fallback. The zone stays the
+    // screen's: positions are in its frames, and mates compare it.
+    let tele = crate::location::telemetry::info();
+    let here = tele.as_ref().and_then(|t| t.here().map(str::to_string)).or_else(|| place.map(|p| p.0.clone()));
     json!({
         "share": true,
         "running": session.running,
         "environment": session.environment,
         "branch": session.branch,
-        "shard": session.shard,
+        "shard": tele.as_ref().and_then(|t| t.shard.clone()).or_else(|| session.shard.clone()),
         "location_code": session.location_code,
         "location": session.location,
-        "ship": session.ship,
-        "place": place.map(|p| &p.0),
+        "ship": tele.as_ref().and_then(|t| t.vehicle.clone()).or_else(|| session.ship.clone()),
+        "place": here,
         "zone": place.map(|p| &p.1),
         "life": crate::location::telemetry::life(),
         "character": session.character.as_ref().map(|c| json!({ "geid": c.geid, "name": c.name, "account_id": c.account_id })),

@@ -376,58 +376,9 @@ Coolify's own scheduled database backup on the `db` service as well. `update.sh`
 
 ## 6. Updating
 
-### Automatic (recommended)
-
-`scripts/update.sh` pulls the repo; when there are new commits it dumps the
-database, rebuilds, rolls the stack, migrates, and re-registers slash
-commands. It exits silently when up to date and locks against overlapping
-runs. Schedule it:
-
-```sh
-crontab -e
-# nightly at 04:17, log kept alongside the data
-17 4 * * * /srv/starbuddy/StarBuddy/scripts/update.sh >> /srv/starbuddy/update.log 2>&1
-```
-
-### Manual
-
-```sh
-cd /srv/starbuddy/StarBuddy && ./scripts/update.sh
-```
-
-### PostgreSQL major upgrades
-
-A new PostgreSQL major refuses to start on an older data directory, so a jump
-like 17 → 18 has to move the data. `update.sh` does that by itself: it notices
-the pulled compose file pins a different major, keeps the pre-update dump it
-always takes, wipes the old data, starts the new server on an empty directory
-and restores the dump before the rest of the stack comes up.
-
-The 18 image also moves where the data lives: it mounts at
-`/var/lib/postgresql` and keeps the cluster under a versioned subdirectory
-(`postgres/18/docker/`), so one directory can hold several majors side by
-side — which is what makes `pg_upgrade --link` possible later. The compose
-file is already switched over; when managing mounts by hand, follow it.
-
-On Coolify, or when updating by hand, do it once manually instead:
-
-```sh
-# 1. dump the running stack
-docker exec <db-container> pg_dump -U starbuddy -d starbuddy --no-owner --no-acl | gzip > pg17.sql.gz
-# 2. switch db to postgres:18-alpine (and backup to postgres-backup-local:18),
-#    then recreate db with an empty volume or directory
-# 3. restore and migrate
-gunzip -c pg17.sql.gz | docker compose exec -T db psql -q -v ON_ERROR_STOP=1 -U starbuddy starbuddy
-docker compose exec -T app php artisan migrate --force
-```
-
-### Rollback
-
-```sh
-git checkout vX.Y.Z
-sm build && sm up -d
-# restore the pre-update dump from data/backups/ if a migration changed data
-```
+Updating a running instance — cron auto-updates, Coolify redeploys, the
+PostgreSQL major-upgrade procedure and rollback — lives in its own document:
+**[UPDATING.md](UPDATING.md)**.
 
 ## 7. Troubleshooting
 

@@ -47,19 +47,24 @@ Your org mates' beacons are theirs to change. Exporting and importing beacons is
 
 ## Game telemetry
 
-Star Citizen can share some of what the ship's instruments show with programs on your own computer. With it on, the beacon window gets:
+Star Citizen can share some of what you see in the game with programs on your own computer. Turn it on in the game under `Options` › `Comms, FOIP, VR & Head Tracking` › `Game Telemetry`, or let the client add it to `user.cfg` (below). Also turn on `Game Telemetry Debug Info`: it adds the shard. With it on, the client gets:
 
 - your ship's compass heading inside a planet's atmosphere, for directions before the window has learned how that planet turns,
-- the game's own speed while you sit in a ship, more exact than the one worked out from the position.
+- the game's own speed while you sit in a ship, more exact than the one worked out from the position, and whether you are in quantum travel,
+- where you are by the game's own name (`ARC-L2 Lively Pathway Station`), the shard and the ship you fly, for your org mates and a new beacon's name,
+- whether you are down, for your org mates,
+- where a quantum jump took you, for your org's travel ranking: from 5.0 the game's log names the destination only by a number that changes from server to server. Telemetry gives the real place; without it the jump still counts, at the base points of an unknown system.
 
-The position itself still comes from `r_DisplayInfo`. On foot and in space the window works as without it.
+The position itself still comes from `r_DisplayInfo`: the telemetry has no coordinates. Without the telemetry, the place comes from the screen and the shard from the game's log, as before.
+
+The game only shares it with programs that know its passphrase. The client reads the passphrase from the game's own settings, so there is nothing to do. If that fails, copy it with `Game Telemetry Passphrase` in the game's options and paste it under `Settings` › `Game install` › `Telemetry passphrase`, which also shows whether the client is connected. If you press `Regenerate` in the game, the client picks up the new one by itself; one you pasted must be pasted again.
 
 ## Game settings
 
 The client asks once, on Home, whether to add two lines to the game's `user.cfg`. Tick the ones you want:
 
 - **Position text:** `r_DisplayInfo = 2`, so the debug text is on from the start and you need not type it in the console. Level 2 adds the `CamDir` line the radar needs. A level of 3 or more you set yourself is kept.
-- **Game telemetry:** `grpc.client.server.enabled = 1`, for the heading and speed above. The game shares it with your own computer only.
+- **Game telemetry:** `server.game.telemetry.enabled = 1` and `server.game.telemetry.debug.displayinfo = 1`, for the heading, speed, place and shard above. The game shares it with your own computer only. The 4.10 line `grpc.client.server.enabled` is taken out.
 
 You can change your answers under `Settings` › `Game install` › `Game settings for the beacon window`. The client keeps the lines in `user.cfg`, also when StarConfig from United Danes writes that file. The game reads `user.cfg` as it starts, so restart the game after a change.
 

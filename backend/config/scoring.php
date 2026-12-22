@@ -5,7 +5,7 @@
  * values, bump the version and run `php artisan score:recount`.
  */
 return [
-    'version' => 1,
+    'version' => 2,
 
     'points' => [
         'mission_completed' => 10,
@@ -24,6 +24,10 @@ return [
         '/^unattendedvehiclemarker_/i',
         '/\.socpak$/i',
         '/_\d{9,}$/',
+        // A 5.0 destination by its bare object number (`990545406243`) is
+        // kept: the client names it from the game's telemetry when it can
+        // (`PyroSolarSystem/RR_P2_L4`), and otherwise the trip still counts,
+        // in no known system. The number differs from shard to shard.
     ],
 
     // Which system a place or jurisdiction is in, first match wins. Pyro

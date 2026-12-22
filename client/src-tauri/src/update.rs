@@ -92,13 +92,16 @@ async fn fetch_release(url: &str) -> Result<GhRelease, String> {
     resp.json().await.map_err(|e| e.to_string())
 }
 
-/// Live releases: compare versions. Dev builds additionally compare their
-/// build stamp with the rolling dev release, so testers hear about newer
-/// dev builds too. Notes come along for the banner.
+/// Live releases: compare versions. Dev builds compare only their build
+/// stamp with the rolling dev release: a numbered release is never offered
+/// to a dev build, which installs from the dev channel and would find
+/// nothing newer there. A dev build made locally (the dev identifier, no
+/// stamp) is offered nothing. Notes come along for the banner.
 #[tauri::command]
-pub async fn check_for_update() -> Result<UpdateCheck, String> {
+pub async fn check_for_update(app: tauri::AppHandle) -> Result<UpdateCheck, String> {
     let current = env!("CARGO_PKG_VERSION");
     let build = option_env!("STARBUDDY_BUILD").map(str::to_string);
+    let dev_build = is_dev_build(build.as_deref(), &app.config().identifier);
     let current_v = parse_semver(current).ok_or_else(|| format!("Unparseable own version: {current}"))?;
 
     let release = fetch_release(RELEASES_API_URL).await?;
@@ -125,7 +128,7 @@ pub async fn check_for_update() -> Result<UpdateCheck, String> {
         build,
         latest: release.tag_name.trim().trim_start_matches(['v', 'V']).to_string(),
         url: release.html_url.filter(|u| !u.trim().is_empty()).unwrap_or_else(|| RELEASES_PAGE_URL.to_string()),
-        update_available: latest_v > current_v,
+        update_available: !dev_build && latest_v > current_v,
         notes: trim_notes(release.body),
         latest_dev,
         dev_url,
@@ -142,6 +145,12 @@ pub async fn check_for_update() -> Result<UpdateCheck, String> {
 
 const RELEASE_MANIFEST: &str = "https://github.com/ulrichdahl/StarBuddy/releases/latest/download/latest.json";
 const DEV_MANIFEST: &str = "https://github.com/ulrichdahl/StarBuddy/releases/download/dev/latest.json";
+
+/// A dev build: stamped by CI, or built locally with the dev config
+/// (`io.github.ulrichdahl.starbuddy.dev`).
+fn is_dev_build(stamp: Option<&str>, identifier: &str) -> bool {
+    stamp.is_some() || identifier.ends_with(".dev")
+}
 
 /// "dev-20261120-1330" → 202611201330, to compare dev builds by.
 fn stamp_number(stamp: &str) -> Option<u64> {
@@ -249,5 +258,12 @@ mod tests {
         assert!(parse_semver("v1.0.0").unwrap() > current); // newer major
         assert!(parse_semver("v0.1.4-rc.1").unwrap() == current); // prerelease of same → no update
         assert!(parse_semver("v0.1.5-rc.1").unwrap() > current); // prerelease of newer → update
+    }
+
+    #[test]
+    fn a_dev_build_is_stamped_or_named_dev() {
+        assert!(is_dev_build(Some("dev-20261221-2000"), "io.github.ulrichdahl.starbuddy.dev"));
+        assert!(is_dev_build(None, "io.github.ulrichdahl.starbuddy.dev"));
+        assert!(!is_dev_build(None, "io.github.ulrichdahl.starbuddy"));
     }
 }

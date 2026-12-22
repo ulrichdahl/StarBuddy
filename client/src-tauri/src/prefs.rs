@@ -50,6 +50,10 @@ pub(crate) struct ClientPrefs {
     /// `r_DisplayInfo = 1` in user.cfg, the position text the beacon reads
     /// (game_cfg.rs): None until the player has been asked.
     pub(crate) game_display_info: Option<bool>,
+    /// The game's telemetry passphrase, when the player typed one in
+    /// Settings; else the one in the game's profile is used
+    /// (location/telemetry.rs). Sent only to the game on this computer.
+    pub(crate) telemetry_passphrase: Option<String>,
     /// The link to United Danes' StarLabels and StarConfig (udi.rs).
     pub(crate) udi: crate::udi::UdiPrefs,
 }

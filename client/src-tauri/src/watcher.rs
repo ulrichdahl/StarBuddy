@@ -122,6 +122,7 @@ pub(crate) fn start(app: &tauri::AppHandle, live_dir: &str) -> Result<(), String
         // to try it again.
         let mut retry_at: Option<std::time::Instant> = None;
         let mut retry_delay: Option<std::time::Duration> = None;
+        let mut arrivals: Vec<Arrival> = Vec::new();
 
         let _ = app.emit("watcher-status", WatcherStatus {
             running: true,
@@ -149,6 +150,9 @@ pub(crate) fn start(app: &tauri::AppHandle, live_dir: &str) -> Result<(), String
                 }
             }
 
+            // Arrivals named since the last pass go with the next lines, or alone.
+            let mut named = named_arrivals(&mut arrivals);
+
             let Ok(meta) = fs::metadata(&log_path) else { continue };
             let size = meta.len();
             if size < offset {
@@ -160,19 +164,19 @@ pub(crate) fn start(app: &tauri::AppHandle, live_dir: &str) -> Result<(), String
                 }
                 parser = LogParser::default();
             }
-            if size == offset {
+            let mut buf = Vec::new();
+            if size > offset {
+                if let Ok(mut f) = fs::File::open(&log_path) {
+                    if f.seek(SeekFrom::Start(offset)).is_ok() && f.read_to_end(&mut buf).is_ok() {
+                        offset = size;
+                    } else {
+                        buf.clear();
+                    }
+                }
+            }
+            if buf.is_empty() && named.is_empty() {
                 continue;
             }
-
-            let Ok(mut f) = fs::File::open(&log_path) else { continue };
-            if f.seek(SeekFrom::Start(offset)).is_err() {
-                continue;
-            }
-            let mut buf = Vec::with_capacity((size - offset) as usize);
-            if f.read_to_end(&mut buf).is_err() {
-                continue;
-            }
-            offset = size;
 
             let chunk = format!("{carry}{}", String::from_utf8_lossy(&buf));
             let (complete, rest) = match chunk.rfind('\n') {
@@ -187,10 +191,15 @@ pub(crate) fn start(app: &tauri::AppHandle, live_dir: &str) -> Result<(), String
                 }
             }
 
-            let events: Vec<LogEvent> = complete
-                .lines()
-                .filter_map(|l| parser.feed(l, &localization, "Game.log"))
-                .collect();
+            let mut events: Vec<LogEvent> = Vec::new();
+            for e in complete.lines().filter_map(|l| parser.feed(l, &localization, "Game.log")) {
+                if crate::game_dir::bare_destination(&e) {
+                    arrivals.push(Arrival { event: e, at: std::time::Instant::now(), before: place_now() });
+                } else {
+                    events.push(e);
+                }
+            }
+            events.append(&mut named);
             if events.is_empty() {
                 continue;
             }
@@ -235,6 +244,52 @@ pub(crate) fn start(app: &tauri::AppHandle, live_dir: &str) -> Result<(), String
     });
 
     Ok(())
+}
+
+/// A 5.0 quantum arrival waiting for the game's telemetry to say where it
+/// is: the place it showed at arrival (still the departure's, for a moment).
+struct Arrival {
+    event: LogEvent,
+    at: std::time::Instant,
+    before: Option<String>,
+}
+
+/// How long the place may take to change after an arrival, and how long an
+/// arrival waits at most before it is named by what telemetry says, or sent
+/// by its number when telemetry says nothing.
+const ARRIVAL_SETTLE: std::time::Duration = std::time::Duration::from_secs(4);
+const ARRIVAL_WAIT: std::time::Duration = std::time::Duration::from_secs(20);
+
+fn place_now() -> Option<String> {
+    crate::location::telemetry::info().and_then(|i| i.place_code())
+}
+
+/// The arrivals whose place is known now, named by it, and those that waited
+/// long enough without, by their number; the rest stay.
+fn named_arrivals(waiting: &mut Vec<Arrival>) -> Vec<LogEvent> {
+    let now = place_now();
+    let mut ready = Vec::new();
+    waiting.retain_mut(|a| {
+        let age = a.at.elapsed();
+        if age < ARRIVAL_SETTLE {
+            return true;
+        }
+        let moved = now.is_some() && now != a.before;
+        if !moved && age < ARRIVAL_WAIT {
+            return true;
+        }
+        let mut e = a.event.clone();
+        match &now {
+            Some(place) => {
+                log::info!("quantum arrival {} named {place} by the game's telemetry", e.detail);
+                e.detail = place.clone();
+            }
+            None => log::info!("quantum arrival {} sent by its number: no telemetry to name it", e.detail),
+        }
+        ready.push(e);
+        false
+    });
+    ready
 }
 
 async fn tokio_sleep() {

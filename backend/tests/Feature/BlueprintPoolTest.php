@@ -256,12 +256,13 @@ class BlueprintPoolTest extends TestCase
         $this->assertNotEmpty($data['pools'] ?? [], 'the shipped pool reference is readable');
 
         // Every pool entry names a blueprint by key, and the sync matches on
-        // it case-insensitively — so a key that stops looking like one is the
-        // bug this catches.
+        // it case-insensitively — so a key that stops looking like one (a
+        // path, a file name) is the bug this catches. Nearly all start bp_;
+        // 5.0 has a blueprint record named bare (kap_combat_heavy_helmet_01_04_01).
         foreach ($data['pools'] as $pool) {
             $this->assertNotSame('', $pool['key']);
             foreach ($pool['blueprints'] as $entry) {
-                $this->assertMatchesRegularExpression('/^bp_/i', $entry['key'], "{$pool['key']} names a blueprint oddly");
+                $this->assertMatchesRegularExpression('/^[a-z0-9_]+$/i', $entry['key'], "{$pool['key']} names a blueprint oddly");
             }
         }
     }
