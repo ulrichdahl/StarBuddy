@@ -5,6 +5,25 @@ since the last live release inside the client instead. The live release
 workflow uses the matching section below as the GitHub release notes, and
 the client shows it under "What's new".
 
+## 1.3.0 — 2026-12-22
+
+**Ready for Star Citizen 5.0: the game's new telemetry, contracts and quantum jumps counted again, and a Home page that shows everything StarBuddy watches.**
+
+### New
+
+- **Game telemetry for 5.0.** StarBuddy reads the passphrase from your game profile, or you type it in Settings. Your place, server and ship come from the game itself, with the Game.log as the fallback.
+- **Home shows every status in its own box:** the Game.log watcher, screen reading, telemetry, StarLabels/StarConfig, the StarBuddy website, location sharing and the client version. Each box has a button to connect, link, open or check for an update.
+- **Quantum jumps name the real place.** 5.0 only logs a number that changes from server to server, so StarBuddy takes the place from telemetry. Without telemetry the jump still counts.
+- **5.0 game data:** the new blueprint rewards and the quality bands of the new materials.
+- **What's new reads as formatted text** in the update banner.
+
+### Fixed
+
+- **Completed contracts count again on 5.0.** The game stopped writing the line StarBuddy looked for.
+- **StarLabels/StarConfig retries after 30 seconds** when the website could not be reached, instead of waiting three hours. A patch's language file is installed before the game starts.
+- **Home's boxes no longer slide under the footer** in a small window, and a long status no longer hides the button.
+- **Dev builds only offer newer dev builds,** never a numbered release.
+
 ## 1.2.1 — 2026-12-09
 
 **Screen reading keeps its switch: once you've turned it on, it turns itself back on.**
