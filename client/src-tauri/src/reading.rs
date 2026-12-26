@@ -254,12 +254,20 @@ pub fn start_at_launch(app: &tauri::AppHandle) {
     });
 }
 
+/// How long the game's process runs before its window is taken to be there.
+/// The process starts the moment the launcher hides, the window only some
+/// seconds later, and asking the desktop for a window that is not up yet
+/// makes it show its picker instead of the remembered answer.
+#[cfg(target_os = "linux")]
+const WINDOW_SETTLE: std::time::Duration = std::time::Duration::from_secs(30);
+
 /// The window reading is set to is there to be read: on Linux the game's
-/// process — it runs under Wine, and the stream's window is the game's — on
-/// Windows the remembered title among the open ones.
+/// process, once it has run long enough to show its window — it runs under
+/// Wine, and the stream's window is the game's — on Windows the remembered
+/// title among the open ones.
 #[cfg(target_os = "linux")]
 fn window_there(_app: &tauri::AppHandle) -> bool {
-    crate::main_window::game_running()
+    crate::main_window::game_running_for().is_some_and(|up| up >= WINDOW_SETTLE)
 }
 
 #[cfg(windows)]

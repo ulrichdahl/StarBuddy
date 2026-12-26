@@ -45,6 +45,30 @@ pub struct MainState {
 /// Linux runs it under Wine, where the process name is the Windows executable's
 /// own. On Windows its window is looked for by title, the one thing screen
 /// reading already lists.
+/// How long the game's process has run, on Linux: from its start time in
+/// /proc, in clock ticks since boot, against the system's uptime. None when
+/// the game is not running.
+#[cfg(target_os = "linux")]
+pub(crate) fn game_running_for() -> Option<std::time::Duration> {
+    if std::env::var_os("STARBUDDY_GAME_RUNNING").is_some_and(|v| v == "1") {
+        return Some(std::time::Duration::MAX);
+    }
+    let uptime: f64 = std::fs::read_to_string("/proc/uptime").ok()?.split_whitespace().next()?.parse().ok()?;
+    // Clock ticks per second: 100 on every Linux StarBuddy runs on.
+    const TICKS: f64 = 100.0;
+    std::fs::read_dir("/proc").ok()?.flatten().find_map(|entry| {
+        let comm = std::fs::read_to_string(entry.path().join("comm")).ok()?;
+        if comm.trim() != "StarCitizen.exe" {
+            return None;
+        }
+        let stat = std::fs::read_to_string(entry.path().join("stat")).ok()?;
+        // Fields after the ")" that closes the name; starttime is field 22,
+        // the 20th after it.
+        let start: f64 = stat.rsplit_once(')')?.1.split_whitespace().nth(19)?.parse().ok()?;
+        Some(std::time::Duration::from_secs_f64((uptime - start / TICKS).max(0.0)))
+    })
+}
+
 pub(crate) fn game_running() -> bool {
     // For trying the overlay without the game: STARBUDDY_GAME_RUNNING=1.
     if std::env::var_os("STARBUDDY_GAME_RUNNING").is_some_and(|v| v == "1") {
