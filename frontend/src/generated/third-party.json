@@ -2,13 +2,13 @@
  "npm": [
   {
    "name": "@babel/code-frame",
-   "version": "7.29.17",
+   "version": "7.29.20",
    "license": "MIT",
    "url": "https://www.npmjs.com/package/@babel/code-frame"
   },
   {
    "name": "@babel/generator",
-   "version": "7.29.17",
+   "version": "7.29.21",
    "license": "MIT",
    "url": "https://www.npmjs.com/package/@babel/generator"
   },
@@ -26,25 +26,25 @@
   },
   {
    "name": "@babel/helper-string-parser",
-   "version": "7.29.17",
+   "version": "7.29.20",
    "license": "MIT",
    "url": "https://www.npmjs.com/package/@babel/helper-string-parser"
   },
   {
    "name": "@babel/helper-validator-identifier",
-   "version": "7.29.17",
+   "version": "7.29.20",
    "license": "MIT",
    "url": "https://www.npmjs.com/package/@babel/helper-validator-identifier"
   },
   {
    "name": "@babel/parser",
-   "version": "7.29.17",
+   "version": "7.29.21",
    "license": "MIT",
    "url": "https://www.npmjs.com/package/@babel/parser"
   },
   {
    "name": "@babel/runtime",
-   "version": "7.29.17",
+   "version": "7.29.20",
    "license": "MIT",
    "url": "https://www.npmjs.com/package/@babel/runtime"
   },
@@ -56,13 +56,13 @@
   },
   {
    "name": "@babel/traverse",
-   "version": "7.29.17",
+   "version": "7.29.20",
    "license": "MIT",
    "url": "https://www.npmjs.com/package/@babel/traverse"
   },
   {
    "name": "@babel/types",
-   "version": "7.29.17",
+   "version": "7.29.20",
    "license": "MIT",
    "url": "https://www.npmjs.com/package/@babel/types"
   },
@@ -146,19 +146,19 @@
   },
   {
    "name": "@fontsource/inter",
-   "version": "5.3.1",
+   "version": "6.0.0",
    "license": "OFL-1.1",
    "url": "https://www.npmjs.com/package/@fontsource/inter"
   },
   {
    "name": "@fontsource/jetbrains-mono",
-   "version": "5.3.1",
+   "version": "6.0.0",
    "license": "OFL-1.1",
    "url": "https://www.npmjs.com/package/@fontsource/jetbrains-mono"
   },
   {
    "name": "@fontsource/rajdhani",
-   "version": "5.3.1",
+   "version": "6.0.0",
    "license": "OFL-1.1",
    "url": "https://www.npmjs.com/package/@fontsource/rajdhani"
   },
@@ -242,13 +242,13 @@
   },
   {
    "name": "@tanstack/query-core",
-   "version": "5.108.7",
+   "version": "5.108.10",
    "license": "MIT",
    "url": "https://www.npmjs.com/package/@tanstack/query-core"
   },
   {
    "name": "@tanstack/react-query",
-   "version": "5.108.7",
+   "version": "5.108.10",
    "license": "MIT",
    "url": "https://www.npmjs.com/package/@tanstack/react-query"
   },
@@ -302,7 +302,7 @@
   },
   {
    "name": "@types/react",
-   "version": "19.3.3",
+   "version": "19.3.4",
    "license": "MIT",
    "url": "https://www.npmjs.com/package/@types/react"
   },
@@ -326,127 +326,133 @@
   },
   {
    "name": "@typescript/typescript-aix-ppc64",
-   "version": "7.0.2",
+   "version": "7.1.2",
    "license": "Apache-2.0",
    "url": "https://www.npmjs.com/package/@typescript/typescript-aix-ppc64"
   },
   {
+   "name": "@typescript/typescript-android-arm64",
+   "version": "7.1.2",
+   "license": "Apache-2.0",
+   "url": "https://www.npmjs.com/package/@typescript/typescript-android-arm64"
+  },
+  {
    "name": "@typescript/typescript-darwin-arm64",
-   "version": "7.0.2",
+   "version": "7.1.2",
    "license": "Apache-2.0",
    "url": "https://www.npmjs.com/package/@typescript/typescript-darwin-arm64"
   },
   {
    "name": "@typescript/typescript-darwin-x64",
-   "version": "7.0.2",
+   "version": "7.1.2",
    "license": "Apache-2.0",
    "url": "https://www.npmjs.com/package/@typescript/typescript-darwin-x64"
   },
   {
    "name": "@typescript/typescript-freebsd-arm64",
-   "version": "7.0.2",
+   "version": "7.1.2",
    "license": "Apache-2.0",
    "url": "https://www.npmjs.com/package/@typescript/typescript-freebsd-arm64"
   },
   {
    "name": "@typescript/typescript-freebsd-x64",
-   "version": "7.0.2",
+   "version": "7.1.2",
    "license": "Apache-2.0",
    "url": "https://www.npmjs.com/package/@typescript/typescript-freebsd-x64"
   },
   {
    "name": "@typescript/typescript-linux-arm",
-   "version": "7.0.2",
+   "version": "7.1.2",
    "license": "Apache-2.0",
    "url": "https://www.npmjs.com/package/@typescript/typescript-linux-arm"
   },
   {
    "name": "@typescript/typescript-linux-arm64",
-   "version": "7.0.2",
+   "version": "7.1.2",
    "license": "Apache-2.0",
    "url": "https://www.npmjs.com/package/@typescript/typescript-linux-arm64"
   },
   {
    "name": "@typescript/typescript-linux-loong64",
-   "version": "7.0.2",
+   "version": "7.1.2",
    "license": "Apache-2.0",
    "url": "https://www.npmjs.com/package/@typescript/typescript-linux-loong64"
   },
   {
    "name": "@typescript/typescript-linux-mips64el",
-   "version": "7.0.2",
+   "version": "7.1.2",
    "license": "Apache-2.0",
    "url": "https://www.npmjs.com/package/@typescript/typescript-linux-mips64el"
   },
   {
    "name": "@typescript/typescript-linux-ppc64",
-   "version": "7.0.2",
+   "version": "7.1.2",
    "license": "Apache-2.0",
    "url": "https://www.npmjs.com/package/@typescript/typescript-linux-ppc64"
   },
   {
    "name": "@typescript/typescript-linux-riscv64",
-   "version": "7.0.2",
+   "version": "7.1.2",
    "license": "Apache-2.0",
    "url": "https://www.npmjs.com/package/@typescript/typescript-linux-riscv64"
   },
   {
    "name": "@typescript/typescript-linux-s390x",
-   "version": "7.0.2",
+   "version": "7.1.2",
    "license": "Apache-2.0",
    "url": "https://www.npmjs.com/package/@typescript/typescript-linux-s390x"
   },
   {
    "name": "@typescript/typescript-linux-x64",
-   "version": "7.0.2",
+   "version": "7.1.2",
    "license": "Apache-2.0",
    "url": "https://www.npmjs.com/package/@typescript/typescript-linux-x64"
   },
   {
    "name": "@typescript/typescript-netbsd-arm64",
-   "version": "7.0.2",
+   "version": "7.1.2",
    "license": "Apache-2.0",
    "url": "https://www.npmjs.com/package/@typescript/typescript-netbsd-arm64"
   },
   {
    "name": "@typescript/typescript-netbsd-x64",
-   "version": "7.0.2",
+   "version": "7.1.2",
    "license": "Apache-2.0",
    "url": "https://www.npmjs.com/package/@typescript/typescript-netbsd-x64"
   },
   {
    "name": "@typescript/typescript-openbsd-arm64",
-   "version": "7.0.2",
+   "version": "7.1.2",
    "license": "Apache-2.0",
    "url": "https://www.npmjs.com/package/@typescript/typescript-openbsd-arm64"
   },
   {
    "name": "@typescript/typescript-openbsd-x64",
-   "version": "7.0.2",
+   "version": "7.1.2",
    "license": "Apache-2.0",
    "url": "https://www.npmjs.com/package/@typescript/typescript-openbsd-x64"
   },
   {
    "name": "@typescript/typescript-sunos-x64",
-   "version": "7.0.2",
+   "version": "7.1.2",
    "license": "Apache-2.0",
    "url": "https://www.npmjs.com/package/@typescript/typescript-sunos-x64"
   },
   {
    "name": "@typescript/typescript-win32-arm64",
-   "version": "7.0.2",
+   "version": "7.1.2",
    "license": "Apache-2.0",
    "url": "https://www.npmjs.com/package/@typescript/typescript-win32-arm64"
   },
   {
    "name": "@typescript/typescript-win32-x64",
-   "version": "7.0.2",
+   "version": "7.1.2",
    "license": "Apache-2.0",
    "url": "https://www.npmjs.com/package/@typescript/typescript-win32-x64"
   },
   {
    "name": "@ungap/structured-clone",
-   "version": "1.4.0",
+   "version": "1.4.1",
    "license": "ISC",
    "url": "https://www.npmjs.com/package/@ungap/structured-clone"
   },
@@ -464,7 +470,7 @@
   },
   {
    "name": "axios",
-   "version": "1.22.0",
+   "version": "1.23.0",
    "license": "MIT",
    "url": "https://www.npmjs.com/package/axios"
   },
@@ -758,7 +764,7 @@
   },
   {
    "name": "i18next",
-   "version": "27.2.11",
+   "version": "27.2.17",
    "license": "MIT",
    "url": "https://www.npmjs.com/package/i18next"
   },
@@ -770,7 +776,7 @@
   },
   {
    "name": "inline-style-parser",
-   "version": "0.2.9",
+   "version": "0.2.10",
    "license": "MIT",
    "url": "https://www.npmjs.com/package/inline-style-parser"
   },
@@ -794,7 +800,7 @@
   },
   {
    "name": "is-core-module",
-   "version": "2.18.0",
+   "version": "2.19.0",
    "license": "MIT",
    "url": "https://www.npmjs.com/package/is-core-module"
   },
@@ -1214,7 +1220,7 @@
   },
   {
    "name": "react-i18next",
-   "version": "18.0.3",
+   "version": "18.0.5",
    "license": "MIT",
    "url": "https://www.npmjs.com/package/react-i18next"
   },
@@ -1238,13 +1244,13 @@
   },
   {
    "name": "react-router",
-   "version": "7.18.7",
+   "version": "7.18.8",
    "license": "MIT",
    "url": "https://www.npmjs.com/package/react-router"
   },
   {
    "name": "react-router-dom",
-   "version": "7.18.7",
+   "version": "7.18.8",
    "license": "MIT",
    "url": "https://www.npmjs.com/package/react-router-dom"
   },
@@ -1322,7 +1328,7 @@
   },
   {
    "name": "style-to-object",
-   "version": "2.0.2",
+   "version": "2.0.3",
    "license": "MIT",
    "url": "https://www.npmjs.com/package/style-to-object"
   },
@@ -1352,7 +1358,7 @@
   },
   {
    "name": "typescript",
-   "version": "7.0.2",
+   "version": "7.1.2",
    "license": "Apache-2.0",
    "url": "https://www.npmjs.com/package/typescript"
   },
@@ -1480,7 +1486,7 @@
   },
   {
    "name": "firebase/php-jwt",
-   "version": "7.2.3",
+   "version": "7.3.1",
    "license": "BSD-3-Clause",
    "url": "https://github.com/googleapis/php-jwt"
   },
@@ -1498,19 +1504,19 @@
   },
   {
    "name": "guzzlehttp/guzzle",
-   "version": "8.6.4",
+   "version": "8.9.1",
    "license": "MIT",
    "url": "https://github.com/guzzle/guzzle"
   },
   {
    "name": "guzzlehttp/promises",
-   "version": "3.2.0",
+   "version": "3.3.0",
    "license": "MIT",
    "url": "https://github.com/guzzle/promises"
   },
   {
    "name": "guzzlehttp/psr7",
-   "version": "3.6.1",
+   "version": "3.8.0",
    "license": "MIT",
    "url": "https://github.com/guzzle/psr7"
   },
@@ -1522,19 +1528,19 @@
   },
   {
    "name": "laravel/framework",
-   "version": "13.45.0",
+   "version": "13.49.0",
    "license": "MIT",
    "url": "https://github.com/laravel/framework"
   },
   {
    "name": "laravel/prompts",
-   "version": "0.3.28",
+   "version": "0.3.29",
    "license": "MIT",
    "url": "https://github.com/laravel/prompts"
   },
   {
    "name": "laravel/reverb",
-   "version": "1.14.0",
+   "version": "1.15.0",
    "license": "MIT",
    "url": "https://github.com/laravel/reverb"
   },
@@ -1564,7 +1570,7 @@
   },
   {
    "name": "league/commonmark",
-   "version": "2.10.11",
+   "version": "2.11.5",
    "license": "BSD-3-Clause",
    "url": "https://github.com/thephpleague/commonmark"
   },
@@ -1576,7 +1582,7 @@
   },
   {
    "name": "league/csv",
-   "version": "9.31.0",
+   "version": "9.31.1",
    "license": "MIT",
    "url": "https://github.com/thephpleague/csv"
   },
@@ -1618,13 +1624,13 @@
   },
   {
    "name": "monolog/monolog",
-   "version": "3.13.0",
+   "version": "3.14.0",
    "license": "MIT",
    "url": "https://github.com/Seldaek/monolog"
   },
   {
    "name": "nesbot/carbon",
-   "version": "3.15.2",
+   "version": "3.17.0",
    "license": "MIT",
    "url": "https://github.com/CarbonPHP/carbon"
   },
@@ -1636,7 +1642,7 @@
   },
   {
    "name": "nette/utils",
-   "version": "4.1.6",
+   "version": "4.1.7",
    "license": "BSD-3-Clause OR GPL-2.0-only OR GPL-3.0-only",
    "url": "https://github.com/nette/utils"
   },
@@ -1666,13 +1672,13 @@
   },
   {
    "name": "phpseclib/phpseclib",
-   "version": "4.0.4",
+   "version": "4.0.5",
    "license": "MIT",
    "url": "https://github.com/phpseclib/phpseclib"
   },
   {
    "name": "predis/predis",
-   "version": "3.8.0",
+   "version": "3.8.2",
    "license": "MIT",
    "url": "https://github.com/predis/predis"
   },
@@ -1816,13 +1822,13 @@
   },
   {
    "name": "symfony/console",
-   "version": "8.2.0",
+   "version": "8.2.2",
    "license": "MIT",
    "url": "https://github.com/symfony/console"
   },
   {
    "name": "symfony/css-selector",
-   "version": "8.2.0",
+   "version": "8.2.1",
    "license": "MIT",
    "url": "https://github.com/symfony/css-selector"
   },
@@ -1834,13 +1840,13 @@
   },
   {
    "name": "symfony/error-handler",
-   "version": "8.2.0",
+   "version": "8.2.2",
    "license": "MIT",
    "url": "https://github.com/symfony/error-handler"
   },
   {
    "name": "symfony/event-dispatcher",
-   "version": "8.2.0",
+   "version": "8.2.1",
    "license": "MIT",
    "url": "https://github.com/symfony/event-dispatcher"
   },
@@ -1852,31 +1858,31 @@
   },
   {
    "name": "symfony/finder",
-   "version": "8.2.0",
+   "version": "8.2.2",
    "license": "MIT",
    "url": "https://github.com/symfony/finder"
   },
   {
    "name": "symfony/http-foundation",
-   "version": "8.2.0",
+   "version": "8.2.2",
    "license": "MIT",
    "url": "https://github.com/symfony/http-foundation"
   },
   {
    "name": "symfony/http-kernel",
-   "version": "8.2.0",
+   "version": "8.2.2",
    "license": "MIT",
    "url": "https://github.com/symfony/http-kernel"
   },
   {
    "name": "symfony/mailer",
-   "version": "8.2.0",
+   "version": "8.2.2",
    "license": "MIT",
    "url": "https://github.com/symfony/mailer"
   },
   {
    "name": "symfony/mime",
-   "version": "8.2.0",
+   "version": "8.2.2",
    "license": "MIT",
    "url": "https://github.com/symfony/mime"
   },
@@ -1954,13 +1960,13 @@
   },
   {
    "name": "symfony/process",
-   "version": "8.2.0",
+   "version": "8.2.2",
    "license": "MIT",
    "url": "https://github.com/symfony/process"
   },
   {
    "name": "symfony/routing",
-   "version": "8.2.0",
+   "version": "8.2.2",
    "license": "MIT",
    "url": "https://github.com/symfony/routing"
   },
@@ -1972,13 +1978,13 @@
   },
   {
    "name": "symfony/string",
-   "version": "8.2.0",
+   "version": "8.2.2",
    "license": "MIT",
    "url": "https://github.com/symfony/string"
   },
   {
    "name": "symfony/translation",
-   "version": "8.2.0",
+   "version": "8.2.2",
    "license": "MIT",
    "url": "https://github.com/symfony/translation"
   },
@@ -1990,13 +1996,13 @@
   },
   {
    "name": "symfony/uid",
-   "version": "8.2.0",
+   "version": "8.2.1",
    "license": "MIT",
    "url": "https://github.com/symfony/uid"
   },
   {
    "name": "symfony/var-dumper",
-   "version": "8.2.0",
+   "version": "8.2.1",
    "license": "MIT",
    "url": "https://github.com/symfony/var-dumper"
   },
