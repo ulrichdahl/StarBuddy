@@ -437,6 +437,13 @@
         "guildXp": "+{{n}} laug",
         "xpHint": "Omdømme for at gennemføre den: XP hos opdragsgiveren og hos deres laug. aUEC regner spillet ud, når missionen tilbydes, så det vises ikke"
       },
+      "cooldowns": {
+        "title": "Nedkøling",
+        "left": "tilbage om {{time}}",
+        "maybe": "måske klar · sikkert om {{time}}",
+        "ready": "Klar igen",
+        "hint": "Spillet holder en gennemført mission tilbage et stykke tid. Den kan være på tavlen igen fra {{from}}, og er det med sikkerhed kl. {{to}}."
+      },
       "gathering": {
         "title": "Indsamling",
         "still": "{{still}} af {{of}} materialer mangler",

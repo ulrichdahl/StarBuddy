@@ -124,7 +124,7 @@ pub struct LogEvent {
 }
 
 impl LogEvent {
-    fn new(kind: &str, timestamp: &str, detail: String, file: &str, raw: &str) -> Self {
+    pub(crate) fn new(kind: &str, timestamp: &str, detail: String, file: &str, raw: &str) -> Self {
         LogEvent {
             kind: kind.to_string(),
             timestamp: timestamp.to_string(),

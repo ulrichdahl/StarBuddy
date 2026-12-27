@@ -437,6 +437,13 @@
         "guildXp": "+{{n}} guild",
         "xpHint": "Reputation for finishing it: XP with the contractor, and with their guild. aUEC is worked out by the game when the mission is offered, so it is not shown"
       },
+      "cooldowns": {
+        "title": "Cooldowns",
+        "left": "back in {{time}}",
+        "maybe": "might be ready · surely in {{time}}",
+        "ready": "Ready again",
+        "hint": "The game holds a finished mission back for a while. It can be on the board again from {{from}}, and surely is by {{to}}."
+      },
       "gathering": {
         "title": "Gathering",
         "still": "{{still}} of {{of}} materials still to gather",

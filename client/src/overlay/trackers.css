@@ -34,6 +34,17 @@
 .ov-rk.r5, .ov-rk.r6 { color: var(--red, #e0564b); border-color: rgba(224, 86, 75, 0.5); }
 .ov-ms-off { align-self: flex-start; margin-top: 4px; padding: 0; background: none; border: 0; color: var(--dim); font: inherit; font-size: 11.5px; cursor: pointer; }
 .ov-ms-off:hover { color: var(--muted); }
+/* Mission cooldowns (trackers.tsx, cooldowns.rs): a list above the pools,
+   and a line under a pool's mission that is on one. Muted while it runs,
+   yellow once it might be back (past its soonest time), green once it
+   surely is. */
+.ov-cds { display: flex; flex-direction: column; gap: 2px; padding: 5px 8px 6px; border: 1px solid rgba(224, 165, 38, 0.3); }
+.ov-cds-h { font-family: var(--disp); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.ov-cds-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 12.5px; }
+.ov-cds-row.ready .ov-trk-name { color: var(--text); }
+.ov-cd { flex: none; font-size: 11.5px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ov-cd.maybe { color: #f2d544; }
+.ov-cd.ready { color: var(--green, #2fbfa4); font-weight: 600; }
 .ov-bar { display: block; height: 4px; background: rgba(120, 160, 190, 0.2); }
 .ov-bar > span { display: block; height: 100%; background: var(--cyan, #3cc9f0); }
 .ov-chip.ov-ready { border-color: var(--cyan, #3cc9f0); color: var(--cyan, #3cc9f0); }

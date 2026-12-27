@@ -5,6 +5,7 @@ mod api;
 mod capture;
 mod changes;
 mod combat;
+mod cooldowns;
 mod diagnostics;
 mod fs_atomic;
 mod game_cfg;
@@ -172,6 +173,7 @@ pub fn run() {
             log::info!("OCR threads: {}", std::env::var("RTEN_NUM_THREADS").unwrap_or_default());
             app.manage(overlay::OverlayState::load(&handle));
             app.manage(outbox::OutboxState::load(&handle));
+            app.manage(cooldowns::CooldownState::load(&handle));
             outbox::send_at_start(&handle);
             app.manage(scan::ScanState::default());
             app.manage(refinery::RefineryState::default());
@@ -292,6 +294,7 @@ pub fn run() {
             training::training_capture,
             training::training_sharing_get,
             training::training_sharing_set,
+            cooldowns::mission_cooldowns,
             watcher::fights_others_get,
             watcher::fights_others_set,
             tester::tester_status,

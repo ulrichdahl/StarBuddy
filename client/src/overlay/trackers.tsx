@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { useTranslation } from "react-i18next";
 import { serverApi, type Paginated } from "../main-window/api";
@@ -107,6 +108,89 @@ interface PoolMission {
   guild_rep?: [number, number] | null;
 }
 
+// ── Mission cooldowns (cooldowns.rs) ────────────────────────────────────────
+
+/** A finished mission the game holds back for a while. Times in Unix ms. */
+interface Cooldown {
+  /** The title as the game files write it, "…" and all: what a pool's missions match on. */
+  key: string;
+  /** The title as the log wrote it, names filled in. */
+  title: string;
+  ended_ms: number;
+  /** The soonest it can be back, and when it surely is. */
+  ready_from_ms: number;
+  ready_ms: number;
+}
+
+/** How long a cooldown that ran out still shows, saying so; as cooldowns.rs. */
+const READY_FOR_MS = 15 * 60_000;
+
+/** The running cooldowns, with the time now: ticks so the counts move. */
+function useCooldowns(): { list: Cooldown[]; now: number } {
+  const [list, setList] = useState<Cooldown[]>([]);
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const load = () =>
+      void invoke<Cooldown[]>("mission_cooldowns")
+        .then(setList)
+        .catch(() => {});
+    load();
+    const sub = listen<Cooldown[]>("mission-cooldowns", (e) => setList(e.payload)).catch(() => null);
+    const tick = setInterval(() => setNow(Date.now()), 15_000);
+    return () => {
+      clearInterval(tick);
+      void sub.then((un) => un?.());
+    };
+  }, []);
+  return { list: list.filter((c) => c.ready_ms + READY_FOR_MS > now), now };
+}
+
+const mins = (ms: number) => hm(Math.max(60, Math.ceil(ms / 60_000) * 60));
+const clock = (ms: number) => new Date(ms).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+/** Where one cooldown stands, in a few words, and a hint with the times. */
+function CooldownBadge({ c, now }: { c: Cooldown; now: number }) {
+  const { t } = useTranslation();
+  const hint = t("overlay.tracker.cooldowns.hint", {
+    from: clock(c.ready_from_ms),
+    to: clock(c.ready_ms),
+  });
+  if (now >= c.ready_ms) {
+    return (
+      <span className="ov-cd ready" title={hint}>
+        {t("overlay.tracker.cooldowns.ready")}
+      </span>
+    );
+  }
+  // Past the soonest time but not the latest: it might be back, in yellow.
+  const maybe = now >= c.ready_from_ms;
+  return (
+    <span className={`ov-cd${maybe ? " maybe" : ""}`} title={hint}>
+      {t(maybe ? "overlay.tracker.cooldowns.maybe" : "overlay.tracker.cooldowns.left", { time: mins(c.ready_ms - now) })}
+    </span>
+  );
+}
+
+/** Every finished mission still on its cooldown, tracked or not, the soonest
+ * back first; one that ran out stays a quarter of an hour saying so. */
+function Cooldowns({ list, now }: { list: Cooldown[]; now: number }) {
+  const { t } = useTranslation();
+  if (list.length === 0) return null;
+  return (
+    <div className="ov-cds">
+      <div className="ov-cds-h">{t("overlay.tracker.cooldowns.title")}</div>
+      {[...list]
+        .sort((a, b) => a.ready_ms - b.ready_ms)
+        .map((c) => (
+          <div key={`${c.title}${c.ended_ms}`} className={`ov-cds-row${now >= c.ready_ms ? " ready" : ""}`}>
+            <span className="ov-trk-name">{c.title}</span>
+            <CooldownBadge c={c} now={now} />
+          </div>
+        ))}
+    </div>
+  );
+}
+
 const span = ([lo, hi]: [number, number]) => (lo === hi ? `${lo}` : `${lo}–${hi}`);
 
 /** Lowest rank first; a mission open to every rank before all of them. */
@@ -114,43 +198,56 @@ const byRank = (a: PoolMission, b: PoolMission) => (a.min_rank ?? -1) - (b.min_r
 
 /** A pool's missions, lowest rank first, with where they are offered; the
  * ones written but not in the game yet folded into one line. */
-function PoolMissions({ missions }: { missions: PoolMission[] }) {
+function PoolMissions({ missions, cooldowns, now }: { missions: PoolMission[]; cooldowns: Cooldown[]; now: number }) {
   const { t } = useTranslation();
   const [showOff, setShowOff] = useState(false);
   const live = missions.filter((m) => !m.unreleased).sort(byRank);
   const off = missions.filter((m) => m.unreleased);
   return (
     <>
-      {live.map((m, i) => (
-        <div key={`m${i}`} className="ov-ms">
-          <div className="ov-ms-l">
-            <span className="ov-ms-t">{m.title ?? t("overlay.tracker.pools.unnamed")}</span>
-            {m.planets && m.planets.length > 0 && <span className="ov-ms-p">◉ {m.planets.join(" · ")}</span>}
-          </div>
-          {(m.rank || m.rep || m.guild_rep) && (
-            <div className="ov-ms-r">
-              {m.rank && (
-                <span className={`ov-rk r${Math.min(6, Math.max(0, m.min_rank ?? 0))}`} title={t("overlay.tracker.pools.rankHint")}>
-                  {m.rank}
-                </span>
-              )}
-              {(m.rep || m.guild_rep) && (
-                <span className="ov-ms-xp" title={t("overlay.tracker.pools.xpHint")}>
-                  {[
-                    m.rep && t("overlay.tracker.pools.xp", { n: span(m.rep) }),
-                    m.guild_rep && t("overlay.tracker.pools.guildXp", { n: span(m.guild_rep) }),
-                  ]
-                    .filter(Boolean)
-                    .join(" · ")}
-                </span>
-              )}
+      {live.map((m, i) => {
+        const cd = m.title ? cooldowns.find((c) => c.key === m.title) : undefined;
+        return (
+          <div key={`m${i}`} className="ov-ms">
+            <div className="ov-ms-l">
+              <span className="ov-ms-t">{m.title ?? t("overlay.tracker.pools.unnamed")}</span>
+              {m.planets && m.planets.length > 0 && <span className="ov-ms-p">◉ {m.planets.join(" · ")}</span>}
+              {cd && <CooldownBadge c={cd} now={now} />}
             </div>
-          )}
-        </div>
-      ))}
+            {(m.rank || m.rep || m.guild_rep) && (
+              <div className="ov-ms-r">
+                {m.rank && (
+                  <span className={`ov-rk r${Math.min(6, Math.max(0, m.min_rank ?? 0))}`} title={t("overlay.tracker.pools.rankHint")}>
+                    {m.rank}
+                  </span>
+                )}
+                {(m.rep || m.guild_rep) && (
+                  <span className="ov-ms-xp" title={t("overlay.tracker.pools.xpHint")}>
+                    {[
+                      m.rep && t("overlay.tracker.pools.xp", { n: span(m.rep) }),
+                      m.guild_rep &&
+                        t("overlay.tracker.pools.guildXp", {
+                          n: span(m.guild_rep),
+                        }),
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </span>
+                )}
+              </div>
+            )}
+          </div>
+        );
+      })}
       {off.length > 0 && (
         <>
-          <button type="button" className="ov-ms-off" aria-expanded={showOff} onClick={() => setShowOff(!showOff)} title={t("overlay.tracker.pools.notLiveHint")}>
+          <button
+            type="button"
+            className="ov-ms-off"
+            aria-expanded={showOff}
+            onClick={() => setShowOff(!showOff)}
+            title={t("overlay.tracker.pools.notLiveHint")}
+          >
             {t("overlay.tracker.pools.notLive", { count: off.length })} {showOff ? "▾" : "▸"}
           </button>
           {showOff &&
@@ -169,6 +266,7 @@ export function usePools(): TrackerView {
   const { t } = useTranslation();
   const { data, error } = useServerData<TrackedPool[]>("/api/tracked-pools");
   const [openKey, setOpenKey] = useState<string | null>(null);
+  const cooldowns = useCooldowns();
   const left = (p: TrackedPool) => p.in_pool - p.owned_in_pool;
   // Fewest missing first, finished last: the next pool to finish is on top.
   const pools = [...(data ?? [])].sort((a, b) => Number(left(a) === 0) - Number(left(b) === 0) || left(a) - left(b));
@@ -181,6 +279,7 @@ export function usePools(): TrackerView {
 
   const body = (
     <div className="ov-trk">
+      <Cooldowns list={cooldowns.list} now={cooldowns.now} />
       {pools.map((p) => {
         const open = openKey === p.pool_key;
         const missions = p.sources.flatMap((s) => (s.kind === "contract" ? s.missions : []));
@@ -197,7 +296,7 @@ export function usePools(): TrackerView {
             {open && (
               <div className="ov-trk-more">
                 {p.factions.length > 0 && <div className="ov-dim">{p.factions.join(" · ")}</div>}
-                <PoolMissions missions={missions} />
+                <PoolMissions missions={missions} cooldowns={cooldowns.list} now={cooldowns.now} />
                 {events.map((e, i) => (
                   <div key={`e${i}`}>{t("overlay.tracker.pools.event", { event: e.event, points: e.min_points })}</div>
                 ))}

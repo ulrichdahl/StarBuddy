@@ -114,7 +114,11 @@ pub(crate) fn start(app: &tauri::AppHandle, live_dir: &str) -> Result<(), String
     // names the log gave so far.
     let mut combat = Combat::default();
     for line in text.lines() {
-        parser.feed(line, &localization, "Game.log");
+        // A mission finished before the client was opened still starts its
+        // cooldown (cooldowns.rs); nothing else from here is told again.
+        if let Some(e) = parser.feed(line, &localization, "Game.log") {
+            crate::cooldowns::record(&app, &e);
+        }
         combat.feed(line, None);
     }
     drop(text);
@@ -221,6 +225,7 @@ pub(crate) fn start(app: &tauri::AppHandle, live_dir: &str) -> Result<(), String
 
             for ev in &events {
                 let _ = app.emit("watcher-event", ev);
+                crate::cooldowns::record(&app, ev);
             }
             if let Some(settings) = load_settings(&app) {
                 match post_events(&settings, &events).await {
