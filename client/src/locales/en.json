@@ -428,7 +428,14 @@
         "allDone": "Every tracked pool is complete.",
         "none": "No pools tracked. Track one under Blueprints.",
         "unnamed": "Unnamed mission",
-        "event": "{{event}}: {{points}} points tier"
+        "event": "{{event}}: {{points}} points tier",
+        "notLive_one": "+{{count}} not in the game yet",
+        "notLive_other": "+{{count}} not in the game yet",
+        "notLiveHint": "Written into the game files but not on the mission board yet, so they cannot drop this pool.",
+        "rankHint": "The lowest reputation rank with this contractor the mission is offered at",
+        "xp": "+{{n}} XP",
+        "guildXp": "+{{n}} guild",
+        "xpHint": "Reputation for finishing it: XP with the contractor, and with their guild. aUEC is worked out by the game when the mission is offered, so it is not shown"
       },
       "gathering": {
         "title": "Gathering",

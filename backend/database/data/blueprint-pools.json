@@ -1,7 +1,7 @@
 {
  "_meta": {
   "patch": "5.0",
-  "updated": "2026-12-21",
+  "updated": "2026-12-27",
   "source": "Data.p4k > Game2.dcb > BlueprintPoolRecord + ContractGenerator + ScenarioProgress, mission titles and contractors resolved against global.ini",
   "notes": "Regenerate with scripts/extract-blueprint-pools.py after a game patch, then run php artisan starbuddy:sync-blueprint-pools.",
   "generator": "scripts/extract-blueprint-pools.py"
@@ -69,7 +69,14 @@
      "missions": [
       {
        "title": "Jorrit Dossier: Updated Energy Anomaly Data",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [
+        "Stanton"
+       ],
+       "rep": null,
+       "guild_rep": null
       }
      ]
     }
@@ -137,7 +144,14 @@
      "missions": [
       {
        "title": "Jorrit Dossier: Updated Security Data",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [
+        "Stanton"
+       ],
+       "rep": null,
+       "guild_rep": null
       }
      ]
     }
@@ -217,7 +231,14 @@
      "missions": [
       {
        "title": "Jorrit Dossier: Updated Seismic Data",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [
+        "Stanton"
+       ],
+       "rep": null,
+       "guild_rep": null
       }
      ]
     }
@@ -297,7 +318,14 @@
      "missions": [
       {
        "title": "Jorrit Dossier: Updated Power Usage Data",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [
+        "Stanton"
+       ],
+       "rep": null,
+       "guild_rep": null
       }
      ]
     }
@@ -345,7 +373,14 @@
      "missions": [
       {
        "title": null,
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [
+        "Stanton"
+       ],
+       "rep": null,
+       "guild_rep": null
       }
      ]
     }
@@ -449,7 +484,17 @@
      "missions": [
       {
        "title": "Blackbox Retrieval Very Dangerous",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Trusted Associate",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -485,23 +530,73 @@
      "missions": [
       {
        "title": "Minor Mining Job",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Prospective Associate",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Need Some Ore Mined",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Prospective Associate",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Ore Scan Needed",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 0,
+       "rank": "Prospective Associate",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Ore To Be Scanned",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 0,
+       "rank": "Prospective Associate",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Ship In Distress",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Prospective Associate",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -561,31 +656,101 @@
      "missions": [
       {
        "title": "Crew Hasn’t Checked In",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Associate",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Full Area Scan for Ore",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 1,
+       "rank": "Associate",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Missing Mining Team",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Associate",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Moraine Data Retrieval",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Associate",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Ore Deposit Needs Scanning",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 1,
+       "rank": "Associate",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Ore Needs Gathering",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Associate",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Scan And Mining Needed",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Associate",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -653,51 +818,171 @@
      "missions": [
       {
        "title": "Blackbox Retrieval",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Trusted Associate",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Blackbox Retrieval Very Dangerous",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Trusted Associate",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Blackbox Retrieval w/Danger",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Trusted Associate",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Efficient Miners Wanted",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Trusted Associate",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        400,
+        400
+       ],
+       "guild_rep": null
       },
       {
        "title": "High Priority Ore Scan",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 2,
+       "rank": "Trusted Associate",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        600,
+        600
+       ],
+       "guild_rep": null
       },
       {
        "title": "Large Deposit Of Ore To Confirm",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 2,
+       "rank": "Trusted Associate",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        400,
+        400
+       ],
+       "guild_rep": null
       },
       {
        "title": "Mining and Data Collection",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Trusted Associate",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        600,
+        600
+       ],
+       "guild_rep": null
       },
       {
        "title": "Missing Persons",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Trusted Associate",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Moraine Movements",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Trusted Associate",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Salvage Job: Large",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Trusted Associate",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        600,
+        600
+       ],
+       "guild_rep": null
       },
       {
        "title": "Salvage Job: Mid",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Trusted Associate",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        400,
+        400
+       ],
+       "guild_rep": null
       },
       {
        "title": "Salvage Job: Small",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Trusted Associate",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -773,7 +1058,17 @@
      "missions": [
       {
        "title": "Verified Bounty: … at …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -825,7 +1120,17 @@
      "missions": [
       {
        "title": "Verified Bounty: … at …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -893,7 +1198,18 @@
      "missions": [
       {
        "title": null,
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Nyx",
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        300
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -945,7 +1261,17 @@
      "missions": [
       {
        "title": "…",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -1001,7 +1327,17 @@
      "missions": [
       {
        "title": "…",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -1061,7 +1397,14 @@
      "missions": [
       {
        "title": "Verified Bounty: … | …",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": null,
+       "rank": null,
+       "planets": [
+        "Stanton"
+       ],
+       "rep": null,
+       "guild_rep": null
       }
      ]
     },
@@ -1072,7 +1415,15 @@
      "missions": [
       {
        "title": "Additional Resources For Research",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -1096,7 +1447,17 @@
      "missions": [
       {
        "title": "Idea for Isaac",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Trusted Associate",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        800,
+        800
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -1120,7 +1481,17 @@
      "missions": [
       {
        "title": "Idea for Isaac",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Trusted Associate",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        800,
+        800
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -1168,7 +1539,14 @@
      "missions": [
       {
        "title": "Orison Relief: Large Fabrication Order",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [
+        "Stanton"
+       ],
+       "rep": null,
+       "guild_rep": null
       }
      ]
     }
@@ -1212,27 +1590,87 @@
      "missions": [
       {
        "title": "Alert: … under attack",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Call for Help: …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Terminus"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Outlaw attack at …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Reclaiming Outposts from XenoThreat",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 5,
+       "rank": "Head Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        400,
+        400
+       ],
+       "guild_rep": null
       },
       {
        "title": "Retaking Outposts from Headhunters",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Taking back from the Headhunters",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -1268,27 +1706,87 @@
      "missions": [
       {
        "title": "Campaign to reclaim XenoThreat outposts",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 5,
+       "rank": "Head Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        400,
+        400
+       ],
+       "guild_rep": null
       },
       {
        "title": "Defend … from Outlaws",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Help defend … from Headhunters",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Need multiple CFP outposts retaken",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Protect … from XenoThreat Attack",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Reclaiming Clusters from Headhunters",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -1332,35 +1830,122 @@
      "missions": [
       {
        "title": "Assistance needed at …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Pyro"
+       ],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": null
       },
       {
        "title": "Call for Help: …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Pyro I",
+        "Monox",
+        "Bloom"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Defend … from Outlaws",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Pyro I",
+        "Monox",
+        "Bloom",
+        "Pyro IV",
+        "Pyro V"
+       ],
+       "rep": [
+        75,
+        75
+       ],
+       "guild_rep": null
       },
       {
        "title": "Headhunter attack on …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Protect … from XenoThreat Incursion",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Protect … from XenoThreat Raid",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Reclaim Headhunter Outpost",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Pyro IV",
+        "Pyro V"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "… needs assistance",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -1404,27 +1989,93 @@
      "missions": [
       {
        "title": "Attack on CFP outpost",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Pyro IV",
+        "Pyro V"
+       ],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": null
       },
       {
        "title": "Call for Help: …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Pyro IV",
+        "Pyro V"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Defenders needed against Headhunters",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Pyro IV",
+        "Pyro V"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Protecting outpost from XenoThreat",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Pyro IV",
+        "Pyro V"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Reclaim XenoThreat Outpost",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Pyro IV",
+        "Pyro V"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "… needs help",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Pyro I",
+        "Monox"
+       ],
+       "rep": [
+        800,
+        800
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -1468,11 +2119,31 @@
      "missions": [
       {
        "title": "Defenders needed against Headhunters",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Terminus"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Reclaim Headhunter Outpost",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Terminus"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -1548,59 +2219,213 @@
      "missions": [
       {
        "title": "<= UNINITIALIZED =>",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        3200,
+        3200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Assistance Needed Against XenoThreat Raid",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        3200,
+        3200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Clear Outlaw Data Center",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Pyro I",
+        "Monox"
+       ],
+       "rep": [
+        75,
+        75
+       ],
+       "guild_rep": null
       },
       {
        "title": "Destroy Headhunter Stolen Data",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Pyro I",
+        "Monox",
+        "Bloom"
+       ],
+       "rep": [
+        75,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Destroy Outlaw Data Servers",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Pyro I",
+        "Monox"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Destroy XenoThreat Data Servers",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Destroy XenoThreat Logistic Data",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        75,
+        75
+       ],
+       "guild_rep": null
       },
       {
        "title": "Disable Outlaw Stronghold at …",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Pyro I",
+        "Monox",
+        "Bloom"
+       ],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": null
       },
       {
        "title": "Eliminate Fuel Stores",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Pyro I",
+        "Monox",
+        "Bloom"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Halt Narcotics Operation",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Pyro I",
+        "Monox",
+        "Bloom"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Limit Outlaw Operational Capacity",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Pyro I",
+        "Monox"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Reduce Outlaw's Operational Readiness",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Pyro I",
+        "Monox",
+        "Bloom"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Take Outlaws at … Offline",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Pyro I",
+        "Monox"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Wipe Headhunter Data Servers",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        75,
+        75
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -1668,35 +2493,127 @@
      "missions": [
       {
        "title": "Destroy Headhunter Stolen Data",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Pyro IV",
+        "Pyro V",
+        "Terminus"
+       ],
+       "rep": [
+        75,
+        75
+       ],
+       "guild_rep": null
       },
       {
        "title": "Destroy XenoThreat Logistic Data",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Terminus"
+       ],
+       "rep": [
+        75,
+        75
+       ],
+       "guild_rep": null
       },
       {
        "title": "Disable Outlaw Stronghold at …",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Pyro IV",
+        "Pyro V",
+        "Terminus"
+       ],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": null
       },
       {
        "title": "Eliminate Fuel Stores",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Pyro IV",
+        "Pyro V",
+        "Terminus"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Eradicate All Traces of Headhunter Data",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 5,
+       "rank": "Head Contractor",
+       "planets": [
+        "Terminus"
+       ],
+       "rep": [
+        1500,
+        1500
+       ],
+       "guild_rep": null
       },
       {
        "title": "Halt Narcotics Operation",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Pyro IV",
+        "Pyro V",
+        "Terminus"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Reduce Outlaw's Operational Readiness",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Pyro IV",
+        "Pyro V",
+        "Terminus"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Take Headhunter Stronghold Offline",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Pyro IV",
+        "Pyro V",
+        "Terminus"
+       ],
+       "rep": [
+        75,
+        75
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -1772,23 +2689,73 @@
      "missions": [
       {
        "title": "Cargo Shipment Must Be Completed",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Pyro"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Crucial Supplies Need Retrieving",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Pyro"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Intercepted Supply Run",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Pyro"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Recovering Valuable Supplies",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Pyro"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Special Recovery Operation",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Pyro"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -1824,7 +2791,15 @@
      "missions": [
       {
        "title": "Bounty Assignment: … (HRT)",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [],
+       "rep": [
+        4000,
+        8000
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -1868,43 +2843,143 @@
      "missions": [
       {
        "title": "Orange Level Contract: Destroy Outlaw Threat",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Orange Level Contract: Take Out Criminal Fleet",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Orange Lvl. Contract: Defend …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Orange Lvl. Contract: Protect …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Red Lvl. Contract: Defend …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        250,
+        250
+       ],
+       "guild_rep": null
       },
       {
        "title": "Red Lvl. Contract: Protect …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Yellow Level Contract: Clear Shipjacking Group",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Yellow Level Contract: Neutralize Shipjacking Gang",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Yellow Lvl. Contract: Defend …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Yellow Lvl. Contract: Protect …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -1948,27 +3023,93 @@
      "missions": [
       {
        "title": "Orange Level Contract: Return the Favor",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Pyro",
+        "Stanton"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Orange Level Contract: Spring a Trap",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Pyro",
+        "Stanton"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Red Level Contract: Ambush Attack Squad",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Pyro",
+        "Stanton"
+       ],
+       "rep": [
+        250,
+        250
+       ],
+       "guild_rep": null
       },
       {
        "title": "Red Level Contract: Surprise Attack",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 5,
+       "rank": "Head Contractor",
+       "planets": [
+        "Pyro",
+        "Stanton"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Yellow Level Contract: Ambush An Amateur",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Pyro",
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Yellow Level Contract: Surprise Strike",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Pyro",
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -2012,27 +3153,97 @@
      "missions": [
       {
        "title": "Orange Level Contract: Protect Our Client’s Interests",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Pyro I",
+        "Monox",
+        "Bloom",
+        "Pyro IV",
+        "Pyro V",
+        "Stanton"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Orange Level Contract: Ship Protection Needed",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Pyro",
+        "Stanton"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Red Level Contract: Save Ships at …",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Pyro",
+        "Stanton"
+       ],
+       "rep": [
+        250,
+        250
+       ],
+       "guild_rep": null
       },
       {
        "title": "Red Level Contract: Support VIP Clients",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Pyro",
+        "Stanton"
+       ],
+       "rep": [
+        300,
+        16000
+       ],
+       "guild_rep": null
       },
       {
        "title": "Yellow Level Contract: Defend …",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Pyro",
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Yellow Level Contract: Stand Up to Aggressors",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Pyro",
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -2084,103 +3295,354 @@
      "missions": [
       {
        "title": "Carefully Clear Site",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Destroy Dangerous Drugs",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        250,
+        250
+       ],
+       "guild_rep": null
       },
       {
        "title": "Destroy Illegal Drugs",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Help Protect Site",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Knock Out New Drug Op",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Orange Level Contract: Destroy Outlaw Infrastructure",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Orange Level Contract: Take Out Fuel Supplies",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Orange Level Contract: … Needs Assistance",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Nyx",
+        "Pyro",
+        "Crusader",
+        "ArcCorp",
+        "microTech"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Precision Strike on …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Red Level Contract: Clear PAFs, Recover Cargo, and Deliver to OLP",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [
+        "Stanton"
+       ],
+       "rep": null,
+       "guild_rep": null
       },
       {
        "title": "Red Level Contract: Destroy Outlaw Infrastructure",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 5,
+       "rank": "Head Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Red Level Contract: Fuel Container Demolition",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        250,
+        250
+       ],
+       "guild_rep": null
       },
       {
        "title": "Red Level Contract: Recoup Stolen Cargo Haul",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [
+        "Stanton"
+       ],
+       "rep": null,
+       "guild_rep": null
       },
       {
        "title": "Red Level Contract: Retrieve Cargo Haul",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [
+        "Stanton"
+       ],
+       "rep": null,
+       "guild_rep": null
       },
       {
        "title": "Red Level Contract: Ship Under Attack",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Nyx",
+        "Pyro",
+        "Crusader",
+        "ArcCorp",
+        "microTech"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Still Looking for Work?",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Sweep and Clear Location",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Track Down …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Yellow Level Contract: Clear Out PAF",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Yellow Level Contract: Disrupt Operations",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Yellow Level Contract: Limiting Potential Threat",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Yellow Level Contract: Merc Work",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Yellow Level Contract: Ship Under Attack",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Nyx",
+        "Pyro",
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "…",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": null,
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -2224,27 +3686,87 @@
      "missions": [
       {
        "title": "Orange Level Contract: Potential Security Threat",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Pyro"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Orange Level Contract: Security Patrol",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Pyro"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Red Level Contract: High-Risk Security Patrol",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Pyro"
+       ],
+       "rep": [
+        250,
+        250
+       ],
+       "guild_rep": null
       },
       {
        "title": "Red Level Contract: Secure Threatened Space",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 5,
+       "rank": "Head Contractor",
+       "planets": [
+        "Pyro"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Yellow Level Contract: Routine Patrol",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Pyro"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Yellow Level Contract: Security Sweep",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Pyro"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -2296,119 +3818,419 @@
      "missions": [
       {
        "title": "A Swift Reprisal",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Pyro I",
+        "Monox"
+       ],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": null
       },
       {
        "title": "A little retaliation",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "A tricky tricky task",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Pyro I",
+        "Monox",
+        "Bloom"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Block XenoThreat Expansion",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Butcher Kopion Pack at …",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Deal with Kopions at …",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": null
       },
       {
        "title": "Death and cargo",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Pyro I",
+        "Monox",
+        "Bloom"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Don't let Windfall Fall",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Driving CFP out",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Halt XenoThreat Expansion",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Hit XenoThreat at …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Hit a CFP Complex",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 5,
+       "rank": "Head Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Hit on XenoThreat command",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 6,
+       "rank": "Elite Contractor",
+       "planets": [
+        "Pyro I",
+        "Monox",
+        "Bloom"
+       ],
+       "rep": [
+        400,
+        400
+       ],
+       "guild_rep": null
       },
       {
        "title": "Hitting a CFP site",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": null
       },
       {
        "title": "Kill Kopions at …",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Need a hitter",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Pyro I",
+        "Monox",
+        "Bloom"
+       ],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": null
       },
       {
        "title": "Rally at …",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Reputation Management",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Pyro I"
+       ],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": null
       },
       {
        "title": "Sweep and clear some CFP haunts",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Take back Carvers Ridge",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Taking XenoThreat Turf",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Taking down a XenoThreat Hideout",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 5,
+       "rank": "Head Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        400,
+        400
+       ],
+       "guild_rep": null
       },
       {
        "title": "Taking out some XenoThreat trash",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "The Yard's under attack",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Turf War",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Wipe … out",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "… has been greenlit",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "… under attack",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Pyro I",
+        "Monox"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": null,
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Pyro"
+       ],
+       "rep": [
+        25,
+        25
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -2460,43 +4282,157 @@
      "missions": [
       {
        "title": "A tricky tricky task",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Pyro IV",
+        "Pyro V",
+        "Terminus"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Back up needed at outpost",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Pyro IV",
+        "Pyro V",
+        "Terminus"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Death and cargo",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Pyro IV",
+        "Pyro V",
+        "Terminus"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Go on the warpath",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 6,
+       "rank": "Elite Contractor",
+       "planets": [
+        "Terminus"
+       ],
+       "rep": [
+        400,
+        400
+       ],
+       "guild_rep": null
       },
       {
        "title": "Green light on …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Terminus"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Hit on XenoThreat command",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 6,
+       "rank": "Elite Contractor",
+       "planets": [
+        "Pyro IV",
+        "Pyro V",
+        "Terminus"
+       ],
+       "rep": [
+        400,
+        400
+       ],
+       "guild_rep": null
       },
       {
        "title": "Looking for a little revenge",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Pyro IV",
+        "Pyro V"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Need a hitter",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Pyro IV",
+        "Pyro V",
+        "Terminus"
+       ],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": null
       },
       {
        "title": "Reputation Management",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Pyro IV",
+        "Pyro V",
+        "Terminus"
+       ],
+       "rep": [
+        50,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Time to roll on CFP",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 5,
+       "rank": "Head Contractor",
+       "planets": [
+        "Pyro IV",
+        "Pyro V"
+       ],
+       "rep": [
+        400,
+        400
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -2548,7 +4484,17 @@
      "missions": [
       {
        "title": "Need a death at …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Pyro"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -2608,51 +4554,179 @@
      "missions": [
       {
        "title": "Deep space hit",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Pyro I",
+        "Monox",
+        "Bloom"
+       ],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": null
       },
       {
        "title": "Green light on …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 5,
+       "rank": "Head Contractor",
+       "planets": [
+        "Pyro I",
+        "Monox"
+       ],
+       "rep": [
+        1200,
+        1200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Head of the snake",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        1200,
+        1200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Hit on XenoThreat at the Yard",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Kill the king",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Pyro I",
+        "Monox"
+       ],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": null
       },
       {
        "title": "Need a CFP taken down",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Pyro I",
+        "Monox",
+        "Bloom"
+       ],
+       "rep": [
+        75,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Need a hit on the Riviera",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        600,
+        600
+       ],
+       "guild_rep": null
       },
       {
        "title": "Need a scalpel at Carver's",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        1200,
+        1200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Need someone taken out",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Pyro I",
+        "Monox",
+        "Bloom"
+       ],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": null
       },
       {
        "title": "Shot in the chaos",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": null
       },
       {
        "title": "Wanted: …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        600,
+        600
+       ],
+       "guild_rep": null
       },
       {
        "title": "XenoThreat Lieutenant needs some killing",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        75,
+        75
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -2704,27 +4778,95 @@
      "missions": [
       {
        "title": "Deep space hit",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Pyro IV",
+        "Pyro V",
+        "Terminus"
+       ],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": null
       },
       {
        "title": "Drop a XenoThreat",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Terminus"
+       ],
+       "rep": [
+        400,
+        400
+       ],
+       "guild_rep": null
       },
       {
        "title": "Kill the king",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Pyro IV",
+        "Pyro V",
+        "Terminus"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Need a CFP taken down",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Pyro IV",
+        "Pyro V",
+        "Terminus"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Paid Target in CFP",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 5,
+       "rank": "Head Contractor",
+       "planets": [
+        "Pyro IV",
+        "Pyro V"
+       ],
+       "rep": [
+        1200,
+        1200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Plug a traitor",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Pyro IV",
+        "Pyro V"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -2800,7 +4942,17 @@
      "missions": [
       {
        "title": "Retrieve Additional Smuggler Intel",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -2848,23 +5000,73 @@
      "missions": [
       {
        "title": "Defend InterSec Operative",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Handle Vanduul Attack on Ship",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Operative Extraction",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Pilot Under Fire From Vanduul",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        250,
+        250
+       ],
+       "guild_rep": null
       },
       {
        "title": "Protect Vital Asset",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -2936,15 +5138,45 @@
      "missions": [
       {
        "title": "Patrol Dangerous Sector",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Patrol Vanduul Hunting Ground",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Patrol to Prevent Possible Attack",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        250,
+        250
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -2992,15 +5224,36 @@
      "missions": [
       {
        "title": "Living Vanduul Sample",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": null,
+       "guild_rep": null
       },
       {
        "title": "Recover Vanduul Corpses",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [
+        "Nyx"
+       ],
+       "rep": null,
+       "guild_rep": null
       },
       {
        "title": "Recover Vanduul Tech",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [
+        "Nyx"
+       ],
+       "rep": null,
+       "guild_rep": null
       }
      ]
     }
@@ -3024,7 +5277,17 @@
      "missions": [
       {
        "title": "Welcome to the System",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        800,
+        800
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -3060,7 +5323,17 @@
      "missions": [
       {
        "title": "Emergency: Blinding Hope in Trouble",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Associate",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        800,
+        800
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -3084,7 +5357,17 @@
      "missions": [
       {
        "title": "Emergency: Blinding Hope in Trouble",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Associate",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        800,
+        800
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -3164,7 +5447,15 @@
      "missions": [
       {
        "title": "Bounty Assignment: … (HRT)",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [],
+       "rep": [
+        4000,
+        8000
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -3188,7 +5479,18 @@
      "missions": [
       {
        "title": "COURIER NEEDED: SUPPLY – EXP: U",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": [
+        50,
+        50
+       ]
       }
      ]
     }
@@ -3212,7 +5514,18 @@
      "missions": [
       {
        "title": "COURIER NEEDED: SUPPLY – EXP: U",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": [
+        50,
+        50
+       ]
       }
      ]
     }
@@ -3236,7 +5549,18 @@
      "missions": [
       {
        "title": "Remove Hostile Forces",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": [
+        50,
+        50
+       ]
       }
      ]
     }
@@ -3272,7 +5596,18 @@
      "missions": [
       {
        "title": "Track Down …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": [
+        100,
+        100
+       ]
       }
      ]
     }
@@ -3316,7 +5651,18 @@
      "missions": [
       {
        "title": "Chase Down …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [],
+       "rep": [
+        400,
+        400
+       ],
+       "guild_rep": [
+        200,
+        200
+       ]
       }
      ]
     }
@@ -3340,7 +5686,18 @@
      "missions": [
       {
        "title": "Crash the Party",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [],
+       "rep": [
+        175,
+        175
+       ],
+       "guild_rep": [
+        150,
+        150
+       ]
       }
      ]
     }
@@ -3376,7 +5733,18 @@
      "missions": [
       {
        "title": "Ferret Out …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [],
+       "rep": [
+        400,
+        400
+       ],
+       "guild_rep": [
+        200,
+        200
+       ]
       }
      ]
     }
@@ -3416,7 +5784,18 @@
      "missions": [
       {
        "title": "Crash the Party",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [],
+       "rep": [
+        400,
+        400
+       ],
+       "guild_rep": [
+        200,
+        200
+       ]
       }
      ]
     }
@@ -3456,7 +5835,18 @@
      "missions": [
       {
        "title": "Pursue Wanted Criminal: …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [],
+       "rep": [
+        400,
+        400
+       ],
+       "guild_rep": [
+        200,
+        200
+       ]
       }
      ]
     }
@@ -3496,7 +5886,18 @@
      "missions": [
       {
        "title": "Ferret Out …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [],
+       "rep": [
+        400,
+        400
+       ],
+       "guild_rep": [
+        200,
+        200
+       ]
       }
      ]
     }
@@ -3520,7 +5921,18 @@
      "missions": [
       {
        "title": "Recover Missing Haul",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": [
+        100,
+        100
+       ]
       }
      ]
     }
@@ -3544,7 +5956,18 @@
      "missions": [
       {
        "title": "Recover Lost Cargo",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [],
+       "rep": [
+        400,
+        400
+       ],
+       "guild_rep": [
+        200,
+        200
+       ]
       }
      ]
     }
@@ -3568,7 +5991,20 @@
      "missions": [
       {
        "title": "Large Multi-Pickup Supply Run",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Rookie",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        400,
+        400
+       ],
+       "guild_rep": [
+        200,
+        200
+       ]
       }
      ]
     }
@@ -3592,7 +6028,20 @@
      "missions": [
       {
        "title": "Large Multi-Pickup Construction Run",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Junior",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        425,
+        425
+       ],
+       "guild_rep": [
+        250,
+        250
+       ]
       }
      ]
     }
@@ -3616,7 +6065,18 @@
      "missions": [
       {
        "title": "Salvaged Quantum Drive Pick-Up",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": [
+        100,
+        100
+       ]
       }
      ]
     }
@@ -3640,7 +6100,18 @@
      "missions": [
       {
        "title": "Additional Resources For Research",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": [
+        50,
+        50
+       ]
       }
      ]
     }
@@ -3664,7 +6135,18 @@
      "missions": [
       {
        "title": "Small Purchase Order: Ship Mined Materials",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": [
+        100,
+        100
+       ]
       }
      ]
     }
@@ -3688,7 +6170,18 @@
      "missions": [
       {
        "title": "Small Purchase Order: Ship Mined Materials",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": [
+        100,
+        100
+       ]
       }
      ]
     }
@@ -3712,7 +6205,18 @@
      "missions": [
       {
        "title": "Med. Purchase Order: Ship Mined Materials",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [],
+       "rep": [
+        425,
+        425
+       ],
+       "guild_rep": [
+        250,
+        250
+       ]
       }
      ]
     }
@@ -3736,7 +6240,18 @@
      "missions": [
       {
        "title": "Med. Purchase Order: Ship Mined Materials",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": [
+        100,
+        100
+       ]
       }
      ]
     }
@@ -3760,7 +6275,18 @@
      "missions": [
       {
        "title": "Help with a Mining Extractor",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": [
+        100,
+        100
+       ]
       }
      ]
     }
@@ -3784,7 +6310,18 @@
      "missions": [
       {
        "title": "Generator Demolition Contract",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": [
+        100,
+        100
+       ]
       }
      ]
     }
@@ -3812,7 +6349,18 @@
      "missions": [
       {
        "title": null,
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [],
+       "rep": [
+        175,
+        175
+       ],
+       "guild_rep": [
+        150,
+        150
+       ]
       }
      ]
     }
@@ -3840,7 +6388,18 @@
      "missions": [
       {
        "title": "Install Server Killer",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [],
+       "rep": [
+        400,
+        400
+       ],
+       "guild_rep": [
+        200,
+        200
+       ]
       }
      ]
     }
@@ -3872,7 +6431,18 @@
      "missions": [
       {
        "title": "Generator Strike",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [],
+       "rep": [
+        400,
+        400
+       ],
+       "guild_rep": [
+        200,
+        200
+       ]
       }
      ]
     }
@@ -3896,7 +6466,18 @@
      "missions": [
       {
        "title": "Recover Data From Multiple Locations",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [],
+       "rep": [
+        175,
+        175
+       ],
+       "guild_rep": [
+        150,
+        150
+       ]
       }
      ]
     }
@@ -3920,7 +6501,18 @@
      "missions": [
       {
        "title": "Multi-Location Data Recovery",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [],
+       "rep": [
+        400,
+        400
+       ],
+       "guild_rep": [
+        200,
+        200
+       ]
       }
      ]
     }
@@ -3944,7 +6536,20 @@
      "missions": [
       {
        "title": null,
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        425,
+        425
+       ],
+       "guild_rep": [
+        250,
+        250
+       ]
       }
      ]
     }
@@ -3968,7 +6573,20 @@
      "missions": [
       {
        "title": null,
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        400,
+        400
+       ],
+       "guild_rep": [
+        200,
+        200
+       ]
       }
      ]
     }
@@ -3992,7 +6610,20 @@
      "missions": [
       {
        "title": null,
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        400,
+        400
+       ],
+       "guild_rep": [
+        200,
+        200
+       ]
       }
      ]
     }
@@ -4016,7 +6647,20 @@
      "missions": [
       {
        "title": null,
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        400,
+        400
+       ],
+       "guild_rep": [
+        200,
+        200
+       ]
       }
      ]
     }
@@ -4040,7 +6684,20 @@
      "missions": [
       {
        "title": null,
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        425,
+        425
+       ],
+       "guild_rep": [
+        250,
+        250
+       ]
       }
      ]
     }
@@ -4072,7 +6729,20 @@
      "missions": [
       {
        "title": null,
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        425,
+        425
+       ],
+       "guild_rep": [
+        250,
+        250
+       ]
       }
      ]
     }
@@ -4128,7 +6798,18 @@
      "missions": [
       {
        "title": "Outlaw Supply Raid",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [],
+       "rep": [
+        175,
+        175
+       ],
+       "guild_rep": [
+        150,
+        150
+       ]
       }
      ]
     }
@@ -4188,7 +6869,18 @@
      "missions": [
       {
        "title": "Clear the Board",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [],
+       "rep": [
+        175,
+        175
+       ],
+       "guild_rep": [
+        150,
+        150
+       ]
       }
      ]
     }
@@ -4248,7 +6940,18 @@
      "missions": [
       {
        "title": "Need A Few Batteries Hooked Up to Relays",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [],
+       "rep": [
+        400,
+        400
+       ],
+       "guild_rep": [
+        200,
+        200
+       ]
       }
      ]
     }
@@ -4308,11 +7011,33 @@
      "missions": [
       {
        "title": "Multi-Location Demolition Run",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [],
+       "rep": [
+        400,
+        400
+       ],
+       "guild_rep": [
+        200,
+        200
+       ]
       },
       {
        "title": "Return Stolen Goods to Owner",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [],
+       "rep": [
+        175,
+        175
+       ],
+       "guild_rep": [
+        150,
+        150
+       ]
       }
      ]
     }
@@ -4368,11 +7093,27 @@
      "missions": [
       {
        "title": "Need Resource for Research\\n",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [],
+       "rep": [
+        100,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Vital Resources Needed For Research",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -4420,7 +7161,15 @@
      "missions": [
       {
        "title": "Additional Resources For Research",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -4484,7 +7233,17 @@
      "missions": [
       {
        "title": "High-Risk Bounty: … at QV Breaker Station",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": null,
+       "rank": null,
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        250,
+        250
+       ],
+       "guild_rep": null
       }
      ]
     },
@@ -4495,7 +7254,17 @@
      "missions": [
       {
        "title": "End of a Salamander",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        250,
+        250
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -4559,7 +7328,17 @@
      "missions": [
       {
        "title": "…",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       }
      ]
     },
@@ -4570,7 +7349,17 @@
      "missions": [
       {
        "title": "…",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       }
      ]
     },
@@ -4581,11 +7370,25 @@
      "missions": [
       {
        "title": "QV Breaker Station Mining Rights (Exclusive)",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": null,
+       "guild_rep": null
       },
       {
        "title": "QV Breaker Station Mining Rights (Shared)",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": null,
+       "guild_rep": null
       }
      ]
     }
@@ -4645,11 +7448,31 @@
      "missions": [
       {
        "title": "Verified Bounty: … at QV Breaker Station",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": null,
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        500,
+        16000
+       ],
+       "guild_rep": null
       }
      ]
     },
@@ -4660,27 +7483,87 @@
      "missions": [
       {
        "title": "Extremely Dangerous Defense",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 5,
+       "rank": "Head Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "High-Risk Ship Encounter",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Save Ship",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Stop Attack on High-Profile Client",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Stop Deadly Ship Attack",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        250,
+        250
+       ],
+       "guild_rep": null
       },
       {
        "title": "Support Client Under Attack",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       }
      ]
     },
@@ -4691,27 +7574,87 @@
      "missions": [
       {
        "title": "Come to Aid of Convoy",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 5,
+       "rank": "Head Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Convoy Caught in Brutal Attack",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Pilot Seeking Combat Support",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Pilot in Distress",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Respond to Distress Beacon",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        250,
+        250
+       ],
+       "guild_rep": null
       },
       {
        "title": "Ship Needs Emergency Assistance",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       }
      ]
     },
@@ -4722,27 +7665,87 @@
      "missions": [
       {
        "title": "Eliminate Vanduul Ship",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Neutralize UEE Threat: …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Neutralize Vanduul Target",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        250,
+        250
+       ],
+       "guild_rep": null
       },
       {
        "title": "New Defense Contract: … Elimination",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Preemptive Strike On …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Terrorist … to be Neutralized",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       }
      ]
     },
@@ -4753,7 +7756,17 @@
      "missions": [
       {
        "title": "A Well Deserved Break",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       }
      ]
     },
@@ -4764,7 +7777,17 @@
      "missions": [
       {
        "title": "Reduce Valakkar Breaker Station Population",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -4812,19 +7835,68 @@
      "missions": [
       {
        "title": "Lrg. Purchase Order: Hand Mined Materials",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Pyro"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Med. Purchase Order: Hand Mined Materials",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Pyro"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Small Purchase Order: Hand Mined Materials",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Monox",
+        "Bloom",
+        "Pyro IV",
+        "Pyro V",
+        "Terminus"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "XL Purchase Order: Hand Mined Materials",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Nyx",
+        "Monox",
+        "Bloom",
+        "Pyro IV",
+        "Pyro V",
+        "Terminus"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -4868,19 +7940,59 @@
      "missions": [
       {
        "title": "Lrg. Purchase Order: Hand Mined Materials",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Med. Purchase Order: Hand Mined Materials",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Small Purchase Order: Hand Mined Materials",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "XL Purchase Order: Hand Mined Materials",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -4928,31 +8040,107 @@
      "missions": [
       {
        "title": "Lrg. Purchase Order: Ship Mined Ore",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Nyx",
+        "Pyro"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Med. Purchase Order: Ship Mined Ore",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Nyx",
+        "Pyro"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Mjr. Purchase Order: Ship Mined Ore",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 5,
+       "rank": "Head Contractor",
+       "planets": [
+        "Nyx",
+        "Pyro",
+        "Stanton"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Small Purchase Order: Ship Mined Ore",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Nyx",
+        "Monox",
+        "Bloom",
+        "Terminus"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Special Purchase Order: Mined Materials",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "XL Purchase Order: Ship Mined Ore",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Nyx",
+        "Pyro"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "XS Purchase Order: Ship Mined Ore",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -5000,31 +8188,99 @@
      "missions": [
       {
        "title": "Lrg. Purchase Order: Ship Mined Ore",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Med. Purchase Order: Ship Mined Ore",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Mjr. Purchase Order: Ship Mined Ore",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 5,
+       "rank": "Head Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Small Purchase Order: Ship Mined Ore",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Special Purchase Order: Mined Materials",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "XL Purchase Order: Ship Mined Ore",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "XS Purchase Order: Ship Mined Ore",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -5056,7 +8312,14 @@
      "missions": [
       {
        "title": "Retake Platforms From Nine Tails",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [
+        "Stanton"
+       ],
+       "rep": null,
+       "guild_rep": null
       }
      ]
     }
@@ -5120,11 +8383,27 @@
      "missions": [
       {
        "title": "All Things Come To An End",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 5,
+       "rank": "Head Contractor",
+       "planets": [],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "They Will Be Missed",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [],
+       "rep": [
+        250,
+        250
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -5192,11 +8471,21 @@
      "missions": [
       {
        "title": "A Challenging Contract",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [],
+       "rep": null,
+       "guild_rep": null
       },
       {
        "title": "All Things Come To An End",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [],
+       "rep": null,
+       "guild_rep": null
       }
      ]
     }
@@ -5220,7 +8509,15 @@
      "missions": [
       {
        "title": "Too Much Gun",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [],
+       "rep": [
+        10,
+        10
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -5244,7 +8541,17 @@
      "missions": [
       {
        "title": "Draw Out Maulers",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 6,
+       "rank": "Elite Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -5268,7 +8575,17 @@
      "missions": [
       {
        "title": "Draw Out Maulers",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 6,
+       "rank": "Elite Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -5292,7 +8609,17 @@
      "missions": [
       {
        "title": "Draw Out Maulers",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 6,
+       "rank": "Elite Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -5484,7 +8811,15 @@
      "missions": [
       {
        "title": "Heavy and Bright",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [],
+       "rep": [
+        10,
+        10
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -5508,7 +8843,15 @@
      "missions": [
       {
        "title": "Heavy and Bright",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [],
+       "rep": [
+        10,
+        10
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -5532,7 +8875,15 @@
      "missions": [
       {
        "title": "Heavy and Bright",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [],
+       "rep": [
+        10,
+        10
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -5568,15 +8919,39 @@
      "missions": [
       {
        "title": "Clipper Fight Now",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Ironclad Work Harder",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [],
+       "rep": [
+        500,
+        500
+       ],
+       "guild_rep": null
       },
       {
        "title": "Starlite Shine Brighter",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [],
+       "rep": [
+        30,
+        30
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -5600,15 +8975,36 @@
      "missions": [
       {
        "title": "Extra Special Wolf",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [],
+       "rep": null,
+       "guild_rep": null
       },
       {
        "title": "Ironclad Fight Better",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [],
+       "rep": [
+        500,
+        500
+       ],
+       "guild_rep": null
       },
       {
        "title": "Starlite Shine Brighter",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [],
+       "rep": [
+        30,
+        30
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -5632,19 +9028,51 @@
      "missions": [
       {
        "title": "Ironclad Fight Better",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [],
+       "rep": [
+        500,
+        500
+       ],
+       "guild_rep": null
       },
       {
        "title": "Ironclad Work Harder",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [],
+       "rep": [
+        500,
+        500
+       ],
+       "guild_rep": null
       },
       {
        "title": "Pitbull No Bark",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [],
+       "rep": [
+        20,
+        20
+       ],
+       "guild_rep": null
       },
       {
        "title": "Tiburon? You want?",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [],
+       "rep": [
+        500,
+        500
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -5692,15 +9120,39 @@
      "missions": [
       {
        "title": "Ironclad Fight Better",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [],
+       "rep": [
+        500,
+        500
+       ],
+       "guild_rep": null
       },
       {
        "title": "Ironclad Work Harder",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [],
+       "rep": [
+        500,
+        500
+       ],
+       "guild_rep": null
       },
       {
        "title": "Tiburon? You want?",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [],
+       "rep": [
+        500,
+        500
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -5760,7 +9212,15 @@
      "missions": [
       {
        "title": "Big Style LMG",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [],
+       "rep": [
+        10,
+        10
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -5784,7 +9244,15 @@
      "missions": [
       {
        "title": "Monolith Armor Very Smooth",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [],
+       "rep": [
+        10,
+        10
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -5808,7 +9276,15 @@
      "missions": [
       {
        "title": "Monolith Armor Very Smooth",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [],
+       "rep": [
+        10,
+        10
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -5832,7 +9308,15 @@
      "missions": [
       {
        "title": "Monolith Armor Very Smooth",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [],
+       "rep": [
+        10,
+        10
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -5856,7 +9340,15 @@
      "missions": [
       {
        "title": "Monolith Armor Very Smooth",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [],
+       "rep": [
+        10,
+        10
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -5880,7 +9372,15 @@
      "missions": [
       {
        "title": "Monolith Armor Very Smooth",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [],
+       "rep": [
+        10,
+        10
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -5916,7 +9416,17 @@
      "missions": [
       {
        "title": null,
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -5940,7 +9450,17 @@
      "missions": [
       {
        "title": null,
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -5964,7 +9484,15 @@
      "missions": [
       {
        "title": "Your Best Shot",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [],
+       "rep": [
+        10,
+        10
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -5988,7 +9516,17 @@
      "missions": [
       {
        "title": "Counterstrike Against Vanduul Raiders",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -6012,7 +9550,17 @@
      "missions": [
       {
        "title": "Intercept Vanduul Fleet",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -6036,7 +9584,17 @@
      "missions": [
       {
        "title": "Intercept Vanduul Fleet",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -6060,7 +9618,17 @@
      "missions": [
       {
        "title": "Counterstrike Against Vanduul Raiders",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -6084,7 +9652,17 @@
      "missions": [
       {
        "title": "Neutralize Vanduul and Shattered Blade Threat",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -6108,7 +9686,17 @@
      "missions": [
       {
        "title": "Stop Vanduul and Shattered Blade Hostilities",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -6132,7 +9720,17 @@
      "missions": [
       {
        "title": "Stop Vanduul and Shattered Blade Hostilities",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -6156,7 +9754,17 @@
      "missions": [
       {
        "title": "Stop Vanduul and Shattered Blade Hostilities",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -6180,7 +9788,17 @@
      "missions": [
       {
        "title": "Neutralize Vanduul and Shattered Blade Threat",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -6204,7 +9822,15 @@
      "missions": [
       {
        "title": "Suit Up Take Off",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [],
+       "rep": [
+        10,
+        10
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -6228,7 +9854,17 @@
      "missions": [
       {
        "title": "Interdict Vanduul Maulers",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 6,
+       "rank": "Elite Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -6252,7 +9888,15 @@
      "missions": [
       {
        "title": "Suit Up Take Off",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [],
+       "rep": [
+        10,
+        10
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -6276,7 +9920,17 @@
      "missions": [
       {
        "title": "Interdict Vanduul Maulers",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 6,
+       "rank": "Elite Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -6316,19 +9970,67 @@
      "missions": [
       {
        "title": "Adagio Holdings in Need of Salvagers",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Nyx",
+        "Pyro",
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Salvager Needed (Med. Supply of RMC)",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Nyx",
+        "Pyro",
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Salvager Needed (Small Supply of RMC)",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Nyx",
+        "Pyro",
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": null,
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Nyx",
+        "Pyro",
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        150
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -6360,7 +10062,14 @@
      "missions": [
       {
        "title": null,
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": null,
+       "rank": null,
+       "planets": [
+        "Stanton"
+       ],
+       "rep": null,
+       "guild_rep": null
       }
      ]
     }
@@ -6404,7 +10113,17 @@
      "missions": [
       {
        "title": "Assist People's Alliance Vessel Tranquility",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -6436,7 +10155,17 @@
      "missions": [
       {
        "title": "Assist People's Alliance Vessel Tranquility",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -6480,7 +10209,17 @@
      "missions": [
       {
        "title": "Strategic Bombing",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -6512,7 +10251,17 @@
      "missions": [
       {
        "title": "Strategic Bombing",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -6568,11 +10317,28 @@
      "missions": [
       {
        "title": "… Rank - Direct … Cargo Haul",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 6,
+       "rank": "Master",
+       "planets": [
+        "Nyx",
+        "Pyro",
+        "Stanton"
+       ],
+       "rep": null,
+       "guild_rep": null
       },
       {
        "title": "… Rank - … Cargo Haul",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 6,
+       "rank": "Master",
+       "planets": [
+        "Pyro",
+        "Stanton"
+       ],
+       "rep": null,
+       "guild_rep": null
       }
      ]
     }
@@ -6612,27 +10378,87 @@
      "missions": [
       {
        "title": "Executive Protection Detail",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Experienced Protection Detail Needed",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Low Risk Protection Detail",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Protection Detail Needed. High Risk.",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        250,
+        250
+       ],
+       "guild_rep": null
       },
       {
        "title": "Top Tier Operator Needed",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 5,
+       "rank": "Head Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "VIP Client Needs Protection",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -6676,15 +10502,45 @@
      "missions": [
       {
        "title": "Protection Detail Needed. High Risk.",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        250,
+        250
+       ],
+       "guild_rep": null
       },
       {
        "title": "Top Tier Operator Needed",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 5,
+       "rank": "Head Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "VIP Client Needs Protection",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -6724,19 +10580,59 @@
      "missions": [
       {
        "title": "Experienced Protection Detail Needed",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Protection Detail Needed. High Risk.",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        250,
+        250
+       ],
+       "guild_rep": null
       },
       {
        "title": "Top Tier Operator Needed",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 5,
+       "rank": "Head Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "VIP Client Needs Protection",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -6784,11 +10680,32 @@
      "missions": [
       {
        "title": "Deal with … and Support Forces",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 4,
+       "rank": "Sr. Security Contractor",
+       "planets": [
+        "Hurston",
+        "microTech"
+       ],
+       "rep": [
+        500,
+        500
+       ],
+       "guild_rep": null
       },
       {
        "title": "High-Risk Bounty: …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Jr. Security Contractor",
+       "planets": [
+        "microTech"
+       ],
+       "rep": [
+        500,
+        500
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -6828,31 +10745,101 @@
      "missions": [
       {
        "title": "Dangerous Ambush",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        250,
+        250
+       ],
+       "guild_rep": null
       },
       {
        "title": "Highly Dangerous Ambush",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 5,
+       "rank": "Head Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Launch Surprise Attack",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "New Opportunity - Ambush Strike",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Settle a Score",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Time to Teach a Lesson",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Tricky Ambush",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -6892,15 +10879,45 @@
      "missions": [
       {
        "title": "Dangerous Ambush",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        250,
+        250
+       ],
+       "guild_rep": null
       },
       {
        "title": "Highly Dangerous Ambush",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 5,
+       "rank": "Head Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Tricky Ambush",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -6940,19 +10957,59 @@
      "missions": [
       {
        "title": "Dangerous Ambush",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        250,
+        250
+       ],
+       "guild_rep": null
       },
       {
        "title": "Highly Dangerous Ambush",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 5,
+       "rank": "Head Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Launch Surprise Attack",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Tricky Ambush",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -6996,15 +11053,45 @@
      "missions": [
       {
        "title": "ENTRY LVL. COURIER NEEDED IN NYX",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "ENTRY LVL. COURIER NEEDED IN STANTON",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        500
+       ],
+       "guild_rep": null
       },
       {
        "title": "JR. LVL. COURIER NEEDED IN STANTON",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       }
      ]
     },
@@ -7015,7 +11102,15 @@
      "missions": [
       {
        "title": null,
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -7067,27 +11162,96 @@
      "missions": [
       {
        "title": "CRITICAL FLEET REFUEL",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Nyx",
+        "Pyro",
+        "Stanton"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "CRITICAL REFUEL REQUEST: …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 5,
+       "rank": "Head Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "REFUEL REQUEST: …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Nyx",
+        "Pyro",
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "URGENT CAPITAL FLEET REFUEL",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 6,
+       "rank": "Elite Contractor",
+       "planets": [
+        "Pyro",
+        "Stanton"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "URGENT CONVOY REFUEL",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Nyx",
+        "Pyro",
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "URGENT REFUEL REQUEST: …",
-       "unreleased": true
+       "unreleased": true,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Nyx",
+        "Pyro",
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        150
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -7163,7 +11327,17 @@
      "missions": [
       {
        "title": "Tactical Strike Group Needed",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -7223,7 +11397,17 @@
      "missions": [
       {
        "title": "Tactical Strike Group Needed",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -7271,51 +11455,183 @@
      "missions": [
       {
        "title": "Crash some ships",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Pyro I",
+        "Monox"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Ghost some XenoTrash",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 6,
+       "rank": "Elite Contractor",
+       "planets": [
+        "Pyro I",
+        "Monox"
+       ],
+       "rep": [
+        3200,
+        3200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Hit a CFP Ship",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Pyro I",
+        "Monox"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Kill Order",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Pyro I",
+        "Monox"
+       ],
+       "rep": [
+        600,
+        600
+       ],
+       "guild_rep": null
       },
       {
        "title": "Primo Target",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 5,
+       "rank": "Head Contractor",
+       "planets": [
+        "Pyro I",
+        "Monox"
+       ],
+       "rep": [
+        1200,
+        1200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Simple Hit",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Pyro I",
+        "Monox"
+       ],
+       "rep": [
+        75,
+        75
+       ],
+       "guild_rep": null
       },
       {
        "title": "Target at …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Pyro I",
+        "Monox"
+       ],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": null
       },
       {
        "title": "Target takedown for a fast track in",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Pyro I",
+        "Monox"
+       ],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": null
       },
       {
        "title": "Treat yourself to a fight",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Pyro I",
+        "Monox"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Wanna be a Headhunter?",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Pyro I",
+        "Monox"
+       ],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": null
       },
       {
        "title": "Wanted: …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Pyro I",
+        "Monox"
+       ],
+       "rep": [
+        600,
+        600
+       ],
+       "guild_rep": null
       },
       {
        "title": "… needs stomping",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Pyro I",
+        "Monox"
+       ],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -7355,51 +11671,171 @@
      "missions": [
       {
        "title": "Crash some ships",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Ghost some XenoTrash",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 6,
+       "rank": "Elite Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        3200,
+        3200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Hit a CFP Ship",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Kill Order",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        600,
+        600
+       ],
+       "guild_rep": null
       },
       {
        "title": "Primo Target",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 5,
+       "rank": "Head Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        1200,
+        1200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Simple Hit",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        75,
+        75
+       ],
+       "guild_rep": null
       },
       {
        "title": "Target at …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": null
       },
       {
        "title": "Target takedown for a fast track in",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": null
       },
       {
        "title": "Treat yourself to a fight",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Wanna be a Headhunter?",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": null
       },
       {
        "title": "Wanted: …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        600,
+        600
+       ],
+       "guild_rep": null
       },
       {
        "title": "… needs stomping",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Bloom"
+       ],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -7439,51 +11875,183 @@
      "missions": [
       {
        "title": "Crash some ships",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Pyro IV",
+        "Pyro V"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Ghost some XenoTrash",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 6,
+       "rank": "Elite Contractor",
+       "planets": [
+        "Pyro IV",
+        "Pyro V"
+       ],
+       "rep": [
+        3200,
+        3200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Hit a CFP Ship",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Pyro IV",
+        "Pyro V"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Kill Order",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Pyro IV",
+        "Pyro V"
+       ],
+       "rep": [
+        600,
+        600
+       ],
+       "guild_rep": null
       },
       {
        "title": "Primo Target",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 5,
+       "rank": "Head Contractor",
+       "planets": [
+        "Pyro IV",
+        "Pyro V"
+       ],
+       "rep": [
+        1200,
+        1200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Simple Hit",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Pyro IV",
+        "Pyro V"
+       ],
+       "rep": [
+        75,
+        75
+       ],
+       "guild_rep": null
       },
       {
        "title": "Target at …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Pyro IV",
+        "Pyro V"
+       ],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": null
       },
       {
        "title": "Target takedown for a fast track in",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Pyro IV",
+        "Pyro V"
+       ],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": null
       },
       {
        "title": "Treat yourself to a fight",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Pyro IV",
+        "Pyro V"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Wanna be a Headhunter?",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Pyro IV",
+        "Pyro V"
+       ],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": null
       },
       {
        "title": "Wanted: …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Pyro IV",
+        "Pyro V"
+       ],
+       "rep": [
+        600,
+        600
+       ],
+       "guild_rep": null
       },
       {
        "title": "… needs stomping",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Pyro IV",
+        "Pyro V"
+       ],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -7535,51 +12103,171 @@
      "missions": [
       {
        "title": "Crash some ships",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Terminus"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Ghost some XenoTrash",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 6,
+       "rank": "Elite Contractor",
+       "planets": [
+        "Terminus"
+       ],
+       "rep": [
+        3200,
+        3200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Hit a CFP Ship",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Terminus"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Kill Order",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Terminus"
+       ],
+       "rep": [
+        600,
+        600
+       ],
+       "guild_rep": null
       },
       {
        "title": "Primo Target",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 5,
+       "rank": "Head Contractor",
+       "planets": [
+        "Terminus"
+       ],
+       "rep": [
+        1200,
+        1200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Simple Hit",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Terminus"
+       ],
+       "rep": [
+        75,
+        75
+       ],
+       "guild_rep": null
       },
       {
        "title": "Target at …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Terminus"
+       ],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": null
       },
       {
        "title": "Target takedown for a fast track in",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Terminus"
+       ],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": null
       },
       {
        "title": "Treat yourself to a fight",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Terminus"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Wanna be a Headhunter?",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Terminus"
+       ],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": null
       },
       {
        "title": "Wanted: …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Terminus"
+       ],
+       "rep": [
+        600,
+        600
+       ],
+       "guild_rep": null
       },
       {
        "title": "… needs stomping",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Terminus"
+       ],
+       "rep": [
+        50,
+        50
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -7611,7 +12299,17 @@
      "missions": [
       {
        "title": "Retrieve Additional Smuggler Intel",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -7659,11 +12357,35 @@
      "missions": [
       {
        "title": "Cargo Hauling Opportunity with Ling Hauling",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Trainee",
+       "planets": [
+        "Nyx",
+        "Pyro",
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Ling Family … Cargo Haul - … Scale",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Rookie",
+       "planets": [
+        "Nyx",
+        "Pyro",
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -7747,7 +12469,17 @@
      "missions": [
       {
        "title": null,
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        100,
+        300
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -7795,7 +12527,17 @@
      "missions": [
       {
        "title": null,
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        200,
+        300
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -7883,27 +12625,87 @@
      "missions": [
       {
        "title": "Defend … From Mercs",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        250,
+        250
+       ],
+       "guild_rep": null
       },
       {
        "title": "Guard … From Rivals",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Keep … Safe",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Provide Protection at …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Secure … from Upstarts",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Stop Rival Attack at …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -7951,15 +12753,45 @@
      "missions": [
       {
        "title": "Defend … From Mercs",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        250,
+        250
+       ],
+       "guild_rep": null
       },
       {
        "title": "Guard … From Rivals",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Stop Rival Attack at …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Nyx"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -8035,7 +12867,17 @@
      "missions": [
       {
        "title": null,
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Pyro"
+       ],
+       "rep": [
+        100,
+        300
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -8079,7 +12921,17 @@
      "missions": [
       {
        "title": null,
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Pyro"
+       ],
+       "rep": [
+        200,
+        300
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -8127,27 +12979,87 @@
      "missions": [
       {
        "title": "Defend … From Mercs",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Pyro"
+       ],
+       "rep": [
+        250,
+        250
+       ],
+       "guild_rep": null
       },
       {
        "title": "Guard … From Rivals",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Pyro"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Keep … Safe",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Pyro"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Provide Protection at …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Pyro"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Secure … from Upstarts",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Pyro"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Stop Rival Attack at …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Pyro"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -8187,15 +13099,45 @@
      "missions": [
       {
        "title": "Defend … From Mercs",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Pyro"
+       ],
+       "rep": [
+        250,
+        250
+       ],
+       "guild_rep": null
       },
       {
        "title": "Guard … From Rivals",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Pyro"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Stop Rival Attack at …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Pyro"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -8279,27 +13221,95 @@
      "missions": [
       {
        "title": "Lrg. Purchase Order: Ship Mined Ore",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Pyro",
+        "Stanton"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Mjr. Purchase Order: Ship Mined Ore",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 5,
+       "rank": "Head Contractor",
+       "planets": [
+        "Nyx",
+        "Pyro",
+        "Stanton"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Small Purchase Order: Ship Mined Ore",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 1,
+       "rank": "Jr. Contractor",
+       "planets": [
+        "Nyx",
+        "Monox",
+        "Bloom",
+        "Terminus",
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Special Purchase Order: Mined Materials",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "XL Purchase Order: Ship Mined Ore",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Nyx",
+        "Pyro",
+        "Stanton"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "XS Purchase Order: Ship Mined Ore",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 0,
+       "rank": "Applicant",
+       "planets": [
+        "Nyx",
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -8363,23 +13373,79 @@
      "missions": [
       {
        "title": "Lrg. Purchase Order: Ship Mined Ore",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Nyx",
+        "Pyro",
+        "Stanton"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Med. Purchase Order: Ship Mined Ore",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Nyx",
+        "Pyro",
+        "Stanton"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Mjr. Purchase Order: Ship Mined Ore",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 5,
+       "rank": "Head Contractor",
+       "planets": [
+        "Nyx",
+        "Pyro",
+        "Stanton"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Special Purchase Order: Mined Materials",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "XL Purchase Order: Ship Mined Ore",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Nyx",
+        "Pyro",
+        "Stanton"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -8435,19 +13501,62 @@
      "missions": [
       {
        "title": "Lrg. Purchase Order: Ship Mined Ore",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Pyro",
+        "Stanton"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Mjr. Purchase Order: Ship Mined Ore",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 5,
+       "rank": "Head Contractor",
+       "planets": [
+        "Nyx",
+        "Pyro",
+        "Stanton"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "Special Purchase Order: Mined Materials",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       },
       {
        "title": "XL Purchase Order: Ship Mined Ore",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Nyx",
+        "Pyro",
+        "Stanton"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -8491,7 +13600,17 @@
      "missions": [
       {
        "title": null,
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        300
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -8535,7 +13654,17 @@
      "missions": [
       {
        "title": null,
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        200,
+        300
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -8607,27 +13736,87 @@
      "missions": [
       {
        "title": "Defend … From Mercs",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        250,
+        250
+       ],
+       "guild_rep": null
       },
       {
        "title": "Guard … From Rivals",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Keep … Safe",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Provide Protection at …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 2,
+       "rank": "Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        100,
+        100
+       ],
+       "guild_rep": null
       },
       {
        "title": "Secure … from Upstarts",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        150,
+        150
+       ],
+       "guild_rep": null
       },
       {
        "title": "Stop Rival Attack at …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       }
      ]
     }
@@ -8671,15 +13860,45 @@
      "missions": [
       {
        "title": "Defend … From Mercs",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        250,
+        250
+       ],
+       "guild_rep": null
       },
       {
        "title": "Guard … From Rivals",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 4,
+       "rank": "Veteran Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        300,
+        300
+       ],
+       "guild_rep": null
       },
       {
        "title": "Stop Rival Attack at …",
-       "unreleased": false
+       "unreleased": false,
+       "min_rank": 3,
+       "rank": "Sr. Contractor",
+       "planets": [
+        "Stanton"
+       ],
+       "rep": [
+        200,
+        200
+       ],
+       "guild_rep": null
       }
      ]
     }

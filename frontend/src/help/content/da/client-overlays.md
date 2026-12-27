@@ -20,7 +20,7 @@ Når spillet ikke kører, åbner StarBuddy altid som vindue.
 | Status | Star Citizens tjenester: grøn, når alt er fint, rav med nedtælling til vedligehold. I 30 sekunder efter en nedskydning bliver det rødt med et dødningehoved og viser skibet og spilleren i stedet, og det åbner, hvis det var lukket | `F6` |
 | Scanning | Hvad stenen, du har scannet, indeholder | åbner med `F7` |
 | Raffinaderiordre | Ordren, der blev læst ved terminalen | åbner med `F8` |
-| Blueprint-puljer | De puljer, du følger, og hvad der mangler i hver | ingen |
+| Blueprint-puljer | De puljer, du følger, og hvad der mangler i hver. Åbn en pulje for at se dens missioner, laveste rang først: de planeter, hver mission tilbydes på, den laveste rang hos opdragsgiveren, den kræver, og det omdømme, den giver: XP hos opdragsgiveren og for nogle også hos deres laug. Udbetalingen i aUEC vises ikke: spillet regner den ud, når det tilbyder missionen. Missioner, der er skrevet ind i spillet, men ikke er på missionstavlen endnu, samles i én linje nederst | ingen |
 | Indsamling | Din indkøbsliste | ingen |
 | Raffinaderiordrer | Dine åbne ordrer, de færdige først med grøn ramme. Hver fyldes op, mens den raffineres, med station, tid tilbage, malm og samlet udbytte | ingen |
 | Dine point | Dine point denne måned og din orgs placering | ingen |

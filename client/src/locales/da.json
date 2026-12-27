@@ -428,7 +428,14 @@
         "allDone": "Alle fulgte puljer er komplette.",
         "none": "Ingen puljer fulgt. Følg en under Blueprints.",
         "unnamed": "Unavngiven mission",
-        "event": "{{event}}: trin på {{points}} point"
+        "event": "{{event}}: trin på {{points}} point",
+        "notLive_one": "+{{count}} ikke i spillet endnu",
+        "notLive_other": "+{{count}} ikke i spillet endnu",
+        "notLiveHint": "Skrevet ind i spillets filer, men ikke på missionstavlen endnu, så de kan ikke give denne pulje.",
+        "rankHint": "Den laveste rang hos denne opdragsgiver, missionen tilbydes ved",
+        "xp": "+{{n}} XP",
+        "guildXp": "+{{n}} laug",
+        "xpHint": "Omdømme for at gennemføre den: XP hos opdragsgiveren og hos deres laug. aUEC regner spillet ud, når missionen tilbydes, så det vises ikke"
       },
       "gathering": {
         "title": "Indsamling",

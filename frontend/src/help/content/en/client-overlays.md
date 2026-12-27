@@ -20,7 +20,7 @@ While the game is not running, StarBuddy always opens as a window.
 | Status | The Star Citizen services: green when all is fine, amber with a countdown to maintenance. For 30 seconds after a kill it turns red with a skull and names the ship and the player instead, and it opens if it was closed | `F6` |
 | Scan | What the rock you scanned holds | opens with `F7` |
 | Refinery order | The order read at the terminal | opens with `F8` |
-| Blueprint pools | The pools you track and what is left in each | none |
+| Blueprint pools | The pools you track and what is left in each. Open a pool to see its missions, lowest rank first: the planets each is offered on, the lowest rank with the contractor it asks, and the reputation it pays: XP with the contractor and, for some, with their guild. The aUEC payout is not shown: the game works it out when it offers the mission. Missions written into the game but not on the mission board yet fold into one line at the bottom | none |
 | Gathering | Your shopping list | none |
 | Refinery orders | Your open orders, ready ones first and framed green. Each fills up as it refines, with the station, time left, ores and total yield | none |
 | Your points | Your points this month and your org's rank | none |

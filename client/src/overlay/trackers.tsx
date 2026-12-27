@@ -87,9 +87,82 @@ interface TrackedPool {
   owned_in_pool: number;
   missing: { blueprint_id: number | null; name: string | null; key: string }[];
   sources: (
-    | { kind: "contract"; contractor: string | null; chance: number; missions: { title: string | null; unreleased: boolean }[] }
+    | { kind: "contract"; contractor: string | null; chance: number; missions: PoolMission[] }
     | { kind: "event"; event: string; min_points: number }
   )[];
+}
+
+/** A mission that can drop a pool: the lowest rank it is offered at, in the
+ * contractor's own words, and the planets it is offered on (whole systems
+ * named once). Both may be missing where the game files do not say. */
+interface PoolMission {
+  title: string | null;
+  unreleased: boolean;
+  min_rank?: number | null;
+  rank?: string | null;
+  planets?: string[];
+  /** Reputation for finishing it, lowest and highest over its contracts:
+   * with the contractor, and with the guild. */
+  rep?: [number, number] | null;
+  guild_rep?: [number, number] | null;
+}
+
+const span = ([lo, hi]: [number, number]) => (lo === hi ? `${lo}` : `${lo}–${hi}`);
+
+/** Lowest rank first; a mission open to every rank before all of them. */
+const byRank = (a: PoolMission, b: PoolMission) => (a.min_rank ?? -1) - (b.min_rank ?? -1) || (a.title ?? "").localeCompare(b.title ?? "");
+
+/** A pool's missions, lowest rank first, with where they are offered; the
+ * ones written but not in the game yet folded into one line. */
+function PoolMissions({ missions }: { missions: PoolMission[] }) {
+  const { t } = useTranslation();
+  const [showOff, setShowOff] = useState(false);
+  const live = missions.filter((m) => !m.unreleased).sort(byRank);
+  const off = missions.filter((m) => m.unreleased);
+  return (
+    <>
+      {live.map((m, i) => (
+        <div key={`m${i}`} className="ov-ms">
+          <div className="ov-ms-l">
+            <span className="ov-ms-t">{m.title ?? t("overlay.tracker.pools.unnamed")}</span>
+            {m.planets && m.planets.length > 0 && <span className="ov-ms-p">◉ {m.planets.join(" · ")}</span>}
+          </div>
+          {(m.rank || m.rep || m.guild_rep) && (
+            <div className="ov-ms-r">
+              {m.rank && (
+                <span className={`ov-rk r${Math.min(6, Math.max(0, m.min_rank ?? 0))}`} title={t("overlay.tracker.pools.rankHint")}>
+                  {m.rank}
+                </span>
+              )}
+              {(m.rep || m.guild_rep) && (
+                <span className="ov-ms-xp" title={t("overlay.tracker.pools.xpHint")}>
+                  {[
+                    m.rep && t("overlay.tracker.pools.xp", { n: span(m.rep) }),
+                    m.guild_rep && t("overlay.tracker.pools.guildXp", { n: span(m.guild_rep) }),
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </span>
+              )}
+            </div>
+          )}
+        </div>
+      ))}
+      {off.length > 0 && (
+        <>
+          <button type="button" className="ov-ms-off" aria-expanded={showOff} onClick={() => setShowOff(!showOff)} title={t("overlay.tracker.pools.notLiveHint")}>
+            {t("overlay.tracker.pools.notLive", { count: off.length })} {showOff ? "▾" : "▸"}
+          </button>
+          {showOff &&
+            off.map((m, i) => (
+              <div key={`u${i}`} className="ov-struck">
+                {m.title ?? t("overlay.tracker.pools.unnamed")}
+              </div>
+            ))}
+        </>
+      )}
+    </>
+  );
 }
 
 export function usePools(): TrackerView {
@@ -124,11 +197,7 @@ export function usePools(): TrackerView {
             {open && (
               <div className="ov-trk-more">
                 {p.factions.length > 0 && <div className="ov-dim">{p.factions.join(" · ")}</div>}
-                {missions.map((m, i) => (
-                  <div key={`m${i}`} className={m.unreleased ? "ov-struck" : undefined}>
-                    {m.title ?? t("overlay.tracker.pools.unnamed")}
-                  </div>
-                ))}
+                <PoolMissions missions={missions} />
                 {events.map((e, i) => (
                   <div key={`e${i}`}>{t("overlay.tracker.pools.event", { event: e.event, points: e.min_points })}</div>
                 ))}
