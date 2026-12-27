@@ -18,7 +18,7 @@ const LOG = [
   ["21:19", "refinery_completed", "Port Tressler"],
 ];
 const h = 3600e3;
-const session = { environment: "PUB", branch: "sc-alpha-4.10.0", running: true, location: "Port Tressler", location_code: "RR_ARC_LEO", ship: "Drake Cutlass Black", player: "Kestrel", shard: "pub_euw1b_demo_0042" };
+const session = { environment: "PUB", branch: "sc-alpha-5.0.0", running: true, location: "Port Tressler", location_code: "RR_ARC_LEO", ship: "Drake Cutlass Black", player: "Kestrel", shard: "pub_euw1b_demo_0042" };
 /** The scan window's last "Scan now": two Quantainium rocks (3,170 each), as
  * the client would match them, so ?window=scan shows a reading, not the empty state. */
 const SCAN = {
@@ -37,7 +37,7 @@ const SCAN = {
 const fake = {
   scan_last: SCAN,
   scan_live_running: false,
-  app_version: { version: "1.0.2", build: null },
+  app_version: { version: "1.3.1", build: null },
   app_changes: [],
   debug_mode: false,
   game_session: session,
@@ -51,7 +51,7 @@ const fake = {
   pair_browser_start: { user_code: "KQ7M-4XRT", verification_uri_complete: "https://starbuddy.uniteddanes.org/pair?code=KQ7M-4XRT", expires_in: 600 },
   rsi_status_latest: { paired: true, error: null, fetched_at: Date.now(), status: { summary: "operational", systems: [
     { name: "Platform", status: "operational" }, { name: "Persistent Universe", status: "operational" }, { name: "Arena Commander", status: "operational" } ], fetched_at: Date.now(), status_url: "", active: [], recent: [] } },
-  check_for_update: { current: "1.0.2", latest: "1.0.2", update_available: false },
+  check_for_update: { current: "1.3.1", latest: "1.3.1", update_available: false },
   update_can_install: true,
   overlay_prefs: { open: true, mode: "floating", size: q.get("size") || "full", opacity: 1, x: 0, y: 0, width: 440, height: 300 },
   overlay_hotkey: { hotkeys: { main: "Insert", status: "F6", scan: "Shift+F8", refinery: "F8", capture: "F9", reading: "F10" }, global_supported: true, toggle_command: "", failed: {}, live: [], windows: false, desktop_offered: false, desktop_owned: false, triggers: {}, action_command: "" },
@@ -76,7 +76,12 @@ const fake = {
   refinery_area_offer: !q.get("area") ? null
     : ["found", "moved"].includes(q.get("area")) ? { area: { x: 0.3, y: 0.2, w: 0.4, h: 0.6 }, missing: null, moved: q.get("area") === "moved" }
     : { area: null, missing: q.get("area"), moved: false },
-  udi_status: { linked: true, auto_install: true, profile: { revision: 3, channel: "live", labels: true, config: true }, installed: { live: { game_version: "4.10.0", at: new Date(Date.now() - 2 * h).toISOString() } } },
+  udi_status: { linked: true, auto_install: true, revision: 3, game_version: "5.0.0", installed_at: String(Math.floor((Date.now() - 2 * h) / 1000)), channel: "live" },
+  udi_profile: { revision: 3, channel: "live", labels: true, config: true },
+  // Home's telemetry box: frames coming in, with the place and server the game reports.
+  telemetry_status: { link: "connected", source: "game", typed: false, place: "Port Tressler", shard: "pub_euw1b_demo_0042", game: "in-game" },
+  game_lines_get: { telemetry: true, display_info: true },
+  server_reachable: true,
   refinery_status: { phase: "done", detail: "" },
   refinery_last: { station: "ARC-L1 Wide Forest Station", ship: "Argo MOLE", capacity_percent: 64, captured_at: Date.now() - 40e3,
     missing: [], lines: [], specializations: [{ material: "Quantainium (Ore)", bonus_percent: 8 }, { material: "Agricium (Ore)", bonus_percent: 5 }],
