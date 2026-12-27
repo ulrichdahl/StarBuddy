@@ -4,6 +4,7 @@ mod analysis;
 mod api;
 mod capture;
 mod changes;
+mod combat;
 mod diagnostics;
 mod fs_atomic;
 mod game_cfg;
@@ -292,6 +293,8 @@ pub fn run() {
             training::training_capture,
             training::training_sharing_get,
             training::training_sharing_set,
+            watcher::fights_others_get,
+            watcher::fights_others_set,
             tester::tester_status,
             notice::status_notice,
             notice::status_notice_dismiss,

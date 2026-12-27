@@ -252,6 +252,19 @@ impl SessionState {
         changed.then(|| session.clone())
     }
 
+    /// A ship class from the log in plain words: `ORIG_m80` → `Origin M80`.
+    pub fn ship_class_name(&self, class: &str) -> String {
+        let mut guard = self.0.lock_or_recover();
+        let names = &mut guard.1;
+        let key = format!("class:{class}");
+        if let Some(name) = names.cache.get(&key) {
+            return name.clone();
+        }
+        let name = names.lookup(&crate::combat::name_keys(class)).unwrap_or_else(|| class.replace('_', " "));
+        names.cache.insert(key, name.clone());
+        name
+    }
+
     pub fn current(&self) -> GameSession {
         self.0.lock_or_recover().0.clone()
     }

@@ -10,6 +10,7 @@ use crate::game_dir::{load_localization, LogEvent, LogParser};
 use crate::game_session::{self, SessionState};
 use crate::prefs::{load_client_prefs, save_client_prefs};
 use crate::lock::LockExt;
+use crate::combat::{Combat, Kill};
 use crate::outbox;
 use crate::pairing::{load_settings, post_events};
 
@@ -109,8 +110,12 @@ pub(crate) fn start(app: &tauri::AppHandle, live_dir: &str) -> Result<(), String
     // What came before is the backlog scan's to send; read here only so the
     // parser knows who is logged in and where their ship was routed.
     let mut parser = LogParser::default();
+    // Kills already in the log were told when they happened; read for the
+    // names the log gave so far.
+    let mut combat = Combat::default();
     for line in text.lines() {
         parser.feed(line, &localization, "Game.log");
+        combat.feed(line, None);
     }
     drop(text);
     drop(bytes);
@@ -163,6 +168,7 @@ pub(crate) fn start(app: &tauri::AppHandle, live_dir: &str) -> Result<(), String
                     game_session::emit(&app, &sessions.reset(&live, ""));
                 }
                 parser = LogParser::default();
+                combat = Combat::default();
             }
             let mut buf = Vec::new();
             if size > offset {
@@ -192,7 +198,16 @@ pub(crate) fn start(app: &tauri::AppHandle, live_dir: &str) -> Result<(), String
             }
 
             let mut events: Vec<LogEvent> = Vec::new();
-            for e in complete.lines().filter_map(|l| parser.feed(l, &localization, "Game.log")) {
+            let mut kills: Vec<Kill> = Vec::new();
+            let mut found: Vec<LogEvent> = Vec::new();
+            for line in complete.lines() {
+                found.extend(parser.feed(line, &localization, "Game.log"));
+                kills.extend(combat.feed(line, parser.character().map(|c| c.geid.as_str())));
+            }
+            for kill in kills {
+                tell_kill(&app, kill);
+            }
+            for e in found {
                 if crate::game_dir::bare_destination(&e) {
                     arrivals.push(Arrival { event: e, at: std::time::Instant::now(), before: place_now() });
                 } else {
@@ -296,4 +311,94 @@ async fn tokio_sleep() {
     tauri::async_runtime::spawn_blocking(|| std::thread::sleep(std::time::Duration::from_secs(2)))
         .await
         .ok();
+}
+
+/// A kill the log told of: on Home's list and in the status window, never
+/// to the server.
+fn tell_kill(app: &tauri::AppHandle, kill: Kill) {
+    use std::collections::BTreeMap;
+    let ship = |class: &str| app.try_state::<SessionState>().map(|s| s.ship_class_name(class)).unwrap_or_else(|| class.to_string());
+    let mut args = BTreeMap::new();
+    let mine = !matches!(kill, Kill::Seen { .. });
+    if !mine && !load_client_prefs(app).show_others_fights {
+        return;
+    }
+    let (kind, notice_kind, code, at, raw, detail) = match kill {
+        Kill::Made { at, class, npc, owner, disabled, raw } => {
+            let ship = ship(&class);
+            let who = owner.clone().unwrap_or_default();
+            args.insert("ship".to_string(), ship.clone());
+            args.insert("who".to_string(), who.clone());
+            let code = match (npc, owner.is_some(), disabled) {
+                (true, _, false) => "killNpc",
+                (true, _, true) => "disabledNpc",
+                (false, true, false) => "kill",
+                (false, true, true) => "disabled",
+                (false, false, false) => "killPlayer",
+                (false, false, true) => "disabledPlayer",
+            };
+            let detail = if who.is_empty() { ship } else { format!("{ship} — {who}") };
+            ("kill", "ok", code, at, raw, detail)
+        }
+        Kill::Suffered { at, class, by, disabled, raw } => {
+            let ship = ship(&class);
+            let who = by.clone().unwrap_or_default();
+            args.insert("ship".to_string(), ship.clone());
+            args.insert("who".to_string(), who.clone());
+            let code = match (by.is_some(), disabled) {
+                (true, false) => "killed",
+                (true, true) => "killedDisabled",
+                (false, false) => "killedNpc",
+                (false, true) => "killedNpcDisabled",
+            };
+            let detail = if who.is_empty() { ship } else { format!("{who} — {ship}") };
+            ("killed", "warn", code, at, raw, detail)
+        }
+        Kill::Seen { at, class, by, npc, owner, disabled, raw } => {
+            let ship = ship(&class);
+            let killer = by.clone().unwrap_or_default();
+            let victim = owner.clone().unwrap_or_default();
+            args.insert("ship".to_string(), ship.clone());
+            args.insert("who".to_string(), killer.clone());
+            args.insert("owner".to_string(), victim.clone());
+            let code: &'static str = match (by.is_some(), npc, owner.is_some(), disabled) {
+                (true, true, _, false) => "seenNpc",
+                (true, true, _, true) => "seenNpcDisabled",
+                (true, false, true, false) => "seen",
+                (true, false, true, true) => "seenDisabled",
+                (true, false, false, false) => "seenPlayer",
+                (true, false, false, true) => "seenPlayerDisabled",
+                (false, _, true, false) => "seenByNpc",
+                (false, _, true, true) => "seenByNpcDisabled",
+                (false, _, false, false) => "seenPlayerByNpc",
+                (false, _, false, true) => "seenPlayerByNpcDisabled",
+            };
+            let detail = [killer.as_str(), ship.as_str(), victim.as_str()].into_iter().filter(|s| !s.is_empty()).collect::<Vec<_>>().join(" — ");
+            ("fight", "ok", code, at, raw, detail)
+        }
+    };
+    log::info!("{kind}: {detail}");
+    let ev = LogEvent {
+        kind: kind.to_string(),
+        timestamp: at,
+        detail,
+        file: "Game.log".to_string(),
+        raw: Some(raw),
+        ..Default::default()
+    };
+    let _ = app.emit("watcher-event", &ev);
+    crate::notice::show_kill(app, notice_kind, code, args, mine);
+}
+
+/// Whether other players' fights nearby are shown too (off by default).
+#[tauri::command]
+pub fn fights_others_get(app: tauri::AppHandle) -> bool {
+    load_client_prefs(&app).show_others_fights
+}
+
+#[tauri::command]
+pub fn fights_others_set(app: tauri::AppHandle, enabled: bool) -> Result<(), String> {
+    let mut prefs = load_client_prefs(&app);
+    prefs.show_others_fights = enabled;
+    save_client_prefs(&app, &prefs)
 }

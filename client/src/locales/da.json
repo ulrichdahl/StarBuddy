@@ -51,7 +51,9 @@
     "syncedThisSession": " ({{count}} synkroniseret i denne session)",
     "notWatching": "Overvåger ikke. Start overvågningen, mens du spiller, for at synkronisere hændelser, efterhånden som de sker.",
     "start": "Start overvågning",
-    "stop": "Stop overvågning"
+    "stop": "Stop overvågning",
+    "othersFights": "Vis også andre spilleres kampe i nærheden",
+    "othersFightsHint": "Dine egne nedskydninger vises altid. Med dette slået til bliver skibe, som andre spillere ødelægger tæt på dig, vist her og i statusvinduet, når det er åbent. De bliver på din pc."
   },
   "events": {
     "logFiles_one": "{{count}} logfil",
@@ -97,7 +99,10 @@
     "syncPoints_one": ". {{count}} point til org'en",
     "syncPoints_other": ". {{count}} point til org'en",
     "showLines_one": "Vis hændelsen",
-    "showLines_other": "Vis de {{count}} hændelser"
+    "showLines_other": "Vis de {{count}} hændelser",
+    "kindKill": "Nedskydning",
+    "kindKilled": "Skudt ned",
+    "kindFight": "Kamp i nærheden"
   },
   "update": {
     "available": "StarBuddy v{{latest}} er tilgængelig (du har v{{current}}).",
@@ -460,6 +465,86 @@
       "patchedNoIni": {
         "title": "Star Citizen {{environment}} er patchet",
         "short": "Sprogfilen blev ikke opdateret"
+      },
+      "kill": {
+        "title": "Du ødelagde {{who}}s skib",
+        "short": "{{ship}}"
+      },
+      "disabled": {
+        "title": "Du satte {{who}}s skib ud af spillet",
+        "short": "{{ship}}"
+      },
+      "killPlayer": {
+        "title": "Du ødelagde en spillers skib",
+        "short": "{{ship}}"
+      },
+      "disabledPlayer": {
+        "title": "Du satte en spillers skib ud af spillet",
+        "short": "{{ship}}"
+      },
+      "killNpc": {
+        "title": "Du ødelagde en NPC",
+        "short": "{{ship}}"
+      },
+      "disabledNpc": {
+        "title": "Du satte en NPC ud af spillet",
+        "short": "{{ship}}"
+      },
+      "killed": {
+        "title": "{{who}} ødelagde dit skib",
+        "short": "Din {{ship}}"
+      },
+      "killedDisabled": {
+        "title": "{{who}} satte dit skib ud af spillet",
+        "short": "Din {{ship}}"
+      },
+      "killedNpc": {
+        "title": "Dit skib blev ødelagt",
+        "short": "Din {{ship}}, af en NPC"
+      },
+      "killedNpcDisabled": {
+        "title": "Dit skib blev sat ud af spillet",
+        "short": "Din {{ship}}, af en NPC"
+      },
+      "seen": {
+        "title": "{{who}} ødelagde {{owner}}s skib",
+        "short": "{{ship}}"
+      },
+      "seenDisabled": {
+        "title": "{{who}} satte {{owner}}s skib ud af spillet",
+        "short": "{{ship}}"
+      },
+      "seenPlayer": {
+        "title": "{{who}} ødelagde en spillers skib",
+        "short": "{{ship}}"
+      },
+      "seenPlayerDisabled": {
+        "title": "{{who}} satte en spillers skib ud af spillet",
+        "short": "{{ship}}"
+      },
+      "seenNpc": {
+        "title": "{{who}} ødelagde en NPC",
+        "short": "{{ship}}"
+      },
+      "seenNpcDisabled": {
+        "title": "{{who}} satte en NPC ud af spillet",
+        "short": "{{ship}}"
+      },
+      "seenByNpc": {
+        "title": "{{owner}}s skib blev ødelagt",
+        "short": "{{ship}}, af en NPC"
+      },
+      "seenByNpcDisabled": {
+        "title": "{{owner}}s skib blev sat ud af spillet",
+        "short": "{{ship}}, af en NPC"
+      },
+      "seenPlayerByNpc": {
+        "title": "En spillers skib blev ødelagt",
+        "short": "{{ship}}, af en NPC"
+      },
+      "seenPlayerByNpcDisabled": {
+        "title": "En spillers skib blev sat ud af spillet",
+        "short": "{{ship}}, af en NPC"
       }
     },
     "hotkeyInDesktop": "Sat i skrivebordets indstillinger"

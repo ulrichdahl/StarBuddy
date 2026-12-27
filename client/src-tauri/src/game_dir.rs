@@ -157,6 +157,11 @@ pub(crate) struct LogParser {
 }
 
 impl LogParser {
+    /// Who is logged in, once the log has said.
+    pub(crate) fn character(&self) -> Option<&Character> {
+        self.character.as_ref()
+    }
+
     pub(crate) fn feed(&mut self, line: &str, localization: &HashMap<String, String>, file: &str) -> Option<LogEvent> {
         let line = line.trim_end_matches(['\r', '\n']);
         let mut event = self.event(line, localization, file)?;

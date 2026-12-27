@@ -51,7 +51,9 @@
     "syncedThisSession": " ({{count}} synced this session)",
     "notWatching": "Not watching. Start the watcher while playing to sync events as they happen.",
     "start": "Start watching",
-    "stop": "Stop watching"
+    "stop": "Stop watching",
+    "othersFights": "Also show other players' fights nearby",
+    "othersFightsHint": "Your own kills always show. With this on, ships other players destroy near you are listed here and shown in the status window when it is open. They stay on your PC."
   },
   "events": {
     "logFiles_one": "{{count}} log file",
@@ -97,7 +99,10 @@
     "syncPoints_one": ". {{count}} point scored for the org",
     "syncPoints_other": ". {{count}} points scored for the org",
     "showLines_one": "Show the {{count}} event",
-    "showLines_other": "Show the {{count}} events"
+    "showLines_other": "Show the {{count}} events",
+    "kindKill": "Kill",
+    "kindKilled": "Shot down",
+    "kindFight": "Fight nearby"
   },
   "update": {
     "available": "StarBuddy v{{latest}} is available (you have v{{current}}).",
@@ -460,6 +465,86 @@
       "patchedNoIni": {
         "title": "Star Citizen {{environment}} is patched",
         "short": "Language file not updated"
+      },
+      "kill": {
+        "title": "You destroyed {{who}}’s ship",
+        "short": "{{ship}}"
+      },
+      "disabled": {
+        "title": "You disabled {{who}}’s ship",
+        "short": "{{ship}}"
+      },
+      "killPlayer": {
+        "title": "You destroyed a player’s ship",
+        "short": "{{ship}}"
+      },
+      "disabledPlayer": {
+        "title": "You disabled a player’s ship",
+        "short": "{{ship}}"
+      },
+      "killNpc": {
+        "title": "You destroyed an NPC",
+        "short": "{{ship}}"
+      },
+      "disabledNpc": {
+        "title": "You disabled an NPC",
+        "short": "{{ship}}"
+      },
+      "killed": {
+        "title": "{{who}} destroyed your ship",
+        "short": "Your {{ship}}"
+      },
+      "killedDisabled": {
+        "title": "{{who}} disabled your ship",
+        "short": "Your {{ship}}"
+      },
+      "killedNpc": {
+        "title": "Your ship was destroyed",
+        "short": "Your {{ship}}, by an NPC"
+      },
+      "killedNpcDisabled": {
+        "title": "Your ship was disabled",
+        "short": "Your {{ship}}, by an NPC"
+      },
+      "seen": {
+        "title": "{{who}} destroyed {{owner}}’s ship",
+        "short": "{{ship}}"
+      },
+      "seenDisabled": {
+        "title": "{{who}} disabled {{owner}}’s ship",
+        "short": "{{ship}}"
+      },
+      "seenPlayer": {
+        "title": "{{who}} destroyed a player’s ship",
+        "short": "{{ship}}"
+      },
+      "seenPlayerDisabled": {
+        "title": "{{who}} disabled a player’s ship",
+        "short": "{{ship}}"
+      },
+      "seenNpc": {
+        "title": "{{who}} destroyed an NPC",
+        "short": "{{ship}}"
+      },
+      "seenNpcDisabled": {
+        "title": "{{who}} disabled an NPC",
+        "short": "{{ship}}"
+      },
+      "seenByNpc": {
+        "title": "{{owner}}’s ship was destroyed",
+        "short": "{{ship}}, by an NPC"
+      },
+      "seenByNpcDisabled": {
+        "title": "{{owner}}’s ship was disabled",
+        "short": "{{ship}}, by an NPC"
+      },
+      "seenPlayerByNpc": {
+        "title": "A player’s ship was destroyed",
+        "short": "{{ship}}, by an NPC"
+      },
+      "seenPlayerByNpcDisabled": {
+        "title": "A player’s ship was disabled",
+        "short": "{{ship}}, by an NPC"
       }
     },
     "hotkeyInDesktop": "Set in desktop settings"

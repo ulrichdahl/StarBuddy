@@ -40,6 +40,9 @@ pub(crate) struct ClientPrefs {
     /// The player switched the Game.log watcher off. It is on otherwise,
     /// from the start, whenever a game folder is found.
     pub(crate) log_watch_off: bool,
+    /// The player switched on showing other players' fights nearby, beside
+    /// their own (combat.rs). Off until they do.
+    pub(crate) show_others_fights: bool,
     /// The player switched on showing their game status to org mates. Off
     /// until they do. It used to be on unless switched off (`presence_off`);
     /// that key is ignored now, so everyone starts from off.
