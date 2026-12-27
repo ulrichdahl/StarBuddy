@@ -17,7 +17,7 @@ While the game is not running, StarBuddy always opens as a window.
 
 | Window | Shows | Default key |
 | --- | --- | --- |
-| Status | The Star Citizen services: green when all is fine, amber with a countdown to maintenance. For 30 seconds after a kill it names the ship and the player instead, and it opens if it was closed | `F6` |
+| Status | The Star Citizen services: green when all is fine, amber with a countdown to maintenance. For 30 seconds after a kill it turns red with a skull and names the ship and the player instead, and it opens if it was closed | `F6` |
 | Scan | What the rock you scanned holds | opens with `F7` |
 | Refinery order | The order read at the terminal | opens with `F8` |
 | Blueprint pools | The pools you track and what is left in each | none |

@@ -338,7 +338,7 @@ fn tell_kill(app: &tauri::AppHandle, kill: Kill) {
                 (false, false, true) => "disabledPlayer",
             };
             let detail = if who.is_empty() { ship } else { format!("{ship} — {who}") };
-            ("kill", "ok", code, at, raw, detail)
+            ("kill", "kill", code, at, raw, detail)
         }
         Kill::Suffered { at, class, by, disabled, raw } => {
             let ship = ship(&class);
@@ -352,7 +352,7 @@ fn tell_kill(app: &tauri::AppHandle, kill: Kill) {
                 (false, true) => "killedNpcDisabled",
             };
             let detail = if who.is_empty() { ship } else { format!("{who} — {ship}") };
-            ("killed", "warn", code, at, raw, detail)
+            ("killed", "kill", code, at, raw, detail)
         }
         Kill::Seen { at, class, by, npc, owner, disabled, raw } => {
             let ship = ship(&class);
@@ -374,7 +374,7 @@ fn tell_kill(app: &tauri::AppHandle, kill: Kill) {
                 (false, _, false, true) => "seenPlayerByNpcDisabled",
             };
             let detail = [killer.as_str(), ship.as_str(), victim.as_str()].into_iter().filter(|s| !s.is_empty()).collect::<Vec<_>>().join(" — ");
-            ("fight", "ok", code, at, raw, detail)
+            ("fight", "kill", code, at, raw, detail)
         }
     };
     log::info!("{kind}: {detail}");

@@ -7,10 +7,12 @@ import { OverlayWindow } from "./OverlayWindow";
 import { BodyText, asSeverity, countdown, localTime, onRsiStatus, type RsiStatus } from "../status";
 import { usePageVisible } from "../visibility";
 import { useGameSession, whereabouts } from "../gameSession";
+import { Skull } from "../Skull";
 
 /** A message the desktop shows here for a while instead of the server status (notice.rs). */
 interface Notice {
-  kind: "ok" | "warn";
+  /** kill: a ship destroyed (combat.rs), red with a skull so it never reads as the green all-clear. */
+  kind: "ok" | "warn" | "kill";
   /** patched/patchedNoIni: a new game build; the rest are kills the Game.log told of (combat.rs). */
   code: string;
   /** The game environment: "LIVE", "PTU"... */
@@ -87,6 +89,7 @@ export function StatusOverlay() {
   // press Launch and this is what says whether to.
   if (notice) {
     const ok = notice.kind === "ok";
+    const kill = notice.kind === "kill";
     const dismiss = () => void invoke("status_notice_dismiss", { id: notice.id }).catch(() => {});
     const words = { environment: notice.environment, ...notice.args };
     const short = t(`overlay.notice.${notice.code}.short`, words);
@@ -94,13 +97,13 @@ export function StatusOverlay() {
       <OverlayWindow
         name="status"
         displayName={t("overlay.status.windowName")}
-        accent={ok ? "ov-accent-ok" : "ov-accent-maintenance"}
+        accent={kill ? "ov-accent-down" : ok ? "ov-accent-ok" : "ov-accent-maintenance"}
         urgent
         eyebrow={t("overlay.notice.eyebrow")}
         title={t(`overlay.notice.${notice.code}.title`, words)}
         firstBox={
           <div className="ov-box acc ov-callout" role="alert">
-            <span className="mono big">{ok ? "✓" : "!"}</span>
+            {kill ? <Skull className="ov-skull" /> : <span className="mono big">{ok ? "✓" : "!"}</span>}
             <span>{short}</span>
             <button type="button" className="push ov-notice-btn" onClick={dismiss}>
               {t("overlay.notice.dismiss")}
@@ -109,7 +112,10 @@ export function StatusOverlay() {
         }
         strip={
           <>
-            <span className="ov-stow ov-strip-item">{short}</span>
+            <span className="ov-stow ov-strip-item">
+              {kill && <Skull className="ov-skull sm" />}
+              {short}
+            </span>
             {/* The strip has no footer, so the way to dismiss it lives here too. */}
             <button type="button" className="ov-strip-item ov-notice-btn" onClick={dismiss}>
               {t("overlay.notice.dismiss")}

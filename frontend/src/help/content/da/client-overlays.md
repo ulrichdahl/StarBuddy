@@ -17,7 +17,7 @@ Når spillet ikke kører, åbner StarBuddy altid som vindue.
 
 | Vindue | Viser | Standardtast |
 | --- | --- | --- |
-| Status | Star Citizens tjenester: grøn, når alt er fint, rav med nedtælling til vedligehold. I 30 sekunder efter en nedskydning viser det skibet og spilleren i stedet, og det åbner, hvis det var lukket | `F6` |
+| Status | Star Citizens tjenester: grøn, når alt er fint, rav med nedtælling til vedligehold. I 30 sekunder efter en nedskydning bliver det rødt med et dødningehoved og viser skibet og spilleren i stedet, og det åbner, hvis det var lukket | `F6` |
 | Scanning | Hvad stenen, du har scannet, indeholder | åbner med `F7` |
 | Raffinaderiordre | Ordren, der blev læst ved terminalen | åbner med `F8` |
 | Blueprint-puljer | De puljer, du følger, og hvad der mangler i hver | ingen |

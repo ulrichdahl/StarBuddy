@@ -21,7 +21,8 @@ const KILL_FOR: Duration = Duration::from_secs(30);
 
 #[derive(Serialize, Clone, Debug, PartialEq)]
 pub struct Notice {
-    /// "ok" when the game is safe to start, "warn" when something did not work.
+    /// "ok" when the game is safe to start, "warn" when something did not work,
+    /// "kill" for a ship destroyed (combat.rs), shown red with a skull.
     pub kind: &'static str,
     /// Which message, for the window to word in the player's language.
     pub code: &'static str,
