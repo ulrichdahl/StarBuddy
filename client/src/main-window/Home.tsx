@@ -10,7 +10,7 @@ import { DEFAULT_SERVER } from "./ServerPanel";
 import type { Watcher } from "./WatcherPanel";
 
 /** The overlay windows the player can pin over the game, with their hotkey actions. */
-const OVERLAYS = ["status", "scan", "refinery", "pools", "gathering", "orders", "points"] as const;
+const OVERLAYS = ["status", "scan", "refinery", "pools", "gathering", "orders", "points", "beacon"] as const;
 type Overlay = (typeof OVERLAYS)[number];
 
 function Card({ label, children, className = "" }: { label: string; children: React.ReactNode; className?: string }) {
@@ -576,6 +576,7 @@ const KEY_ACTION: Record<Overlay, string> = {
   gathering: "overlay-gathering",
   orders: "overlay-orders",
   points: "overlay-points",
+  beacon: "overlay-beacon",
 };
 
 /**
@@ -600,6 +601,7 @@ function OverlaysCard() {
     gathering: false,
     orders: false,
     points: false,
+    beacon: false,
   });
   const [error, setError] = useState<string | null>(null);
   const [keys, setKeys] = useState<HotkeyInfo | null>(null);

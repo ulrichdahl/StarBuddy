@@ -629,7 +629,8 @@
       "pools": "Blueprint-puljer",
       "gathering": "Indsamling",
       "orders": "Raffinaderiordrer",
-      "points": "Dine point"
+      "points": "Dine point",
+      "beacon": "Navigation"
     },
     "overlaysAll": "Skjul / vis alle",
     "short": {
@@ -800,7 +801,7 @@
       "overlay-gathering": "Indsamlingsvindue",
       "overlay-orders": "Raffinaderiordrer-vindue",
       "overlay-points": "Pointvindue",
-      "overlay-beacon": "Navigationsvindue (eksperimentelt)",
+      "overlay-beacon": "Navigationsvindue",
       "beacon": "Sæt beacon"
     },
     "hkSub": {
@@ -821,7 +822,6 @@
       "beacon": "Hvor du er nu"
     },
     "change": "Skift",
-    "locationWindow": "Åbn navigationsvindue (eksperimentelt)",
     "groupWindows": "Vinduer",
     "groupCapture": "Skærmaflæsning",
     "captureNeedsReading": "Disse aflæser spillets vindue: slå skærmaflæsning til først.",

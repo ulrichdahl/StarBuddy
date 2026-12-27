@@ -629,7 +629,8 @@
       "pools": "Blueprint pools",
       "gathering": "Gathering",
       "orders": "Refinery orders",
-      "points": "Your points"
+      "points": "Your points",
+      "beacon": "Location"
     },
     "overlaysAll": "Hide / show all",
     "short": {
@@ -800,7 +801,7 @@
       "overlay-gathering": "Gathering window",
       "overlay-orders": "Refinery orders window",
       "overlay-points": "Points window",
-      "overlay-beacon": "Location window (experimental)",
+      "overlay-beacon": "Location window",
       "beacon": "Set location beacon"
     },
     "hkSub": {
@@ -821,7 +822,6 @@
       "beacon": "Where you are now"
     },
     "change": "Change",
-    "locationWindow": "Open location window (experimental)",
     "groupWindows": "Windows",
     "groupCapture": "Screen capture",
     "captureNeedsReading": "These read the game's window: turn screen reading on first.",

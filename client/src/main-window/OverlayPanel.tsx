@@ -381,13 +381,7 @@ export function OverlayPanel({
         {row("overlays")}
         {row("status")}
         {OVERLAY_KEYS.map(row)}
-        {/* EXPERIMENT: location and beacon. */}
         {row("beacon")}
-        <p>
-          <button type="button" onClick={() => void invoke("location_window").catch(() => {})}>
-            {t("settings.locationWindow")}
-          </button>
-        </p>
       </section>
       <section className="panel">
         <h2>{t("settings.groupCapture")}</h2>

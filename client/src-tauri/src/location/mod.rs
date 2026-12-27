@@ -474,12 +474,6 @@ pub fn location_track(app: AppHandle, beacon: Option<Beacon>) -> Result<View, St
     Ok(view)
 }
 
-/// Open or close the window, from the main window's button.
-#[tauri::command]
-pub async fn location_window(app: AppHandle) -> Result<bool, String> {
-    crate::overlay::toggle_from_anywhere(app, WINDOW.to_string()).await
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

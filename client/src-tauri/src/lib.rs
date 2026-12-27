@@ -238,7 +238,6 @@ pub fn run() {
             location::location_track,
             game_cfg::game_lines_get,
             game_cfg::game_lines_set,
-            location::location_window,
             game_dir::detect_game_log,
             game_dir::game_channels,
             reading::screen_reading,
