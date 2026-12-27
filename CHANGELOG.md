@@ -5,6 +5,19 @@ since the last live release inside the client instead. The live release
 workflow uses the matching section below as the GitHub release notes, and
 the client shows it under "What's new".
 
+## 1.3.1 — 2026-12-27
+
+**Screen reading waits for the game's window, and 5.0 recipes the wiki has not published yet.**
+
+### New
+
+- **5.0 recipes straight from the game files.** Blueprints the wiki has not listed yet still show their ingredients, quality requirements and stat changes.
+
+### Fixed
+
+- **No window picker while the game is starting (Linux).** Starting Star Citizen from the launcher no longer asks you to choose a window before the game's window is up. Screen reading waits a little after the game starts and then finds the window on its own.
+- **Security updates** for the website and the client's libraries.
+
 ## 1.3.0 — 2026-12-22
 
 **Ready for Star Citizen 5.0: the game's new telemetry, contracts and quantum jumps counted again, and a Home page that shows everything StarBuddy watches.**
