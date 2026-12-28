@@ -4,6 +4,8 @@ mod analysis;
 mod api;
 mod capture;
 mod changes;
+mod combat;
+mod cooldowns;
 mod diagnostics;
 mod fs_atomic;
 mod game_cfg;
@@ -38,6 +40,7 @@ mod notice;
 mod update;
 mod watcher;
 mod game_session;
+mod helmet;
 mod presence;
 mod udi;
 mod webkit_tuning;
@@ -171,6 +174,7 @@ pub fn run() {
             log::info!("OCR threads: {}", std::env::var("RTEN_NUM_THREADS").unwrap_or_default());
             app.manage(overlay::OverlayState::load(&handle));
             app.manage(outbox::OutboxState::load(&handle));
+            app.manage(cooldowns::CooldownState::load(&handle));
             outbox::send_at_start(&handle);
             app.manage(scan::ScanState::default());
             app.manage(refinery::RefineryState::default());
@@ -222,6 +226,7 @@ pub fn run() {
             }
             main_window::setup(&handle);
             watcher::start_at_launch(&handle);
+            helmet::start(&handle);
             reading::start_at_launch(&handle);
             presence::start(&handle);
             udi::start(&handle);
@@ -237,7 +242,6 @@ pub fn run() {
             location::location_track,
             game_cfg::game_lines_get,
             game_cfg::game_lines_set,
-            location::location_window,
             game_dir::detect_game_log,
             game_dir::game_channels,
             reading::screen_reading,
@@ -292,6 +296,10 @@ pub fn run() {
             training::training_capture,
             training::training_sharing_get,
             training::training_sharing_set,
+            cooldowns::mission_cooldowns,
+            helmet::helmet_alert,
+            watcher::fights_others_get,
+            watcher::fights_others_set,
             tester::tester_status,
             notice::status_notice,
             notice::status_notice_dismiss,

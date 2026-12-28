@@ -7,15 +7,31 @@ import { OverlayWindow } from "./OverlayWindow";
 import { BodyText, asSeverity, countdown, localTime, onRsiStatus, type RsiStatus } from "../status";
 import { usePageVisible } from "../visibility";
 import { useGameSession, whereabouts } from "../gameSession";
+import { Skull } from "../Skull";
 
 /** A message the desktop shows here for a while instead of the server status (notice.rs). */
 interface Notice {
-  kind: "ok" | "warn";
-  code: "patched" | "patchedNoIni";
+  /** kill: a ship destroyed (combat.rs), red with a skull so it never reads as the green all-clear. */
+  kind: "ok" | "warn" | "kill";
+  /** patched/patchedNoIni: a new game build; the rest are kills the Game.log told of (combat.rs). */
+  code: string;
   /** The game environment: "LIVE", "PTU"... */
   environment: string;
   detail: string | null;
+  /** A kill's ship and player. */
+  args: Record<string, string>;
   id: number;
+}
+
+/** Why the helmet alarm is up (helmet.rs): out in EVA, or air that cannot be breathed; null when all is well. */
+function useHelmetAlert(): "eva" | "air" | null {
+  const [danger, setDanger] = useState<"eva" | "air" | null>(null);
+  useEffect(() => {
+    invoke<"eva" | "air" | null>("helmet_alert").then(setDanger).catch(() => {});
+    const sub = listen<"eva" | "air" | null>("helmet-alert", (e) => setDanger(e.payload)).catch(() => null);
+    return () => void sub.then((un) => un?.());
+  }, []);
+  return danger;
 }
 
 /** The notice showing now: asked for on mount, since the window may be opened for it. */
@@ -48,6 +64,7 @@ export function StatusOverlay() {
   // All clear, the box says where the player is rather than that nothing is wrong.
   const place = whereabouts(useGameSession());
   const notice = useNotice();
+  const helmet = useHelmetAlert();
 
   useEffect(
     () =>
@@ -79,24 +96,50 @@ export function StatusOverlay() {
   const statusUrl = status?.status_url ?? "https://status.robertsspaceindustries.com";
   const checked = status?.fetched_at ? t("overlay.status.checked", { time: localTime(status.fetched_at, i18n.language) }) : null;
 
-  // ── a notice: a new game build is patched in ──
-  // Ahead of everything else, and loud on purpose: the player is about to
-  // press Launch and this is what says whether to.
-  if (notice) {
-    const ok = notice.kind === "ok";
-    const dismiss = () => void invoke("status_notice_dismiss", { id: notice.id }).catch(() => {});
+  // ── the helmet alarm: out in EVA or in bad air with no helmet on ──
+  // Ahead of everything, as big as the window allows: it is about staying alive.
+  if (helmet) {
+    const why = t(`overlay.helmet.${helmet}`);
     return (
       <OverlayWindow
         name="status"
         displayName={t("overlay.status.windowName")}
-        accent={ok ? "ov-accent-ok" : "ov-accent-maintenance"}
+        accent="ov-accent-down"
+        urgent
+        eyebrow={t("overlay.helmet.eyebrow")}
+        title={t("overlay.helmet.title")}
+        firstBox={
+          <div className="ov-box acc ov-callout ov-helmet" role="alert">
+            <span className="ov-helmet-big">{t("overlay.helmet.alert")}</span>
+            <span>{why}</span>
+          </div>
+        }
+        strip={<span className="ov-stow ov-strip-item ov-helmet-strip">{t("overlay.helmet.alert")} · {why}</span>}
+      />
+    );
+  }
+
+  // ── a notice: a new game build is patched in, or a kill ──
+  // Ahead of everything else, and loud on purpose: the player is about to
+  // press Launch and this is what says whether to.
+  if (notice) {
+    const ok = notice.kind === "ok";
+    const kill = notice.kind === "kill";
+    const dismiss = () => void invoke("status_notice_dismiss", { id: notice.id }).catch(() => {});
+    const words = { environment: notice.environment, ...notice.args };
+    const short = t(`overlay.notice.${notice.code}.short`, words);
+    return (
+      <OverlayWindow
+        name="status"
+        displayName={t("overlay.status.windowName")}
+        accent={kill ? "ov-accent-down" : ok ? "ov-accent-ok" : "ov-accent-maintenance"}
         urgent
         eyebrow={t("overlay.notice.eyebrow")}
-        title={t(`overlay.notice.${notice.code}.title`, { environment: notice.environment })}
+        title={t(`overlay.notice.${notice.code}.title`, words)}
         firstBox={
           <div className="ov-box acc ov-callout" role="alert">
-            <span className="mono big">{ok ? "✓" : "!"}</span>
-            <span>{t(`overlay.notice.${notice.code}.short`)}</span>
+            {kill ? <Skull className="ov-skull" /> : <span className="mono big">{ok ? "✓" : "!"}</span>}
+            <span>{short}</span>
             <button type="button" className="push ov-notice-btn" onClick={dismiss}>
               {t("overlay.notice.dismiss")}
             </button>
@@ -104,7 +147,10 @@ export function StatusOverlay() {
         }
         strip={
           <>
-            <span className="ov-stow ov-strip-item">{t(`overlay.notice.${notice.code}.short`)}</span>
+            <span className="ov-stow ov-strip-item">
+              {kill && <Skull className="ov-skull sm" />}
+              {short}
+            </span>
             {/* The strip has no footer, so the way to dismiss it lives here too. */}
             <button type="button" className="ov-strip-item ov-notice-btn" onClick={dismiss}>
               {t("overlay.notice.dismiss")}

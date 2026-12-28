@@ -19,6 +19,32 @@
 .ov-trk-head:hover { background: rgba(120, 160, 190, 0.1); }
 .ov-trk-more { padding: 2px 8px 8px; font-size: 12.5px; display: flex; flex-direction: column; gap: 3px; }
 .ov-struck { text-decoration: line-through; opacity: 0.6; }
+/* A pool's missions: title with its planets under it, the rank it asks as a
+   badge coloured up the ladder (green for newcomers, red near the top). */
+.ov-ms { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 3px 0; border-top: 1px solid rgba(120, 160, 190, 0.08); }
+.ov-ms-l { display: flex; flex-direction: column; min-width: 0; }
+.ov-ms-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
+.ov-ms-p { font-size: 11.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ov-ms-r { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.ov-ms-xp { font-size: 11px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ov-rk { flex: none; font-family: var(--disp); font-weight: 600; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; padding: 1px 7px; border: 1px solid rgba(120, 160, 190, 0.35); color: var(--muted); white-space: nowrap; }
+.ov-rk.r0 { color: var(--green, #2fbfa4); border-color: rgba(47, 191, 164, 0.5); }
+.ov-rk.r1, .ov-rk.r2 { color: var(--cyan, #3cc9f0); border-color: rgba(60, 201, 240, 0.45); }
+.ov-rk.r3, .ov-rk.r4 { color: var(--amber, #e0a526); border-color: rgba(224, 165, 38, 0.5); }
+.ov-rk.r5, .ov-rk.r6 { color: var(--red, #e0564b); border-color: rgba(224, 86, 75, 0.5); }
+.ov-ms-off { align-self: flex-start; margin-top: 4px; padding: 0; background: none; border: 0; color: var(--dim); font: inherit; font-size: 11.5px; cursor: pointer; }
+.ov-ms-off:hover { color: var(--muted); }
+/* Mission cooldowns (trackers.tsx, cooldowns.rs): a list above the pools,
+   and a line under a pool's mission that is on one. Muted while it runs,
+   yellow once it might be back (past its soonest time), green once it
+   surely is. */
+.ov-cds { display: flex; flex-direction: column; gap: 2px; padding: 5px 8px 6px; border: 1px solid rgba(224, 165, 38, 0.3); }
+.ov-cds-h { font-family: var(--disp); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.ov-cds-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 12.5px; }
+.ov-cds-row.ready .ov-trk-name { color: var(--text); }
+.ov-cd { flex: none; font-size: 11.5px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ov-cd.maybe { color: #f2d544; }
+.ov-cd.ready { color: var(--green, #2fbfa4); font-weight: 600; }
 .ov-bar { display: block; height: 4px; background: rgba(120, 160, 190, 0.2); }
 .ov-bar > span { display: block; height: 100%; background: var(--cyan, #3cc9f0); }
 .ov-chip.ov-ready { border-color: var(--cyan, #3cc9f0); color: var(--cyan, #3cc9f0); }

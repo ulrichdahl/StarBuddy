@@ -1,9 +1,13 @@
 import { useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { useTranslation } from "react-i18next";
+import { Skull } from "../Skull";
 import { kindLabel, shown, type LogEvent, type ScanResult, type SyncSummary } from "./types";
 
 /** What the backlog scan found, filtered, and the button that sends it. */
+/** Ships destroyed (combat.rs): red with a skull, apart from the rest. */
+const COMBAT: ReadonlySet<LogEvent["kind"]> = new Set(["kill", "killed", "fight"]);
+
 export function EventsTable({ result, paired }: { result: ScanResult; paired: boolean }) {
   const { t } = useTranslation();
   const [filter, setFilter] = useState<"all" | LogEvent["kind"]>("all");
@@ -107,9 +111,12 @@ export function EventsTable({ result, paired }: { result: ScanResult; paired: bo
           </thead>
           <tbody>
             {events.map((e, i) => (
-              <tr key={i}>
+              <tr key={i} className={COMBAT.has(e.kind) ? "ev-kill" : undefined}>
                 <td className="mono">{e.timestamp.replace("T", " ").slice(0, 19)}</td>
-                <td>{kindLabel(t, e.kind)}</td>
+                <td>
+                  {COMBAT.has(e.kind) && <Skull className="ev-skull" />}
+                  {kindLabel(t, e.kind)}
+                </td>
                 <td>
                   {e.detail}
                   {e.item_class && <span className="hint mono"> · {e.item_class}</span>}

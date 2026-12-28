@@ -1,0 +1,135 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>StarBuddy — Blueprint pools: missions, rank and planets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&amp;family=Exo+2:wght@400;500;600&amp;family=Share+Tech+Mono&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg0:#0a0c10;--bg1:#101820;
+  --glass:rgba(10,16,24,0.72);--glass2:rgba(10,16,24,0.82);
+  --line:rgba(120,160,190,0.35);--line2:rgba(120,160,190,0.18);
+  --steel:#7fa0b8;--steel2:rgba(127,160,184,0.55);
+  --cyan:#3CC9F0;--cyan2:#00B4E6;--amber:#E0A526;--red:#E0564B;
+  --green:#2fbfa4;
+  --text:#dbe6ee;--muted:#8fa3b3;--dim:#5f7384;
+  --disp:'Rajdhani','Electrolize','Bahnschrift','Arial Narrow',sans-serif;
+  --body:'Exo 2','Segoe UI',system-ui,-apple-system,sans-serif;
+  --mono:'Share Tech Mono','JetBrains Mono',ui-monospace,Consolas,monospace;
+  --cut:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg0);color:var(--text);font-family:var(--body);font-size:15px;line-height:1.5;
+  background-image:radial-gradient(1200px 600px at 50% -200px,rgba(0,180,230,0.08),transparent 70%)}
+.page{max-width:1180px;margin:0 auto;padding:44px 24px 90px}
+h1{font-family:var(--disp);font-weight:700;font-size:38px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 4px;line-height:1.1}
+h1 span{color:var(--cyan)}
+.lede{color:var(--muted);max-width:760px;margin:0 0 40px;font-size:15px}
+.kicker{font-family:var(--disp);text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:600;color:var(--cyan);margin-bottom:6px}
+section{margin:0 0 64px;padding-top:24px;border-top:1px solid var(--line2)}
+h2{font-family:var(--disp);font-weight:600;font-size:26px;letter-spacing:.04em;margin:0 0 6px;display:flex;align-items:center;gap:14px}
+h2 .idx{display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);color:var(--cyan);font-size:18px;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
+.why{color:var(--muted);margin:0 0 18px;max-width:820px}
+.notes{margin:16px 0 0;padding:0 0 0 18px;color:var(--muted);font-size:14px;max-width:900px}
+.notes li{margin:5px 0}
+.notes b{color:var(--text);font-weight:500}
+.eyebrow{font-family:var(--disp);text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:600;color:var(--muted);line-height:1.2}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.cap{font-size:10.5px;color:var(--dim);margin-top:8px;font-style:italic}
+.lnk{font-family:var(--mono);font-size:11px;color:var(--steel);text-decoration:none;border-bottom:1px dotted var(--steel2);cursor:pointer}
+
+/* ---------- the window (Launcher Glass, as in overlays.html) ---------- */
+.win{position:relative;width:420px;background:var(--glass);backdrop-filter:blur(14px) saturate(120%);-webkit-backdrop-filter:blur(14px) saturate(120%);
+  border:1px solid var(--line);clip-path:var(--cut);padding:14px 16px 16px 22px;--acc:var(--cyan)}
+.win::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--acc);box-shadow:0 0 14px var(--acc)}
+.win::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,var(--acc),transparent 60%);opacity:.7}
+.win-ok{--acc:var(--green)}
+.win-warn{--acc:var(--amber)}
+.win-bad{--acc:var(--red)}
+.win-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line2);margin-bottom:10px}
+.win-title{font-family:var(--disp);font-weight:600;font-size:20px;letter-spacing:.03em;margin:2px 0 0;line-height:1.15;color:#fff}
+.win-icos{display:flex;gap:5px;padding-top:2px;flex:none}
+.win-icos span{width:22px;height:22px;display:grid;place-items:center;border:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1}
+.boards{display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start}
+.board{width:420px}
+
+
+/* tracker content, as trackers.css */
+.ov-trk{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.ov-trk-head{display:grid;grid-template-columns:minmax(0,1fr) 70px 64px;align-items:center;gap:10px;font-size:13px;padding:5px 8px}
+.ov-trk-head>.mono:last-child{text-align:right;font-family:var(--mono)}
+.ov-trk-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ov-trk-row{border:1px solid rgba(120,160,190,.18);margin-top:4px}
+.ov-trk-row.done{opacity:.55}
+.ov-trk-more{padding:2px 8px 8px;font-size:12.5px;display:flex;flex-direction:column;gap:3px}
+.ov-struck{text-decoration:line-through;opacity:.6}
+.ov-bar{display:block;height:4px;background:rgba(120,160,190,.2)}.ov-bar>span{display:block;height:100%;background:var(--cyan)}
+.ov-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ov-chip{font-size:11px;padding:1px 8px;border:1px solid var(--line2);background:rgba(120,160,190,.1);color:var(--text);line-height:1.5}
+.ov-dim{color:var(--dim)}
+/* new */
+.ms{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:3px 0;border-top:1px solid rgba(120,160,190,.08)}
+.ms-l{display:flex;flex-direction:column;min-width:0}
+.ms-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text)}
+.ms-p{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.rk{flex:none;font-family:var(--disp);font-weight:600;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:1px 7px;border:1px solid var(--line);color:var(--muted)}
+.rk.r0{color:var(--green);border-color:rgba(47,191,164,.5)}
+.rk.r1,.rk.r2{color:var(--cyan);border-color:rgba(60,201,240,.45)}
+.rk.r3,.rk.r4{color:var(--amber);border-color:rgba(224,165,38,.5)}
+.rk.r5,.rk.r6{color:var(--red);border-color:rgba(224,86,75,.5)}
+.grp{margin-top:6px}
+.ms-off{margin-top:4px;color:var(--dim);font-size:11.5px;cursor:pointer}
+.pl-row{display:flex;gap:6px;margin:2px 0 4px}
+.pl{font-size:11px;padding:1px 9px;border:1px solid var(--line2);color:var(--muted);cursor:pointer}
+.pl.on{border-color:var(--cyan);color:var(--cyan);background:rgba(60,201,240,.1)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 30px}
+.fact{border:1px solid var(--line2);padding:12px 14px}
+.fact b{display:block;font-family:var(--disp);font-size:24px;color:#fff;font-weight:600}
+.fact span{color:var(--muted);font-size:13px}
+</style></head><body><div class="page">
+<div class="kicker">Design · blueprint pool window</div>
+<h1>Pool missions: <span>rank and planets</span></h1>
+<p class="lede">What the game files carry for the missions in a reward pool, and three ways to fit the extra lines into the tracker window. Sample pool and missions are real 5.0 data (Headhunters, Eliminate Specific, regions A/B).</p>
+
+<section><h2><span class="idx">?</span>What the data gives</h2>
+<p class="why"><b>Darkened missions</b> are written into the game files but flagged <span class="mono">notForRelease</span> or <span class="mono">workInProgress</span>: they are not on the mission board, so they cannot drop the pool. A whole pool row is dimmed when every blueprint in it is already yours.</p>
+<div class="facts">
+<div class="fact"><b>Per mission</b><span>Rank and place are set on each contract, not on the pool. 54 pools mix ranks, 19 mix planets.</span></div>
+<div class="fact"><b>89 % · 80 %</b><span>Of 462 live missions, 89 % have a minimum rank and 80 % name where they are offered. The rest (Wikelo, some Shubin, Hockrow…) show nothing.</span></div>
+<div class="fact"><b>Planets only</b><span>The game names a "locality": a planet with its moons and Lagrange points, or a Pyro region of planets. Moons are dropped; all four Stanton planets read as "Stanton".</span></div>
+</div>
+<ul class="notes">
+<li><b>Rank</b> is the contractor's own ladder name from the game (Applicant, Jr. Contractor… Elite Contractor; other factions use Under Review… Lethal Enforcer). A mission open to all ranks shows no badge.</li>
+<li>A title the game has several contracts for (one per rank or region) shows its <b>lowest</b> rank and <b>all</b> its planets.</li>
+<li>StarBuddy does not know your standing, so the badge says what is needed, not whether you have it.</li>
+</ul></section>
+
+<section><h2><span class="idx">0</span>Now</h2><div class="boards"><div class="board"><div class="win"><div class="win-head"><div><div class="eyebrow">Tracker</div><div class="win-title">Blueprint pools</div></div><div class="win-icos"><span>▭</span><span>◧</span><span>✕</span></div></div>
+<div class="ov-trk"><div class="ov-trk-row"><div class="ov-trk-head"><span class="ov-trk-name">▸ Foxwell · Ship Under Attack</span><span class="ov-bar"><span style="width:82%"></span></span><span class="mono">9/11</span></div></div>
+<div class="ov-trk-row"><div class="ov-trk-head"><span class="ov-trk-name">▾ Headhunters · Eliminate Specific (A/B)</span><span class="ov-bar"><span style="width:60%"></span></span><span class="mono">6/10</span></div><div class="ov-trk-more"><div class="ov-dim">Headhunters</div><div>Need someone taken out</div><div>Deep space hit</div><div>Need a CFP taken down</div><div class="ov-struck">Kill the king</div><div>Shot in the chaos</div><div class="ov-struck">Hit on XenoThreat at the Yard</div><div class="ov-struck">Head of the snake</div><div>XenoThreat Lieutenant needs some killing</div><div>Wanted: …</div><div>Green light on …</div><div class="ov-struck">Need a scalpel at Carver's</div><div class="ov-struck">Need a hit on the Riviera</div><div class="ov-chips"><span class="ov-chip">Scalpel Sniper Rifle</span><span class="ov-chip">Coda "Nighthawk" Pistol</span><span class="ov-chip">Morozov-SH Helmet</span><span class="ov-chip">Morozov-SH Arms</span></div></div></div>
+<div class="ov-trk"><div class="ov-trk-row done"><div class="ov-trk-head"><span class="ov-trk-name">▸ CFP · Destroy Items (A/B)</span><span class="ov-bar"><span style="width:100%"></span></span><span class="mono">12/12</span></div></div></div>
+<div class="cap">Today — titles only; unreleased missions struck through in between</div></div></div></section>
+
+<section><h2><span class="idx">A</span>Rank ladder <span style="font-size:14px;color:var(--green);letter-spacing:.1em">RECOMMENDED</span></h2>
+<p class="why">One line per mission, lowest rank first. Planets on a small second line, rank as a colour-coded badge (green open to newcomers, red near the top). Missions not in the game fold into one line at the bottom.</p>
+<div class="boards"><div class="board"><div class="win"><div class="win-head"><div><div class="eyebrow">Tracker</div><div class="win-title">Blueprint pools</div></div><div class="win-icos"><span>▭</span><span>◧</span><span>✕</span></div></div>
+<div class="ov-trk"><div class="ov-trk-row"><div class="ov-trk-head"><span class="ov-trk-name">▸ Foxwell · Ship Under Attack</span><span class="ov-bar"><span style="width:82%"></span></span><span class="mono">9/11</span></div></div>
+<div class="ov-trk-row"><div class="ov-trk-head"><span class="ov-trk-name">▾ Headhunters · Eliminate Specific (A/B)</span><span class="ov-bar"><span style="width:60%"></span></span><span class="mono">6/10</span></div><div class="ov-trk-more"><div class="ov-dim">Headhunters · lowest rank first</div><div class="ms"><div class="ms-l"><span class="ms-t">Need someone taken out</span><span class="ms-p">◉ Bloom · Monox · Pyro I</span></div><span class="rk r0" title="Applicant">Applicant</span></div><div class="ms"><div class="ms-l"><span class="ms-t">Deep space hit</span><span class="ms-p">◉ Bloom · Monox · Pyro I</span></div><span class="rk r0" title="Applicant">Applicant</span></div><div class="ms"><div class="ms-l"><span class="ms-t">Need a CFP taken down</span><span class="ms-p">◉ Bloom · Monox · Pyro I</span></div><span class="rk r1" title="Jr. Contractor">Jr. Contractor</span></div><div class="ms"><div class="ms-l"><span class="ms-t">Shot in the chaos</span><span class="ms-p">◉ Bloom</span></div><span class="rk r1" title="Jr. Contractor">Jr. Contractor</span></div><div class="ms"><div class="ms-l"><span class="ms-t">XenoThreat Lieutenant needs some killing</span><span class="ms-p">◉ Bloom</span></div><span class="rk r3" title="Sr. Contractor">Sr. Contractor</span></div><div class="ms"><div class="ms-l"><span class="ms-t">Wanted: …</span><span class="ms-p">◉ Bloom</span></div><span class="rk r4" title="Veteran Contractor">Veteran Contractor</span></div><div class="ms"><div class="ms-l"><span class="ms-t">Green light on …</span><span class="ms-p">◉ Monox · Pyro I</span></div><span class="rk r5" title="Head Contractor">Head Contractor</span></div><div class="ms-off">+5 not in the game yet ▸</div><div class="ov-chips"><span class="ov-chip">Scalpel Sniper Rifle</span><span class="ov-chip">Coda "Nighthawk" Pistol</span><span class="ov-chip">Morozov-SH Helmet</span><span class="ov-chip">Morozov-SH Arms</span></div></div></div>
+<div class="ov-trk"><div class="ov-trk-row done"><div class="ov-trk-head"><span class="ov-trk-name">▸ CFP · Destroy Items (A/B)</span><span class="ov-bar"><span style="width:100%"></span></span><span class="mono">12/12</span></div></div></div>
+<div class="cap">A — two lines per mission; the window grows ~40 % taller when open</div></div></div></section>
+
+<section><h2><span class="idx">B</span>Grouped by rank</h2>
+<p class="why">A rank header, then its missions with planets on the same line. Compact, and reads as "what opens next as my rank grows".</p>
+<div class="boards"><div class="board"><div class="win"><div class="win-head"><div><div class="eyebrow">Tracker</div><div class="win-title">Blueprint pools</div></div><div class="win-icos"><span>▭</span><span>◧</span><span>✕</span></div></div>
+<div class="ov-trk"><div class="ov-trk-row"><div class="ov-trk-head"><span class="ov-trk-name">▸ Foxwell · Ship Under Attack</span><span class="ov-bar"><span style="width:82%"></span></span><span class="mono">9/11</span></div></div>
+<div class="ov-trk-row"><div class="ov-trk-head"><span class="ov-trk-name">▾ Headhunters · Eliminate Specific (A/B)</span><span class="ov-bar"><span style="width:60%"></span></span><span class="mono">6/10</span></div><div class="ov-trk-more"><div class="ov-dim">Headhunters</div><div class="grp"><span class="rk r0">Applicant</span></div><div class="ms"><span class="ms-t">Need someone taken out</span><span class="ms-p">Bloom · Monox · Pyro I</span></div><div class="ms"><span class="ms-t">Deep space hit</span><span class="ms-p">Bloom · Monox · Pyro I</span></div><div class="grp"><span class="rk r1">Jr. Contractor</span></div><div class="ms"><span class="ms-t">Need a CFP taken down</span><span class="ms-p">Bloom · Monox · Pyro I</span></div><div class="ms"><span class="ms-t">Shot in the chaos</span><span class="ms-p">Bloom</span></div><div class="grp"><span class="rk r3">Sr. Contractor</span></div><div class="ms"><span class="ms-t">XenoThreat Lieutenant needs some killing</span><span class="ms-p">Bloom</span></div><div class="grp"><span class="rk r4">Veteran Contractor</span></div><div class="ms"><span class="ms-t">Wanted: …</span><span class="ms-p">Bloom</span></div><div class="grp"><span class="rk r5">Head Contractor</span></div><div class="ms"><span class="ms-t">Green light on …</span><span class="ms-p">Monox · Pyro I</span></div><div class="ms-off">+5 not in the game yet ▸</div><div class="ov-chips"><span class="ov-chip">Scalpel Sniper Rifle</span><span class="ov-chip">Coda "Nighthawk" Pistol</span><span class="ov-chip">Morozov-SH Helmet</span><span class="ov-chip">Morozov-SH Arms</span></div></div></div>
+<div class="ov-trk"><div class="ov-trk-row done"><div class="ov-trk-head"><span class="ov-trk-name">▸ CFP · Destroy Items (A/B)</span><span class="ov-bar"><span style="width:100%"></span></span><span class="mono">12/12</span></div></div></div>
+<div class="cap">B — one line per mission, one header per rank</div></div></div></section>
+
+<section><h2><span class="idx">C</span>Filter by planet</h2>
+<p class="why">Planet chips on top; pick where you are and see only what is offered there, with its rank. Best in game, but hides the rest until you switch.</p>
+<div class="boards"><div class="board"><div class="win"><div class="win-head"><div><div class="eyebrow">Tracker</div><div class="win-title">Blueprint pools</div></div><div class="win-icos"><span>▭</span><span>◧</span><span>✕</span></div></div>
+<div class="ov-trk"><div class="ov-trk-row"><div class="ov-trk-head"><span class="ov-trk-name">▸ Foxwell · Ship Under Attack</span><span class="ov-bar"><span style="width:82%"></span></span><span class="mono">9/11</span></div></div>
+<div class="ov-trk-row"><div class="ov-trk-head"><span class="ov-trk-name">▾ Headhunters · Eliminate Specific (A/B)</span><span class="ov-bar"><span style="width:60%"></span></span><span class="mono">6/10</span></div><div class="ov-trk-more"><div class="ov-dim">Headhunters · where</div><div class="pl-row"><span class="pl on">Bloom</span><span class="pl">Monox</span><span class="pl">Pyro I</span></div><div class="ms"><span class="ms-t">Need someone taken out</span><span class="rk r0">Applicant</span></div><div class="ms"><span class="ms-t">Deep space hit</span><span class="rk r0">Applicant</span></div><div class="ms"><span class="ms-t">Need a CFP taken down</span><span class="rk r1">Jr. Contractor</span></div><div class="ms"><span class="ms-t">Shot in the chaos</span><span class="rk r1">Jr. Contractor</span></div><div class="ms"><span class="ms-t">XenoThreat Lieutenant needs some killing</span><span class="rk r3">Sr. Contractor</span></div><div class="ms"><span class="ms-t">Wanted: …</span><span class="rk r4">Veteran Contractor</span></div><div class="ms-off">+5 not in the game yet ▸</div><div class="ov-chips"><span class="ov-chip">Scalpel Sniper Rifle</span><span class="ov-chip">Coda "Nighthawk" Pistol</span><span class="ov-chip">Morozov-SH Helmet</span><span class="ov-chip">Morozov-SH Arms</span></div></div></div>
+<div class="ov-trk"><div class="ov-trk-row done"><div class="ov-trk-head"><span class="ov-trk-name">▸ CFP · Destroy Items (A/B)</span><span class="ov-bar"><span style="width:100%"></span></span><span class="mono">12/12</span></div></div></div>
+<div class="cap">C — Bloom picked: six missions offered there</div></div></div></section>
+</div></body></html>

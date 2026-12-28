@@ -51,7 +51,9 @@
     "syncedThisSession": " ({{count}} synced this session)",
     "notWatching": "Not watching. Start the watcher while playing to sync events as they happen.",
     "start": "Start watching",
-    "stop": "Stop watching"
+    "stop": "Stop watching",
+    "othersFights": "Also show other players' fights nearby",
+    "othersFightsHint": "Your own kills always show. With this on, ships other players destroy near you are listed here and shown in the status window when it is open. They stay on your PC."
   },
   "events": {
     "logFiles_one": "{{count}} log file",
@@ -97,7 +99,10 @@
     "syncPoints_one": ". {{count}} point scored for the org",
     "syncPoints_other": ". {{count}} points scored for the org",
     "showLines_one": "Show the {{count}} event",
-    "showLines_other": "Show the {{count}} events"
+    "showLines_other": "Show the {{count}} events",
+    "kindKill": "Kill",
+    "kindKilled": "Shot down",
+    "kindFight": "Fight nearby"
   },
   "update": {
     "available": "StarBuddy v{{latest}} is available (you have v{{current}}).",
@@ -423,7 +428,21 @@
         "allDone": "Every tracked pool is complete.",
         "none": "No pools tracked. Track one under Blueprints.",
         "unnamed": "Unnamed mission",
-        "event": "{{event}}: {{points}} points tier"
+        "event": "{{event}}: {{points}} points tier",
+        "notLive_one": "+{{count}} not in the game yet",
+        "notLive_other": "+{{count}} not in the game yet",
+        "notLiveHint": "Written into the game files but not on the mission board yet, so they cannot drop this pool.",
+        "rankHint": "The lowest reputation rank with this contractor the mission is offered at",
+        "xp": "+{{n}} XP",
+        "guildXp": "+{{n}} guild",
+        "xpHint": "Reputation for finishing it: XP with the contractor, and with their guild. aUEC is worked out by the game when the mission is offered, so it is not shown"
+      },
+      "cooldowns": {
+        "title": "Cooldowns",
+        "left": "back in {{time}}",
+        "maybe": "might be ready · surely in {{time}}",
+        "ready": "Ready again",
+        "hint": "The game holds a finished mission back for a while. It can be on the board again from {{from}}, and surely is by {{to}}."
       },
       "gathering": {
         "title": "Gathering",
@@ -450,6 +469,13 @@
         "travel": "Travel"
       }
     },
+    "helmet": {
+      "eyebrow": "Alert",
+      "title": "No helmet",
+      "alert": "HELMET!",
+      "eva": "You are out in EVA without a helmet",
+      "air": "The air here cannot be breathed — put your helmet on"
+    },
     "notice": {
       "eyebrow": "StarBuddy",
       "dismiss": "Got it",
@@ -460,6 +486,86 @@
       "patchedNoIni": {
         "title": "Star Citizen {{environment}} is patched",
         "short": "Language file not updated"
+      },
+      "kill": {
+        "title": "You destroyed {{who}}’s ship",
+        "short": "{{ship}}"
+      },
+      "disabled": {
+        "title": "You disabled {{who}}’s ship",
+        "short": "{{ship}}"
+      },
+      "killPlayer": {
+        "title": "You destroyed a player’s ship",
+        "short": "{{ship}}"
+      },
+      "disabledPlayer": {
+        "title": "You disabled a player’s ship",
+        "short": "{{ship}}"
+      },
+      "killNpc": {
+        "title": "You destroyed an NPC",
+        "short": "{{ship}}"
+      },
+      "disabledNpc": {
+        "title": "You disabled an NPC",
+        "short": "{{ship}}"
+      },
+      "killed": {
+        "title": "{{who}} destroyed your ship",
+        "short": "Your {{ship}}"
+      },
+      "killedDisabled": {
+        "title": "{{who}} disabled your ship",
+        "short": "Your {{ship}}"
+      },
+      "killedNpc": {
+        "title": "Your ship was destroyed",
+        "short": "Your {{ship}}, by an NPC"
+      },
+      "killedNpcDisabled": {
+        "title": "Your ship was disabled",
+        "short": "Your {{ship}}, by an NPC"
+      },
+      "seen": {
+        "title": "{{who}} destroyed {{owner}}’s ship",
+        "short": "{{ship}}"
+      },
+      "seenDisabled": {
+        "title": "{{who}} disabled {{owner}}’s ship",
+        "short": "{{ship}}"
+      },
+      "seenPlayer": {
+        "title": "{{who}} destroyed a player’s ship",
+        "short": "{{ship}}"
+      },
+      "seenPlayerDisabled": {
+        "title": "{{who}} disabled a player’s ship",
+        "short": "{{ship}}"
+      },
+      "seenNpc": {
+        "title": "{{who}} destroyed an NPC",
+        "short": "{{ship}}"
+      },
+      "seenNpcDisabled": {
+        "title": "{{who}} disabled an NPC",
+        "short": "{{ship}}"
+      },
+      "seenByNpc": {
+        "title": "{{owner}}’s ship was destroyed",
+        "short": "{{ship}}, by an NPC"
+      },
+      "seenByNpcDisabled": {
+        "title": "{{owner}}’s ship was disabled",
+        "short": "{{ship}}, by an NPC"
+      },
+      "seenPlayerByNpc": {
+        "title": "A player’s ship was destroyed",
+        "short": "{{ship}}, by an NPC"
+      },
+      "seenPlayerByNpcDisabled": {
+        "title": "A player’s ship was disabled",
+        "short": "{{ship}}, by an NPC"
       }
     },
     "hotkeyInDesktop": "Set in desktop settings"
@@ -544,7 +650,8 @@
       "pools": "Blueprint pools",
       "gathering": "Gathering",
       "orders": "Refinery orders",
-      "points": "Your points"
+      "points": "Your points",
+      "beacon": "Location"
     },
     "overlaysAll": "Hide / show all",
     "short": {
@@ -715,7 +822,7 @@
       "overlay-gathering": "Gathering window",
       "overlay-orders": "Refinery orders window",
       "overlay-points": "Points window",
-      "overlay-beacon": "Location window (experimental)",
+      "overlay-beacon": "Location window",
       "beacon": "Set location beacon"
     },
     "hkSub": {
@@ -736,7 +843,6 @@
       "beacon": "Where you are now"
     },
     "change": "Change",
-    "locationWindow": "Open location window (experimental)",
     "groupWindows": "Windows",
     "groupCapture": "Screen capture",
     "captureNeedsReading": "These read the game's window: turn screen reading on first.",

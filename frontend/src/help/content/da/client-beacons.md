@@ -1,12 +1,12 @@
 # Beacons i klienten
 
-**Eksperimentelt.** Klienten kan læse, hvor du er i spillet, og føre dig tilbage til et sted, du har markeret, som en GPS i bilen. Et markeret sted er en *beacon*.
+Klienten kan læse, hvor du er i spillet, og føre dig tilbage til et sted, du har markeret, som en GPS i bilen. Et markeret sted er en *beacon*.
 
 ## Før du går i gang
 
 1. Åbn konsollen i spillet med `` ` `` og skriv `r_DisplayInfo 2`, eller lad klienten tilføje det til `user.cfg` (se *Spilindstillinger* nedenfor). Debugteksten i hjørnet skal vise linjen `CamDir`, der siger, hvilken vej du vender, og `Zone`-linjerne med din position.
 2. Slå skærmaflæsning til i klienten (`F10`). Se [Skærmaflæsning](client-screen-reading).
-3. Åbn navigationsvinduet: `Åbn navigationsvindue (eksperimentelt)` under **Vinduer over spillet** på Hjem, eller giv `Navigationsvindue (eksperimentelt)` en tast i `Indstillinger` › `Genvejstaster`.
+3. Åbn navigationsvinduet: sæt hak i `Navigation` under **Vinduer over spillet** på Hjem, eller giv `Navigationsvindue` en tast i `Indstillinger` › `Genvejstaster`.
 
 Vinduet siger, hvad der mangler, når det ikke kan læse en position, for eksempel når r_DisplayInfo er slået fra.
 

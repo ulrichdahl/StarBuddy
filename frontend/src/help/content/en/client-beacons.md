@@ -1,12 +1,12 @@
 # Location beacons
 
-**Experimental.** The client can read where you are in the game and steer you back to a place you marked, like a car GPS. A marked place is a *beacon*.
+The client can read where you are in the game and steer you back to a place you marked, like a car GPS. A marked place is a *beacon*.
 
 ## Before you start
 
 1. In the game, open the console with `` ` `` and type `r_DisplayInfo 2`, or let the client add it to `user.cfg` (see *Game settings* below). The debug text in the corner must show the `CamDir` line, which says which way you face, and the `Zone` lines with your position.
 2. In the client, switch screen reading on (`F10`). See [Screen reading](client-screen-reading).
-3. Open the location window: `Open location window (experimental)` under **Windows over the game** on Home, or give `Location window (experimental)` a key in `Settings` › `Hotkeys`.
+3. Open the location window: tick `Location` under **Windows over the game** on Home, or give `Location window` a key in `Settings` › `Hotkeys`.
 
 The window says what is missing when it cannot read a position, for example when r_DisplayInfo is off.
 

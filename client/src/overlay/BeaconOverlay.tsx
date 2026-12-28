@@ -4,8 +4,8 @@ import { listen } from "@tauri-apps/api/event";
 import { OverlayWindow } from "./OverlayWindow";
 import "./beacon.css";
 
-// EXPERIMENT: steer to a beacon, like a car's satnav, from the position the
-// game prints with r_DisplayInfo. English only until it is decided whether it stays.
+// Steer to a beacon, like a car's satnav, from the position the game prints
+// with r_DisplayInfo. The window's own text is English only so far.
 
 /** A beacon as the Rust side tracks it. */
 interface Beacon {
@@ -717,7 +717,7 @@ export function BeaconOverlay() {
       name="beacon"
       displayName="Beacon"
       accent={anyDown ? "ov-accent-down" : nav ? (shardNote ? "ov-accent-notice" : "ov-accent-ok") : "ov-accent-none"}
-      eyebrow="Beacon · experimental"
+      eyebrow="Beacon"
       title={beacon?.name ?? "No beacon"}
       firstBox={
         nav?.rel ? (

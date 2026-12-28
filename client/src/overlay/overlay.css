@@ -102,6 +102,16 @@ html.debug-bounds::after {
    larger box with a glow that breathes, on top of the pulsing accent bar. */
 .ov-box.ov-callout { padding: 14px 16px; font-size: 15px; font-weight: 600; color: #fff; animation: ov-glow 1.6s ease-in-out infinite; }
 .ov-box.ov-callout .big { font-size: 30px; }
+/* The helmet alarm (StatusOverlay, helmet.rs): the biggest thing the
+   window can show, blinking, so it is seen in the corner of an eye. */
+.ov-box.ov-callout.ov-helmet { flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 18px 16px; background: rgba(224, 86, 75, 0.25); }
+.ov-helmet-big { font-family: var(--disp); font-size: 56px; line-height: 1; font-weight: 800; letter-spacing: 0.08em; color: var(--red); animation: ov-helmet-blink 0.8s steps(2, jump-none) infinite; }
+.ov-helmet-strip { color: var(--red); font-weight: 800; letter-spacing: 0.06em; }
+@keyframes ov-helmet-blink { 50% { color: #fff; } }
+@media (prefers-reduced-motion: reduce) { .ov-helmet-big { animation: none; } }
+/* A kill notice's skull (StatusOverlay), in the red accent. */
+.ov-skull { flex: none; width: 30px; height: 30px; color: var(--acc); filter: drop-shadow(0 0 6px var(--acc)); }
+.ov-skull.sm { width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; filter: none; }
 @keyframes ov-glow {
   0%, 100% { box-shadow: 0 0 0 1px var(--acc), 0 0 18px 2px var(--acc); }
   50% { box-shadow: 0 0 0 1px var(--acc), 0 0 4px 0 var(--acc); }

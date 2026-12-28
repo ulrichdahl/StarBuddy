@@ -21,15 +21,15 @@ export interface ScanProgress {
 
 export interface LogEvent {
   /** The last four are travel, sent for the org ranking and not listed. */
-  kind: "blueprint" | "refinery_completed" | "mission_completed" | "quantum_arrived" | "vehicle_released" | "location" | "jurisdiction";
+  kind: "blueprint" | "refinery_completed" | "mission_completed" | "quantum_arrived" | "vehicle_released" | "location" | "jurisdiction" | "kill" | "killed" | "fight";
   timestamp: string;
   detail: string;
   item_class: string | null;
   file: string;
 }
 
-/** The kinds the client lists; the rest are only sent. */
-export const SHOWN_KINDS: ReadonlySet<LogEvent["kind"]> = new Set(["blueprint", "refinery_completed", "mission_completed"]);
+/** The kinds the client lists; the rest are only sent. Kills are only listed, never sent (combat.rs). */
+export const SHOWN_KINDS: ReadonlySet<LogEvent["kind"]> = new Set(["blueprint", "refinery_completed", "mission_completed", "kill", "killed", "fight"]);
 export const shown = (e: LogEvent) => SHOWN_KINDS.has(e.kind);
 
 export interface ScanResult {
@@ -136,4 +136,14 @@ export interface KdeRuleInfo {
 }
 
 export const kindLabel = (t: TFunction, kind: LogEvent["kind"]) =>
-  kind === "blueprint" ? t("events.kindBlueprint") : kind === "mission_completed" ? t("events.kindMission") : t("events.kindRefineryDone");
+  kind === "blueprint"
+    ? t("events.kindBlueprint")
+    : kind === "mission_completed"
+      ? t("events.kindMission")
+      : kind === "kill"
+        ? t("events.kindKill")
+        : kind === "killed"
+          ? t("events.kindKilled")
+          : kind === "fight"
+            ? t("events.kindFight")
+            : t("events.kindRefineryDone");

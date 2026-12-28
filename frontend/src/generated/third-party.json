@@ -146,13 +146,13 @@
   },
   {
    "name": "@fontsource/inter",
-   "version": "6.0.0",
+   "version": "6.0.1",
    "license": "OFL-1.1",
    "url": "https://www.npmjs.com/package/@fontsource/inter"
   },
   {
    "name": "@fontsource/jetbrains-mono",
-   "version": "6.0.0",
+   "version": "6.0.1",
    "license": "OFL-1.1",
    "url": "https://www.npmjs.com/package/@fontsource/jetbrains-mono"
   },
@@ -242,13 +242,13 @@
   },
   {
    "name": "@tanstack/query-core",
-   "version": "5.108.10",
+   "version": "5.109.0",
    "license": "MIT",
    "url": "https://www.npmjs.com/package/@tanstack/query-core"
   },
   {
    "name": "@tanstack/react-query",
-   "version": "5.108.10",
+   "version": "5.109.0",
    "license": "MIT",
    "url": "https://www.npmjs.com/package/@tanstack/react-query"
   },

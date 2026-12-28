@@ -645,6 +645,9 @@ body {
 .sb-card-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .sb-card-head .sb-seg { margin-left: auto; }
 .sb-row-done td { color: var(--dim); }
+/* A ship destroyed in the events list (EventsTable): red, with a skull. */
+.ev-kill td { color: var(--red); }
+.ev-skull { width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; }
 .sb-still { color: var(--amber2); }
 .sb-row-done .sb-still { color: var(--green); }
 .sb-below { color: var(--amber); margin-left: 2px; }

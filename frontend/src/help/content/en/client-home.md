@@ -18,7 +18,7 @@ Home is what the client opens on. It shows at a glance whether everything is run
 ## Below the boxes
 
 - **Tracker:** one of the windows over the game, shown here. Its label is a picker: `Refinery orders`, `Blueprint pools`, `Gathering` or `Your points`. The client remembers your choice, and starts on refinery orders. `Open window` shows that window over the game.
-- **Recent from Game.log:** what the game logged this session: blueprints, missions, refinery jobs and travel.
+- **Recent from Game.log:** what the game logged this session: blueprints, missions, refinery jobs and travel, plus kills. A kill is a ship you destroyed, or your ship destroyed by someone else. Kills show in red with a skull. They stay on your PC and are never sent to the server.
 - **Windows over the game:** every overlay window. Tick one to open it over the game, untick it to close it. See [Windows over the game](client-overlays).
 
 ## The menu

@@ -1,0 +1,1806 @@
+{
+ "patch": "5.0",
+ "source": "contractgenerator defaultAvailability, minutes from completion",
+ "missions": [
+  {
+   "title": "Salvager Needed (Small Special Order of RMC / Components)",
+   "min": 2879.0,
+   "max": 2881.0
+  },
+  {
+   "title": "Orange Level Contract: Protect Our Client’s Interests",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Find Headhunter Crewmember and Help Finish the Job",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Salvager Needed (Small Supply of RMC / Components)",
+   "min": 2879.0,
+   "max": 2881.0
+  },
+  {
+   "title": "Blow Up Citizens for Prosperity Fuel Reserves",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Orange Level Contract: Ship Protection Needed",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Yellow Level Contract: Stand Up to Aggressors",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Get Supplies from Headhunters Remote Outpost",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Take Out Citizens for Prosperity Fuel Supply",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Cargo Hauling Opportunity with Ling Hauling",
+   "min": 15.0,
+   "max": 15.0
+  },
+  {
+   "title": "Inter-Outpost Delivery at … - Multiple Boxes",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Jorrit Dossier: Updated Energy Anomaly Data",
+   "min": 5.0,
+   "max": 15.0
+  },
+  {
+   "title": "Small Purchase Order: Hand Mined Materials",
+   "min": 59.0,
+   "max": 61.0
+  },
+  {
+   "title": "Assistance Needed Against XenoThreat Raid",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Lrg. Purchase Order: Hand Mined Materials",
+   "min": 59.0,
+   "max": 61.0
+  },
+  {
+   "title": "Med. Purchase Order: Hand Mined Materials",
+   "min": 119.0,
+   "max": 121.0
+  },
+  {
+   "title": "Personnel and Data Captured by XenoThreat",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Find XenoThreat Captives and Stolen Data",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "High-Risk Bounty: … at QV Breaker Station",
+   "min": 25.0,
+   "max": 35.0
+  },
+  {
+   "title": "Jorrit Dossier: Updated Power Usage Data",
+   "min": 5.0,
+   "max": 15.0
+  },
+  {
+   "title": "Journeyman Tracker License Certification",
+   "min": 15.0,
+   "max": 15.0
+  },
+  {
+   "title": "Orange Level Contract: … Needs Assistance",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "XenoThreat Lieutenant needs some killing",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Yellow Level Contract: Ship Under Attack",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Campaign to reclaim XenoThreat outposts",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Eradicate All Traces of Headhunter Data",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Find Headhunter Captive and Stolen Data",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Find XenoThreat Captive and Stolen Data",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Red Level Contract: Support VIP Clients",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Small Purchase Order: Vehicle Mined Ore",
+   "min": 119.0,
+   "max": 121.0
+  },
+  {
+   "title": "Tracker Beginner's Permit Certification",
+   "min": 15.0,
+   "max": 15.0
+  },
+  {
+   "title": "Verified Bounty: … at QV Breaker Station",
+   "min": 25.0,
+   "max": 35.0
+  },
+  {
+   "title": "XL Purchase Order: Hand Mined Materials",
+   "min": 119.0,
+   "max": 121.0
+  },
+  {
+   "title": "Advanced Tracker License Certification",
+   "min": 15.0,
+   "max": 15.0
+  },
+  {
+   "title": "Lrg. Purchase Order: Vehicle Mined Ore",
+   "min": 119.0,
+   "max": 121.0
+  },
+  {
+   "title": "Med. Purchase Order: Vehicle Mined Ore",
+   "min": 119.0,
+   "max": 121.0
+  },
+  {
+   "title": "Return the Favor at XenoThreat Outpost",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Teach Citizens for Prosperity A Lesson",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Wipe Citizens for Prosperity Data Farm",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Clear Citizens for Prosperity Servers",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Jorrit Dossier: Updated Security Data",
+   "min": 5.0,
+   "max": 15.0
+  },
+  {
+   "title": "Red Level Contract: Ship Under Attack",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Reduce Outlaw's Operational Readiness",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Salvager Needed (Small Supply of RMC)",
+   "min": 29.0,
+   "max": 31.0
+  },
+  {
+   "title": "Tracker Training Permit Certification",
+   "min": 15.0,
+   "max": 15.0
+  },
+  {
+   "title": "Adagio Holdings in Need of Salvagers",
+   "min": 29.0,
+   "max": 2881.0
+  },
+  {
+   "title": "Defenders needed against Headhunters",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Experienced Protection Detail Needed",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Jorrit Dossier: Updated Seismic Data",
+   "min": 5.0,
+   "max": 15.0
+  },
+  {
+   "title": "Master Tracker License Certification",
+   "min": 15.0,
+   "max": 15.0
+  },
+  {
+   "title": "Protection Detail Needed. High Risk.",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Reclaiming Clusters from Headhunters",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Salvager Needed (Med. Supply of RMC)",
+   "min": 29.0,
+   "max": 31.0
+  },
+  {
+   "title": "Stuck Ling Shipment Pending Delivery",
+   "min": 15.0,
+   "max": 15.0
+  },
+  {
+   "title": "Convince Upstarts to Abandon Sector",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Investigate Missing Pilot and Cargo",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Reclaiming Outposts from XenoThreat",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Target takedown for a fast track in",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "URGENT: Boarding Action In Progress",
+   "min": 0.0,
+   "max": 120.0
+  },
+  {
+   "title": "Danger: Contraband Weapons Inbound",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Need multiple CFP outposts retaken",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Protect … from XenoThreat Incursion",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Protecting outpost from XenoThreat",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Red Level Contract: Save Ships at …",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Retaking Outposts from Headhunters",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Search a XenoThreat Remote Outpost",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Should'a left it to a professional",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Take Headhunter Stronghold Offline",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Convoy Needs Emergency Assistance",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Cut Citizens For Prosperity Power",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Limit Outlaw Operational Capacity",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Patrol Extremely Dangerous Sector",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Patrol to Prevent Possible Attack",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Seeking Experienced Combat Pilots",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Blow Up XenoThreat Fuel Reserves",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Cargo Shipment Must Be Completed",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Crucial Supplies Need Retrieving",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Delivery of Abandoned Ling Cargo",
+   "min": 15.0,
+   "max": 15.0
+  },
+  {
+   "title": "Destroy XenoThreat Fuel Reserves",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Destroy XenoThreat Logistic Data",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Finish Interrupted Ling Delivery",
+   "min": 15.0,
+   "max": 15.0
+  },
+  {
+   "title": "Get Supplies from Remote Outpost",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Ling Family … Cargo Haul - … Scale",
+   "min": 15.0,
+   "max": 15.0
+  },
+  {
+   "title": "Stop Rivals from Launching Heist",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Taking back from the Headhunters",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Taking down a XenoThreat Hideout",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Taking out some XenoThreat trash",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Complete Stranded Ling Shipment",
+   "min": 15.0,
+   "max": 15.0
+  },
+  {
+   "title": "Destroy XenoThreat Data Servers",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Investigate Headhunters Outpost",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "New Opportunity - Ambush Strike",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Protect … from XenoThreat Attack",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Regain Supplies from XenoThreat",
+   "min": 20.0,
+   "max": 40.0
+  },
+  {
+   "title": "Rescue Incomplete Ling Delivery",
+   "min": 15.0,
+   "max": 15.0
+  },
+  {
+   "title": "Search Outpost for Our Supplies",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Ship Needs Emergency Assistance",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Shutdown Xenothreat Comm Towers",
+   "min": 10.0,
+   "max": 30.0
+  },
+  {
+   "title": "Sweep and clear some CFP haunts",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Convoy Caught in Brutal Attack",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Convoy Under XenoThreat Attack",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Destroy Headhunter Stolen Data",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Disable Headhunter Comm Towers",
+   "min": 10.0,
+   "max": 30.0
+  },
+  {
+   "title": "Gather Supplies Across Outpost",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Orange Lvl. Contract: Protect …",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Patrol Dangerous Outlaw Sector",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Shuffle Supplies Across System",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Yellow Level Contract: Defend …",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Yellow Lvl. Contract: Protect …",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Combat Gauntlet - Scenario #1",
+   "min": 0.0,
+   "max": 10.0
+  },
+  {
+   "title": "Combat Gauntlet - Scenario #2",
+   "min": 0.0,
+   "max": 10.0
+  },
+  {
+   "title": "Combat Gauntlet - Scenario #3",
+   "min": 0.0,
+   "max": 10.0
+  },
+  {
+   "title": "Combat Gauntlet - Scenario #4",
+   "min": 0.0,
+   "max": 10.0
+  },
+  {
+   "title": "Combat Gauntlet - Scenario #5",
+   "min": 0.0,
+   "max": 10.0
+  },
+  {
+   "title": "Combat Gauntlet - Scenario #6",
+   "min": 0.0,
+   "max": 10.0
+  },
+  {
+   "title": "Combat Gauntlet - Scenario #7",
+   "min": 0.0,
+   "max": 10.0
+  },
+  {
+   "title": "Combat Gauntlet - Scenario #8",
+   "min": 0.0,
+   "max": 10.0
+  },
+  {
+   "title": "Disable Outlaw Stronghold at …",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Headhunter Pilot Needs a Hand",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Help defend … from Headhunters",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Hit on XenoThreat at the Yard",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Orange Lvl. Contract: Defend …",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Patrol Dangerous Travel Lanes",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Patrol Outlaw Hunting Grounds",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Patrol Vanduul Hunting Ground",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Protect … from XenoThreat Raid",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Tracker License Certification",
+   "min": 15.0,
+   "max": 15.0
+  },
+  {
+   "title": "Yellow Lvl. Contract: Defend …",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Headhunter Ship Needs Backup",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Locate Missing Family Member",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Looking for a little revenge",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Pilot Seeking Combat Support",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Recovering Valuable Supplies",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Search Cave for Our Supplies",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Wipe Headhunter Data Servers",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Destroy Outlaw Data Servers",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Distribute Supplies Across …",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Executive Protection Detail",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Headhunter Pilot in Trouble",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Red Lvl. Contract: Protect …",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "VIP Client Needs Protection",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Wipe Out XenoThreat Servers",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Block XenoThreat Expansion",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Critical Intelligence Lost",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Extensive Repairs Needed: …",
+   "min": 20.0,
+   "max": 40.0
+  },
+  {
+   "title": "Find … and Missing Supplies",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Inter-Outpost Delivery at …",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Jorrit Dossier: Lab Sample",
+   "min": 5.0,
+   "max": 15.0
+  },
+  {
+   "title": "Ling Mining Goods Delivery",
+   "min": 15.0,
+   "max": 15.0
+  },
+  {
+   "title": "Locate Missing Contractors",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Low Risk Protection Detail",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Multiple Drop-Off Delivery",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Need a scalpel at Carver's",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Rally to Help Clips Convoy",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Reclaim Headhunter Outpost",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Reclaim XenoThreat Outpost",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Red Lvl. Contract: Defend …",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Respond to Distress Beacon",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Special Recovery Operation",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Stop Gang From Destroying …",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "All Things Come To An End",
+   "min": 13.0,
+   "max": 17.0
+  },
+  {
+   "title": "Back up needed at outpost",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Find Missing Cargo Hauler",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Halt XenoThreat Expansion",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Help Headhunters Prospect",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Hit on XenoThreat command",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Ling Multi-Point Delivery",
+   "min": 15.0,
+   "max": 15.0
+  },
+  {
+   "title": "Moderate Repairs Needed: …",
+   "min": 20.0,
+   "max": 40.0
+  },
+  {
+   "title": "Multiple Pick-Up Delivery",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Need a hit on the Riviera",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Patrol Risky Travel Lanes",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Treat yourself to a fight",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "… needs a bunch of repairs",
+   "min": 20.0,
+   "max": 40.0
+  },
+  {
+   "title": "Clear Outlaw Data Center",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Consolidate Supplies at …",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Halt Narcotics Operation",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Keep … Safe From Upstarts",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Little Heavy Lifting at …",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Plenty of Cargo to Share",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Purge XenoThreat Servers",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Raid Headhunters Outpost",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Raid to Recover Supplies",
+   "min": 20.0,
+   "max": 40.0
+  },
+  {
+   "title": "Take Outlaws at … Offline",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Top Tier Operator Needed",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Butcher Kopion Pack at …",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Don't let Windfall Fall",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Getting what we deserve",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Highly Dangerous Ambush",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Important Cargo Run to …",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Ling Multi-Point Pickup",
+   "min": 15.0,
+   "max": 15.0
+  },
+  {
+   "title": "Ling Vehicle Relocation",
+   "min": 15.0,
+   "max": 15.0
+  },
+  {
+   "title": "Locate Missing Employee",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Looking for a Damn Hero",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Patrol Dangerous Sector",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Take back Carvers Ridge",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "The Yard's under attack",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "A Challenging Contract",
+   "min": 13.0,
+   "max": 17.0
+  },
+  {
+   "title": "Assist Retreating Ship",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Get Back at XenoThreat",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Intercepted Supply Run",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Launch Surprise Attack",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Ling Shipment Delivery",
+   "min": 15.0,
+   "max": 15.0
+  },
+  {
+   "title": "Ling Shipment Recovery",
+   "min": 15.0,
+   "max": 15.0
+  },
+  {
+   "title": "Locate Missing Clients",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Minor Repairs Needed: …",
+   "min": 20.0,
+   "max": 40.0
+  },
+  {
+   "title": "Need someone taken out",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Provide Protection at …",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Rectify Delivery Error",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Return Stolen Supplies",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Silence the Xenothreat",
+   "min": 10.0,
+   "max": 30.0
+  },
+  {
+   "title": "Taking XenoThreat Turf",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Time to Teach a Lesson",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Wanna be a Headhunter?",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "… needs massive repairs",
+   "min": 20.0,
+   "max": 40.0
+  },
+  {
+   "title": "A Well Deserved Break",
+   "min": 13.0,
+   "max": 17.0
+  },
+  {
+   "title": "Assistance needed at …",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Attack on CFP outpost",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Bring Down the Hammer",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Bring the hammer down",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Come to Aid of Convoy",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Deal with Kopions at …",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Eliminate Fuel Stores",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Establishing Security",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Find Lost Supply Ship",
+   "min": 20.0,
+   "max": 40.0
+  },
+  {
+   "title": "Goods for the Getting",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Headhunter Needs Help",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Headhunter attack on …",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Ling Cargo Relocation",
+   "min": 15.0,
+   "max": 15.0
+  },
+  {
+   "title": "Need a CFP taken down",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Protect … From Luggers",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Raid Headhunters Cave",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Reputation Management",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Secure … from Upstarts",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Stop Rival Attack at …",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Supplies For Supplies",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "XenoThreat = GoodLoot",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "A little retaliation",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "A tricky tricky task",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Alert: … under attack",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Defend … from Outlaws",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Ghost some XenoTrash",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Grab Requested Goods",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Help Headhunters at …",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Reclaim Stolen Cargo",
+   "min": 20.0,
+   "max": 40.0
+  },
+  {
+   "title": "See What’s Out There",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Shutdown CFP’s Comms",
+   "min": 10.0,
+   "max": 30.0
+  },
+  {
+   "title": "Spread Some Supplies",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Commandeer Supplies",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Delivery for … Ready",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Eliminate Annoyance",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Enough For Everyone",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Guard … At All Costs",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Locate Missing Crew",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Locate Missing Team",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Looking For Trouble",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Patrol Travel Lanes",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Protection against …",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Secure Our Airspace",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Secure … From Rivals",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Steal and Slip Away",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "They Will Be Missed",
+   "min": 13.0,
+   "max": 17.0
+  },
+  {
+   "title": "Time to roll on CFP",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Unfinished Contract",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "XenoThreat Grab Bag",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "… needs some repairs",
+   "min": 20.0,
+   "max": 40.0
+  },
+  {
+   "title": "Defend … From Mercs",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Deliver Good Cheer",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Demolition Mission",
+   "min": 25.0,
+   "max": 35.0
+  },
+  {
+   "title": "Guard … From Rivals",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Hit XenoThreat at …",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Hitting a CFP site",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Missing Volunteers",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Outpost Supply Run",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Paid Target in CFP",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Remote Outpost Run",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Shut Off Power at …",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Special Cargo for …",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Taking what’s ours",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "… has been greenlit",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Backup Needed Now",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Clear … of Salvage",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Cross System Haul",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Drop a XenoThreat",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Go on the warpath",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Head of the snake",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Hit a CFP Complex",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Ling Ore Shipment",
+   "min": 15.0,
+   "max": 15.0
+  },
+  {
+   "title": "Outlaw attack at …",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Pilot in Distress",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Restore Order at …",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Retrieve Supplies",
+   "min": 20.0,
+   "max": 40.0
+  },
+  {
+   "title": "Scrap Salvage at …",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Shot in the chaos",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Worth the trouble",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "… needs assistance",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "A Swift Reprisal",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Crash some ships",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Dangerous Ambush",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Kill Kopions at …",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Loaded with Loot",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Need a death at …",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Protect Our Site",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Stand Our Ground",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Time to Resupply",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "…’s Time Has Come",
+   "min": 25.0,
+   "max": 35.0
+  },
+  {
+   "title": "Call for Help: …",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Death and cargo",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Driving CFP out",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Green light on …",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Hunt Some Heads",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Knock Power Out",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Reprisal Attack",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Spread Supplies",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Stop Attack at …",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Tactical Strike",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "… needs stomping",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Anybody Seen …?",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Deep space hit",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Finish the job",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Hit a CFP Ship",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Plug a traitor",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Scout and Scan",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Settle a Score",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Smash and Dash",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Sticky Fingers",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Surprise Party",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Easy Pickings",
+   "min": 10.0,
+   "max": 55.0
+  },
+  {
+   "title": "Get the Goods",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Kill the king",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Need a hitter",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Recover Cargo",
+   "min": 20.0,
+   "max": 40.0
+  },
+  {
+   "title": "Silent Strike",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Tricky Ambush",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Wrong Address",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "… under attack",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Primo Target",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Space Patrol",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "… Restock Run",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Grab ‘n’ go",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "No Fly Zone",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Steal Some …",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Track Down …",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "… needs help",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Keep … Safe",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Kill Order",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Simple Hit",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Target at …",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Ambush Op",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Cave Raid",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Missing: …",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Rally at …",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Wipe … out",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "… Vanished",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Elite Op",
+   "min": 14.0,
+   "max": 16.0
+  },
+  {
+   "title": "Turf War",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Wanted: …",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Find …\\n",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "Jackpot",
+   "min": 35.0,
+   "max": 55.0
+  },
+  {
+   "title": "… Errand",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "… Stroll",
+   "min": 10.0,
+   "max": 20.0
+  },
+  {
+   "title": "Scrap …",
+   "min": 25.0,
+   "max": 35.0
+  }
+ ]
+}

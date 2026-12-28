@@ -84,6 +84,7 @@ export function WatcherPanel({ watcher, canStart }: { watcher: Watcher; canStart
         </button>
       </div>
       {watcherError && <p className="error">{watcherError}</p>}
+      <OthersFightsRow />
       {liveEvents.length > 0 && (
         <table>
           <tbody>
@@ -98,5 +99,35 @@ export function WatcherPanel({ watcher, canStart }: { watcher: Watcher; canStart
         </table>
       )}
     </section>
+  );
+}
+
+/** Whether other players' fights nearby are listed and shown in the status window too; off by default (combat.rs). */
+function OthersFightsRow() {
+  const { t } = useTranslation();
+  const [on, setOn] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  useEffect(() => {
+    invoke<boolean>("fights_others_get").then(setOn).catch((e) => setError(String(e)));
+  }, []);
+  const toggle = async (enabled: boolean) => {
+    setError(null);
+    try {
+      await invoke("fights_others_set", { enabled });
+      setOn(enabled);
+    } catch (e) {
+      setError(String(e));
+    }
+  };
+  return (
+    <>
+      <div className="row">
+        <label>
+          <input type="checkbox" checked={on} onChange={(e) => void toggle(e.target.checked)} /> {t("watcher.othersFights")}
+        </label>
+      </div>
+      <p className="hint">{t("watcher.othersFightsHint")}</p>
+      {error && <p className="error">{error}</p>}
+    </>
   );
 }
