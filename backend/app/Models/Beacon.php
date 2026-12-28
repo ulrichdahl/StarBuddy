@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Beacon extends Model
 {
     protected $fillable = [
-        'user_id', 'name', 'shard', 'frame', 'pos_x', 'pos_y', 'pos_z',
+        'user_id', 'name', 'shard', 'shard_id', 'shard_name', 'frame', 'pos_x', 'pos_y', 'pos_z',
         'system', 'location', 'server', 'set_at', 'shared',
     ];
 
@@ -40,6 +40,8 @@ class Beacon extends Model
             'id' => $this->id,
             'name' => $this->name,
             'shard' => $this->shard,
+            'shard_id' => $this->shard_id,
+            'shard_name' => $this->shard_name,
             'frame' => $this->frame,
             'pos' => [$this->pos_x, $this->pos_y, $this->pos_z],
             'system' => $this->system,

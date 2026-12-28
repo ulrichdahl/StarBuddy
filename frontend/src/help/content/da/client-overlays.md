@@ -38,7 +38,7 @@ Hvert vindue har knapper øverst: placering (frit eller fast ved en kant), genne
 | --- | --- |
 | `Insert` | Vis eller skjul StarBuddy |
 | `F6` | Vis eller skjul statusvinduet |
-| `F7` | Start eller stop aflæsning af minescanninger |
+| `F7` | Start eller stop aflæsning af scanningssignaturer |
 | `F8` | Læs raffinaderiordren på skærmen |
 | `F9` | Send et skærmbillede til scanningstræning (kun testere) |
 | `F10` | Slå skærmaflæsning til eller fra |

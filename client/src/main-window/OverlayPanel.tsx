@@ -73,7 +73,7 @@ function AreaRow({ purpose, enabled, onError }: { purpose: "refinery" | "scan"; 
     <div className="sb-set">
       <div className="sb-set-what">
         <span className="sb-hk-name">{t(`settings.area.${purpose}`)}</span>
-        <span className="sb-hk-sub">{framed ? t("settings.areaFramed") : t("settings.areaWhole")}</span>
+        <span className="sb-hk-sub">{t(`settings.${framed ? "areaFramed" : "areaWhole"}.${purpose}`)}</span>
       </div>
       <div className="sb-set-ctl">
         <button disabled={!enabled} onClick={frame}>
@@ -264,6 +264,7 @@ export function OverlayPanel({
         <h2>{t("settings.tab.reading")}</h2>
         <ScreenReadingPanel reading={reading} onReading={setReading} onError={setOverlayError} />
         <AreaRow purpose="refinery" enabled={Boolean(reading?.on)} onError={setOverlayError} />
+        <AreaRow purpose="scan" enabled={Boolean(reading?.on)} onError={setOverlayError} />
         {!reading?.on && <p className="hint">{t("settings.areaNeedsReading")}</p>}
         {tester && <ShareTrainingRow onError={setOverlayError} />}
         {errors}

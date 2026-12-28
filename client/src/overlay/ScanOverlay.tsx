@@ -93,7 +93,6 @@ export function ScanOverlay() {
   const { t, i18n } = useTranslation();
   const [result, setResult] = useState<ScanResult | null>(null);
   const [status, setStatus] = useState<ScanStatus>({ phase: "idle", detail: "", progress: null });
-  const [showAll, setShowAll] = useState(false);
   const [live, setLive] = useState(false);
   const [reading, setReading] = useState<LiveReading | null>(null);
   // Screen capture, which everything here reads through. Opening the window
@@ -168,17 +167,9 @@ export function ScanOverlay() {
   };
   const frameArea = () => void invoke("region_select", { purpose: "scan" }).catch(showError);
 
-  // Idle means "nothing to say". The instruction to press the hotkey is only
-  // true when nothing is watching the screen: while live runs, the box has to
-  // say it is waiting for a reading, not ask for the key that started it.
+  // Idle and done mean "nothing to say": the hint below says what to do then.
   const phaseText =
-    status.phase === "idle"
-      ? result || live
-        ? null
-        : t("overlay.scan.idle")
-      : status.phase === "done"
-        ? null
-        : t(`overlay.scan.phase.${status.phase}`, { detail: status.detail });
+    status.phase === "idle" || status.phase === "done" ? null : t(`overlay.scan.phase.${status.phase}`, { detail: status.detail });
 
   const fmt = (n: number) => n.toLocaleString(i18n.language);
   const range = (r: [number, number]) => `${fmt(r[0])}–${fmt(r[1])}%`;
@@ -214,17 +205,20 @@ export function ScanOverlay() {
       t("overlay.scan.match.unknown")
     ) : found && result ? (
       t("overlay.scan.massOnly")
+    ) : live ? (
+      t("overlay.scan.waiting")
     ) : result ? (
-      t("overlay.scan.noLabels")
+      t("overlay.scan.noSignature")
     ) : (
       t("overlay.scan.title")
     );
+  // What to do next, while there is nothing to show.
+  const hint = t(live ? "overlay.scan.liveWaiting" : result ? "overlay.scan.noSignatureHint" : "overlay.scan.idle");
   const liveButton = (
     <button type="button" className={`ov-btn${live ? " on" : ""}`} onClick={toggleLive}>
       {live ? t("overlay.scan.liveOn") : t("overlay.scan.liveOff")}
     </button>
   );
-  const shown = showAll ? result?.lines ?? [] : (result?.lines ?? []).slice(0, 8);
 
   // The row above the ledger: rarity chip, raw signature, resistance.
   const rarityRow =
@@ -340,7 +334,7 @@ export function ScanOverlay() {
             </>
           ) : (
             <>
-              <span>{live ? t("overlay.scan.liveWaiting") : result ? t("overlay.scan.linesRead", { count: result.lines.length }) : t("overlay.scan.idle")}</span>
+              <span>{hint}</span>
               <span className="push">{liveButton}</span>
             </>
           )}
@@ -356,7 +350,7 @@ export function ScanOverlay() {
           )}
           {dominant?.rarity && <span className={`ov-strip-item ov-chip ov-rarity ov-rarity-${dominant.rarity}`}>{t(`overlay.scan.rarity.${dominant.rarity}`, dominant.rarity)}</span>}
           {best === null && sig !== null && <span className="mono ov-count ov-strip-item">{fmt(sig)}</span>}
-          <span className="ov-muted ov-strip-item">{phaseText ?? (live ? (sig === null ? t("overlay.scan.liveWaiting") : "") : result && sig === null ? t("overlay.scan.linesRead", { count: result.lines.length }) : "")}</span>
+          <span className="ov-muted ov-strip-item">{phaseText ?? (found ? "" : hint)}</span>
           <span className="ov-strip-item">{liveButton}</span>
         </>
       }
@@ -413,53 +407,15 @@ export function ScanOverlay() {
           ))}
         </div>
       )}
-      {result && !useLive && best === null && (
-        <>
-          {result.badges && result.badges.length > 1 && (
-            <div className="ov-chips">
-              {result.badges.map((b, i) => (
-                <span key={i} className="ov-chip mono" title={`${b.x},${b.y}${b.shape !== undefined ? ` · ${t("overlay.scan.pinShape", { shape: b.shape.toFixed(2) })}` : ""}`}>
-                  {fmt(b.value)}
-                </span>
-              ))}
-            </div>
-          )}
-          <div className="ov-lines">
-            {shown.map((l, i) => (
-              <div key={i}>
-                <span className="mono ov-dim">
-                  {l.x},{l.y}
-                </span>
-                <span>{l.text}</span>
-              </div>
-            ))}
-            {result.lines.length === 0 && <div className="ov-dim">{t("overlay.scan.nothingRead")}</div>}
-          </div>
-          {result.lines.length > 8 && (
-            <button type="button" className="ov-btn" style={{ marginTop: 8 }} onClick={() => setShowAll(!showAll)}>
-              {showAll ? t("overlay.scan.showFewer") : t("overlay.scan.showAll", { count: result.lines.length })}
-            </button>
-          )}
-        </>
-      )}
-      {(result || live) && (
-        <div className="ov-foot">
-          <span className="mono">
-            {sig !== null && `${fmt(sig)} · `}
-            {useLive ? `${reading!.elapsed_ms} ms` : result ? `${result.source} · ${result.width}×${result.height} · ${result.elapsed_ms} ms` : ""}
-          </span>
-          {atText && <span className="mono">{atText}</span>}
-          <span className="push">{liveButton}</span>
-          <button type="button" className="ov-btn" onClick={scanNow} disabled={busy}>
-            {t("overlay.scan.scanNow")}
-          </button>
-        </div>
-      )}
-      {(result || live) && (
-        <p className="ov-p ov-dim" style={{ fontSize: 11 }}>
-          {t("overlay.scan.privacy")}
-        </p>
-      )}
+      <div className="ov-foot">
+        {sig !== null && <span className="mono">{fmt(sig)}</span>}
+        {found && atText && <span className="mono">{atText}</span>}
+        {/* The first box has the live button, but for a mineral's rarity row. */}
+        {rarityRow !== null && <span className="push">{liveButton}</span>}
+        <button type="button" className={`ov-btn${rarityRow === null ? " push" : ""}`} onClick={scanNow} disabled={busy}>
+          {t("overlay.scan.scanNow")}
+        </button>
+      </div>
     </OverlayWindow>
   );
 }

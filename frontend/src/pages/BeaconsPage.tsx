@@ -29,7 +29,7 @@ import FileDownloadOutlinedIcon from '@mui/icons-material/FileDownloadOutlined'
 import FileUploadOutlinedIcon from '@mui/icons-material/FileUploadOutlined'
 import { visuallyHidden } from '@mui/utils'
 import { api, apiErrorDetail } from '../lib/api'
-import { beaconBody, beaconFile, shortShard } from '../lib/beacons'
+import { beaconBody, beaconFile, shortShard, type ShardNames } from '../lib/beacons'
 import type { Beacon, CurrentShard } from '../lib/types'
 import { PageHeader } from '../components/PageHeader'
 import { EmptyRow } from '../components/EmptyState'
@@ -179,6 +179,16 @@ export function BeaconsPage() {
 
   const elsewhere = imported ? imported.data.filter((b) => imported.other_shard.includes(b.id)) : []
   const current = shard.data?.shard ?? null
+  // What is known of a shard from anything that knows it: a beacon from an
+  // older client may be on the same shard as one that has the id.
+  const known = new Map<string, ShardNames>()
+  const learn = (zone: string | null, id: string | null, name: string | null) => {
+    if (!zone) return
+    const k = known.get(zone)
+    known.set(zone, { id: k?.id ?? id, name: k?.name ?? name })
+  }
+  learn(current, shard.data?.id ?? null, shard.data?.name ?? null)
+  rows.forEach((b) => learn(b.shard, b.shard_id, b.shard_name))
 
   return (
     <Box>
@@ -202,8 +212,8 @@ export function BeaconsPage() {
         <Typography variant="body2" sx={{ color: hud.textMuted }}>
           {current
             ? t('beacons.currentShard', {
-                shard: shortShard(current),
-                full: current,
+                shard: shortShard(current, known.get(current)),
+                full: known.get(current)?.id ?? current,
                 at: shard.data?.at ? new Date(shard.data.at).toLocaleString(i18n.language) : '',
               })
             : t('beacons.noShard')}
@@ -223,11 +233,11 @@ export function BeaconsPage() {
             {imported.current_shard === null && <Box sx={{ mt: 0.5 }}>{t('beacons.importNoShard')}</Box>}
             {elsewhere.length > 0 && (
               <>
-                <Box sx={{ mt: 0.5 }}>{t('beacons.importOtherShard', { count: elsewhere.length, shard: shortShard(imported.current_shard ?? '') })}</Box>
+                <Box sx={{ mt: 0.5 }}>{t('beacons.importOtherShard', { count: elsewhere.length, shard: shortShard(imported.current_shard ?? '', known.get(imported.current_shard ?? '')) })}</Box>
                 <Box component="ul" sx={{ m: 0, mt: 0.5, pl: 2.5 }}>
                   {elsewhere.map((b) => (
                     <li key={b.id}>
-                      {b.name} ({b.system ?? t('common.none')}, {t('beacons.shardLabel')} {shortShard(b.shard)})
+                      {b.name} ({b.system ?? t('common.none')}, {t('beacons.shardLabel')} {shortShard(b.shard, known.get(b.shard))})
                     </li>
                   ))}
                 </Box>
@@ -292,9 +302,9 @@ export function BeaconsPage() {
                     </TableCell>
                     <TableCell>{b.system ?? t('common.none')}</TableCell>
                     <TableCell>
-                      <Tooltip title={b.shard}>
-                        <Box component="span" sx={{ fontFamily: fonts.mono, color: otherShard ? hud.amber : undefined }}>
-                          {shortShard(b.shard)}
+                      <Tooltip title={known.get(b.shard)?.id ?? b.shard}>
+                        <Box component="span" sx={{ fontFamily: fonts.mono, whiteSpace: 'nowrap', color: otherShard ? hud.amber : undefined }}>
+                          {shortShard(b.shard, known.get(b.shard))}
                         </Box>
                       </Tooltip>
                       {otherShard && (

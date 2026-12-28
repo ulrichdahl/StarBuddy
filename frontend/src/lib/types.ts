@@ -574,6 +574,10 @@ export interface Beacon {
   name: string
   /** The exact SolarSystem_<n> zone: one star system on one game shard. */
   shard: string
+  /** The id the game joins the shard with (pub_euw1b_13459838_050); null when the client did not know it. */
+  shard_id: string | null
+  /** The name the game's join screen shows (leveling_galaxy), when the client knew it. */
+  shard_name: string | null
   /** OOC_<system>_<n>_<planet> for a planet (turns with it), or the shard name for space. */
   frame: string
   /** Metres in the frame. */
@@ -591,5 +595,7 @@ export interface Beacon {
 /** The shard the player's client last reported, from GET /api/me/shard. */
 export interface CurrentShard {
   shard: string | null
+  id: string | null
+  name: string | null
   at: string | null
 }

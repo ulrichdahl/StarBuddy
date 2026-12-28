@@ -38,7 +38,7 @@ Each window has controls at the top: placement (floating, or docked to an edge),
 | --- | --- |
 | `Insert` | Show or hide StarBuddy |
 | `F6` | Show or hide the status window |
-| `F7` | Start or stop reading mining scans |
+| `F7` | Start or stop reading scan signatures |
 | `F8` | Read the refinery order on screen |
 | `F9` | Send a screenshot for scan training (testers only) |
 | `F10` | Switch screen reading on or off |

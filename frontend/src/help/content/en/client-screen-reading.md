@@ -1,6 +1,6 @@
 # Screen reading
 
-The client can read two in-game panels for you: refinery orders and mining scan signatures. All reading happens on your own machine. Frames are read and dropped, and nothing leaves your computer unless you send it.
+The client can read two in-game panels for you: refinery orders and scan signatures. All reading happens on your own machine. Frames are read and dropped, and nothing leaves your computer unless you send it.
 
 ## Switch screen reading on
 
@@ -36,7 +36,7 @@ To frame it by hand, press `Pick area` there, or go to `Settings` › `Screen re
 
 If the panel later moves out of your area, for example after a resolution change, the client finds it on the whole screen once and asks **Use where the work order is now?**
 
-## Read mining scans
+## Read scan signatures
 
 ![The scan window](screens/client-scan.png)
 
@@ -56,7 +56,9 @@ If screen capture cannot start, the scan window shows **Screen capture is off** 
 
 A scan window left open when the client quit comes back at start-up, but waits for `Start scanning`.
 
-If no scan area is framed, the window says the badge is looked for mid-screen. `Frame area` lets you drag across the badge's spot, which reads more reliably.
+If no scan area is framed, the window says the badge is looked for mid-screen. If the badge shows somewhere else on your screen, press `Frame area` and drag across its spot. The client also reads the space around it, because the badge moves with the contact.
+
+To change the area later, go to `Settings` › `Screen reading` › **Scan signature area**: `Frame again` replaces it, and `Clear` goes back to mid-screen.
 
 Ground deposits and debris carry only their size in the signature: the mineral follows from where you are.
 
