@@ -562,13 +562,20 @@ export function BeaconOverlay() {
     if (down) setAlarm((a) => a + 1);
   }, [near]);
 
+  // Only the newest request may set the list: an answer from before a beacon
+  // was saved does not have it, and would make it look deleted.
+  const loads = useRef(0);
   const load = useCallback(() => {
+    const n = ++loads.current;
     invoke<{ data: ServerBeacon[] }>("server_api", { method: "GET", path: "/api/beacons" })
       .then((r) => {
+        if (n !== loads.current) return;
         setList(r.data);
         setOffline(false);
       })
-      .catch(() => setOffline(true));
+      .catch(() => {
+        if (n === loads.current) setOffline(true);
+      });
   }, []);
 
   useEffect(() => {
@@ -649,6 +656,7 @@ export function BeaconOverlay() {
   const save = useCallback(
     async (name: string, shared: boolean) => {
       setError(null);
+      setGone(null);
       if (!here) return;
       const body = {
         name: name.trim() || here.area,
@@ -664,6 +672,9 @@ export function BeaconOverlay() {
       try {
         const r = await invoke<{ data: ServerBeacon }>("server_api", { method: "POST", path: "/api/beacons", body });
         saved = fromServer(r.data);
+        // In the list before it is tracked, or it looks deleted until the
+        // reload answers. The reload also outdates any request under way.
+        setList((l) => [r.data, ...(l ?? []).filter((b) => b.id !== r.data.id)]);
         load();
       } catch {
         // Not paired or offline: track it here only.

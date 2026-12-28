@@ -7,6 +7,12 @@
    "url": "https://github.com/oyvindln/adler2"
   },
   {
+   "name": "adler32furious",
+   "version": "0.1.2",
+   "license": "MIT OR Apache-2.0",
+   "url": "https://github.com/srijs/adler32furious"
+  },
+  {
    "name": "aho-corasick",
    "version": "1.1.5",
    "license": "Unlicense OR MIT",
@@ -686,7 +692,7 @@
   },
   {
    "name": "field-offset",
-   "version": "0.3.7",
+   "version": "0.3.8",
    "license": "MIT OR Apache-2.0",
    "url": "https://github.com/Diggsey/rust-field-offset"
   },
@@ -710,7 +716,7 @@
   },
   {
    "name": "flate2",
-   "version": "1.1.11",
+   "version": "1.2.0",
    "license": "MIT OR Apache-2.0",
    "url": "https://github.com/rust-lang/flate2-rs"
   },
@@ -1820,7 +1826,7 @@
   },
   {
    "name": "proc-macro2",
-   "version": "1.0.112",
+   "version": "1.0.113",
    "license": "MIT OR Apache-2.0",
    "url": "https://github.com/dtolnay/proc-macro2"
   },
@@ -2269,6 +2275,12 @@
    "url": "https://github.com/jedisct1/rust-siphash"
   },
   {
+   "name": "sirocco",
+   "version": "0.4.3",
+   "license": "MIT OR Apache-2.0",
+   "url": "https://github.com/srijs/sirocco"
+  },
+  {
    "name": "slab",
    "version": "0.4.12",
    "license": "MIT",
@@ -2348,7 +2360,7 @@
   },
   {
    "name": "syn",
-   "version": "3.0.10",
+   "version": "3.0.11",
    "license": "MIT OR Apache-2.0",
    "url": "https://github.com/dtolnay/syn"
   },
@@ -2588,7 +2600,7 @@
   },
   {
    "name": "tokio",
-   "version": "1.55.0",
+   "version": "1.55.1",
    "license": "MIT",
    "url": "https://github.com/tokio-rs/tokio"
   },
@@ -3326,7 +3338,7 @@
   },
   {
    "name": "zbus",
-   "version": "5.19.0",
+   "version": "5.19.1",
    "license": "MIT",
    "url": "https://github.com/z-galaxy/zbus/"
   },
@@ -3338,7 +3350,7 @@
   },
   {
    "name": "zbus_macros",
-   "version": "5.19.0",
+   "version": "5.19.1",
    "license": "MIT",
    "url": "https://github.com/z-galaxy/zbus/"
   },
@@ -3502,7 +3514,7 @@
   },
   {
    "name": "i18next",
-   "version": "27.2.17",
+   "version": "27.2.11",
    "license": "MIT",
    "url": "https://github.com/i18next/i18next"
   },
@@ -3520,7 +3532,7 @@
   },
   {
    "name": "react-i18next",
-   "version": "18.0.5",
+   "version": "18.0.3",
    "license": "MIT",
    "url": "https://github.com/i18next/react-i18next"
   },
