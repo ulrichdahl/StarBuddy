@@ -843,7 +843,7 @@
     "captureNeedsReading": "Disse aflæser spillets vindue: slå skærmaflæsning til først.",
     "area": {
       "refinery": "Raffinaderiordre-område",
-      "scan": "Minescanningsområde"
+      "scan": "Scanningssignatur-område"
     },
     "areaFramed": {
       "refinery": "Indrammet: kun den del af skærmen læses",

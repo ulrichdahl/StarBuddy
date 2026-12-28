@@ -58,7 +58,7 @@ A scan window left open when the client quit comes back at start-up, but waits f
 
 If no scan area is framed, the window says the badge is looked for mid-screen. If the badge shows somewhere else on your screen, press `Frame area` and drag across its spot. The client also reads the space around it, because the badge moves with the contact.
 
-To change the area later, go to `Settings` › `Screen reading` › **Mining scan area**: `Frame again` replaces it, and `Clear` goes back to mid-screen.
+To change the area later, go to `Settings` › `Screen reading` › **Scan signature area**: `Frame again` replaces it, and `Clear` goes back to mid-screen.
 
 Ground deposits and debris carry only their size in the signature: the mineral follows from where you are.
 

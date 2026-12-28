@@ -843,7 +843,7 @@
     "captureNeedsReading": "These read the game's window: turn screen reading on first.",
     "area": {
       "refinery": "Refinery order area",
-      "scan": "Mining scan area"
+      "scan": "Scan signature area"
     },
     "areaFramed": {
       "refinery": "Framed: only that part of the screen is read",

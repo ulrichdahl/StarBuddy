@@ -58,7 +58,7 @@ Et scanningsvindue, der stod åbent, da klienten lukkede, kommer igen ved opstar
 
 Er der ikke indrammet et scanningsområde, siger vinduet, at mærket søges midt på skærmen. Vises mærket et andet sted på din skærm, så tryk `Indram område`, og træk hen over dets plads. Klienten læser også pladsen omkring, fordi mærket flytter sig med kontakten.
 
-Vil du ændre området senere, så gå til `Indstillinger` › `Skærmaflæsning` › **Minescanningsområde**: `Indram igen` erstatter det, og `Ryd` går tilbage til midten af skærmen.
+Vil du ændre området senere, så gå til `Indstillinger` › `Skærmaflæsning` › **Scanningssignatur-område**: `Indram igen` erstatter det, og `Ryd` går tilbage til midten af skærmen.
 
 Forekomster på jorden og vragrester viser kun deres størrelse i signaturen: mineralet afhænger af, hvor du er.
 
