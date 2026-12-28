@@ -40,6 +40,7 @@ mod notice;
 mod update;
 mod watcher;
 mod game_session;
+mod helmet;
 mod presence;
 mod udi;
 mod webkit_tuning;
@@ -225,6 +226,7 @@ pub fn run() {
             }
             main_window::setup(&handle);
             watcher::start_at_launch(&handle);
+            helmet::start(&handle);
             reading::start_at_launch(&handle);
             presence::start(&handle);
             udi::start(&handle);
@@ -295,6 +297,7 @@ pub fn run() {
             training::training_sharing_get,
             training::training_sharing_set,
             cooldowns::mission_cooldowns,
+            helmet::helmet_alert,
             watcher::fights_others_get,
             watcher::fights_others_set,
             tester::tester_status,

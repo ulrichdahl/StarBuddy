@@ -469,6 +469,13 @@
         "travel": "Travel"
       }
     },
+    "helmet": {
+      "eyebrow": "Alert",
+      "title": "No helmet",
+      "alert": "HELMET!",
+      "eva": "You are out in EVA without a helmet",
+      "air": "The air here cannot be breathed — put your helmet on"
+    },
     "notice": {
       "eyebrow": "StarBuddy",
       "dismiss": "Got it",

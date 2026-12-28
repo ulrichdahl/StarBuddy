@@ -469,6 +469,13 @@
         "travel": "Rejser"
       }
     },
+    "helmet": {
+      "eyebrow": "Alarm",
+      "title": "Ingen hjelm",
+      "alert": "HJELM!",
+      "eva": "Du er ude i EVA uden hjelm",
+      "air": "Luften her kan ikke indåndes — tag hjelmen på"
+    },
     "notice": {
       "eyebrow": "StarBuddy",
       "dismiss": "Forstået",

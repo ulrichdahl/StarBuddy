@@ -16,6 +16,8 @@
 //!   (presence.rs). Tested 2026-11-30 on LIVE 4.10: shot down, health falls
 //!   to 0 with no DOWNED event; a medgun's revive only lifts health again;
 //!   bleeding out sends ACTOR_DEAD; a respawn lifts health to full;
+//! - whether the player is out in EVA, and whether the air around them is
+//!   breathable (actor()), for the helmet alarm (helmet.rs);
 //! - from 5.0 the place by its star map name and the shard (info()), better
 //!   than the screen's location line and Game.log's join line, which stay
 //!   for when the telemetry is off.
@@ -52,6 +54,18 @@ pub struct Flight {
 }
 
 static LATEST: LazyLock<Mutex<Option<(Flight, Instant)>>> = LazyLock::new(Mutex::default);
+
+/// Where the player's body is, from one frame: for the helmet alarm.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
+pub struct Actor {
+    /// Floating outside, in EVA.
+    pub eva: bool,
+    /// Whether the air around them can be breathed; None when the frame did
+    /// not say (no environment part at all).
+    pub breathable: Option<bool>,
+}
+
+static ACTOR: LazyLock<Mutex<Option<(Actor, Instant)>>> = LazyLock::new(Mutex::default);
 
 /// Whether the player is up, down (waiting for a medic) or dead.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
@@ -168,6 +182,12 @@ pub fn life() -> Option<Life> {
 /// foot, with the telemetry off, or the game not running.
 pub fn flight() -> Option<Flight> {
     LATEST.lock_or_recover().filter(|(_, at)| at.elapsed() < FRESH).map(|(f, _)| f)
+}
+
+/// The player's body, when the game sent it in the last moments. None with
+/// the telemetry off or the game not running.
+pub fn actor() -> Option<Actor> {
+    ACTOR.lock_or_recover().filter(|(_, at)| at.elapsed() < FRESH).map(|(a, _)| a)
 }
 
 /// The place and shard, while the stream runs. None with the telemetry off,
@@ -311,6 +331,9 @@ async fn listen(open: &impl Fn() -> bool, pass: Option<&str>) -> Result<(), (Lin
             if let Some(f) = frame_flight(msg) {
                 *LATEST.lock_or_recover() = Some((f, Instant::now()));
             }
+            if let Some(a) = frame_actor(msg) {
+                *ACTOR.lock_or_recover() = Some((a, Instant::now()));
+            }
             {
                 let mut life = LIFE.lock_or_recover();
                 let next = frame_life(msg, *life);
@@ -449,6 +472,19 @@ pub fn frame_flight(msg: &[u8]) -> Option<Flight> {
     // vehicle (3) › state (2) › quantum_travel (13) › state (1): 4 is TRAVELING.
     let quantum = [3, 2, 13].iter().try_fold(msg, |m, &n| bytes_field(m, n)).and_then(|q| varint_field(q, 1)) == Some(4);
     Some(Flight { speed, heading, quantum })
+}
+
+/// The player's body in one frame: actor (6) › state (2) › locomotion (1),
+/// 2 being EVA; actor (6) › environment (3) › breathable_atmosphere (3).
+/// Proto3 leaves false out, so an environment part without the field is
+/// unbreathable air; no environment part says nothing. Seen on LIVE 5.0
+/// (2026-12-28): seated in a ship at a station, the environment is
+/// `external_temperature` 21 and `breathable_atmosphere` true.
+pub fn frame_actor(msg: &[u8]) -> Option<Actor> {
+    let actor = bytes_field(msg, 6)?;
+    let eva = bytes_field(actor, 2).and_then(|s| varint_field(s, 1)) == Some(2);
+    let breathable = bytes_field(actor, 3).map(|env| varint_field(env, 3) == Some(1));
+    Some(Actor { eva, breathable })
 }
 
 /// The player's life after one frame, from `prev`: actor (6) › vitals (1) ›
@@ -652,6 +688,17 @@ mod tests {
         assert_eq!((info.game, info.here()), (Some("menu"), None));
         // A 4.10 frame has no game part.
         assert!(!frame_info(&len(6, &[]), &mut Info::default()));
+    }
+
+    #[test]
+    fn eva_and_air_are_read_from_the_actor() {
+        let state = |loco: u8| len(2, &var(1, loco));
+        let env = |breathable: bool| len(3, &[f32(1, 21.0), if breathable { var(3, 1) } else { Vec::new() }].concat());
+        let frame = |parts: &[Vec<u8>]| len(6, &parts.concat());
+        assert_eq!(frame_actor(&frame(&[state(3), env(true)])), Some(Actor { eva: false, breathable: Some(true) }));
+        assert_eq!(frame_actor(&frame(&[state(2), env(false)])), Some(Actor { eva: true, breathable: Some(false) }));
+        assert_eq!(frame_actor(&frame(&[state(1)])), Some(Actor { eva: false, breathable: None }));
+        assert_eq!(frame_actor(&len(3, &[])), None);
     }
 
     #[test]

@@ -113,12 +113,14 @@ pub(crate) fn start(app: &tauri::AppHandle, live_dir: &str) -> Result<(), String
     // Kills already in the log were told when they happened; read for the
     // names the log gave so far.
     let mut combat = Combat::default();
+    crate::helmet::reset();
     for line in text.lines() {
         // A mission finished before the client was opened still starts its
         // cooldown (cooldowns.rs); nothing else from here is told again.
         if let Some(e) = parser.feed(line, &localization, "Game.log") {
             crate::cooldowns::record(&app, &e);
         }
+        crate::helmet::feed(line, parser.character().map(|c| c.name.as_str()));
         combat.feed(line, None);
     }
     drop(text);
@@ -173,6 +175,7 @@ pub(crate) fn start(app: &tauri::AppHandle, live_dir: &str) -> Result<(), String
                 }
                 parser = LogParser::default();
                 combat = Combat::default();
+                crate::helmet::reset();
             }
             let mut buf = Vec::new();
             if size > offset {
@@ -206,6 +209,7 @@ pub(crate) fn start(app: &tauri::AppHandle, live_dir: &str) -> Result<(), String
             let mut found: Vec<LogEvent> = Vec::new();
             for line in complete.lines() {
                 found.extend(parser.feed(line, &localization, "Game.log"));
+                crate::helmet::feed(line, parser.character().map(|c| c.name.as_str()));
                 kills.extend(combat.feed(line, parser.character().map(|c| c.geid.as_str())));
             }
             for kill in kills {
