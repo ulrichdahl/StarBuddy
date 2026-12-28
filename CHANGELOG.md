@@ -5,6 +5,15 @@ since the last live release inside the client instead. The live release
 workflow uses the matching section below as the GitHub release notes, and
 the client shows it under "What's new".
 
+## 1.4.1 — 2026-12-28
+
+**A beacon you just set stays set.**
+
+### Fixed
+
+- **A new beacon is no longer called deleted.** The location window could say a beacon you had just set "was deleted by its owner" and stop steering to it. The beacon was saved all along: you find it in the list under Mine.
+- **Security updates** for the website and the client's libraries.
+
 ## 1.4.0 — 2026-12-28
 
 **A helmet alarm for EVA, mission cooldowns, every pool mission with its rank and reputation, and kills you cannot miss.**
