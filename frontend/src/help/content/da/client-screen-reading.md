@@ -56,9 +56,7 @@ Kan skærmaflæsning ikke starte, viser scanningsvinduet **Skærmaflæsning er s
 
 Et scanningsvindue, der stod åbent, da klienten lukkede, kommer igen ved opstart, men venter på `Start scanning`.
 
-Er der ikke indrammet et scanningsområde, siger vinduet, at mærket søges midt på skærmen. Vises mærket et andet sted på din skærm, så tryk `Indram område`, og træk hen over dets plads. Klienten læser også pladsen omkring, fordi mærket flytter sig med kontakten.
-
-Vil du ændre området senere, så gå til `Indstillinger` › `Skærmaflæsning` › **Scanningssignatur-område**: `Indram igen` erstatter det, og `Ryd` går tilbage til midten af skærmen.
+Klienten søger mærket midt på skærmen. Vises det et andet sted på din skærm, så gå til `Indstillinger` › `Skærmaflæsning` › **Scanningssignatur-område** › `Indram område`, og træk hen over dets plads. Klienten læser også pladsen omkring, fordi mærket flytter sig med kontakten. `Indram igen` erstatter området, og `Ryd` går tilbage til midten af skærmen.
 
 Forekomster på jorden og vragrester viser kun deres størrelse i signaturen: mineralet afhænger af, hvor du er.
 

@@ -213,21 +213,13 @@
       "windowName": "Scan window",
       "eyebrow": "Scan signature",
       "title": "Scan",
-      "idle": "Press the scan hotkey on a scan result.",
+      "idle": "The scan is off. Press the scan hotkey to start it.",
       "phase": {
-        "downloading": "Downloading OCR model {{detail}}…",
-        "capturing": "Capturing…",
-        "ocr": "Reading…",
         "error": "Failed: {{detail}}"
       },
       "signature": "Signature {{value}}",
-      "massOnly": "Mass read",
       "waiting": "Waiting for a ping",
-      "noSignature": "No signature found",
-      "noSignatureHint": "Ping a contact in scan mode, then scan again.",
       "sigLabel": "Signature",
-      "massLabel": "Mass",
-      "scanNow": "Scan now",
       "live": "LIVE",
       "liveOn": "Live: on",
       "liveOff": "Live: off",
@@ -265,8 +257,6 @@
         "restart": "Screen capture did not start on the window you chose last time. Start again, or choose the game's window in Settings › Screen reading.",
         "portal": "Start, then pick the game's window in your desktop's dialog. The choice is remembered, so next time the scan starts when you open this window.",
         "unsupported": "Screen capture is not supported on this system yet.",
-        "frame": "No scan area framed: the badge is looked for mid-screen.",
-        "frameButton": "Frame area",
         "border": "Windows is drawing a capture border round the game. Settings › Screen reading says how to turn it off."
       }
     },

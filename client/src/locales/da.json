@@ -213,21 +213,13 @@
       "windowName": "Scanningsvindue",
       "eyebrow": "Scanningssignatur",
       "title": "Scanning",
-      "idle": "Tryk på scannings-genvejstasten på et scanningsresultat.",
+      "idle": "Scanningen er slået fra. Tryk på scanningstasten for at starte den.",
       "phase": {
-        "downloading": "Henter OCR-model {{detail}}…",
-        "capturing": "Tager billede…",
-        "ocr": "Læser…",
         "error": "Fejlede: {{detail}}"
       },
       "signature": "Signatur {{value}}",
-      "massOnly": "Masse aflæst",
       "waiting": "Venter på et ping",
-      "noSignature": "Ingen signatur fundet",
-      "noSignatureHint": "Ping en kontakt i scanningstilstand, og scan igen.",
       "sigLabel": "Signatur",
-      "massLabel": "Masse",
-      "scanNow": "Scan nu",
       "live": "LIVE",
       "liveOn": "Live: til",
       "liveOff": "Live: fra",
@@ -265,8 +257,6 @@
         "restart": "Skærmaflæsning startede ikke på det vindue, du valgte sidst. Start igen, eller vælg spillets vindue i Indstillinger › Skærmaflæsning.",
         "portal": "Start, og vælg spillets vindue i skrivebordets dialog. Valget huskes, så næste gang starter scanningen, når du åbner dette vindue.",
         "unsupported": "Skærmaflæsning understøttes ikke på dette system endnu.",
-        "frame": "Intet scanningsområde indrammet: mærket søges midt på skærmen.",
-        "frameButton": "Indram område",
         "border": "Windows tegner en optagekant om spillet. Indstillinger › Skærmaflæsning fortæller, hvordan den slås fra."
       }
     },
