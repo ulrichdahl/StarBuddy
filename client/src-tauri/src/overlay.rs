@@ -950,7 +950,7 @@ pub fn describe_action(action: &str) -> &'static str {
     match action {
         "main" => "Show or hide StarBuddy over the game",
         "status" => "Show or hide the server status window",
-        "scan" => "Start or stop reading mining scans",
+        "scan" => "Start or stop reading scan signatures",
         "refinery" => "Read the refinery order on screen",
         "capture" => "Send a screenshot for training",
         "reading" => "Switch screen reading on or off",

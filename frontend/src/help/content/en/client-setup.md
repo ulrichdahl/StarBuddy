@@ -3,7 +3,7 @@
 The StarBuddy desktop client runs beside Star Citizen on Windows and Linux. It:
 
 - reads the game's `Game.log` and sends new blueprints, finished missions, refinery jobs and travel to StarBuddy, which is where your org's points come from;
-- reads refinery orders and mining scans off the screen, on your own machine;
+- reads refinery orders and scan signatures off the screen, on your own machine;
 - shows small windows over the game: server status, your refinery orders, your shopping list and more.
 
 ## 1. Install

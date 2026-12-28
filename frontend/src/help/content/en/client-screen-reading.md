@@ -1,6 +1,6 @@
 # Screen reading
 
-The client can read two in-game panels for you: refinery orders and mining scan signatures. All reading happens on your own machine. Frames are read and dropped, and nothing leaves your computer unless you send it.
+The client can read two in-game panels for you: refinery orders and scan signatures. All reading happens on your own machine. Frames are read and dropped, and nothing leaves your computer unless you send it.
 
 ## Switch screen reading on
 
@@ -36,7 +36,7 @@ To frame it by hand, press `Pick area` there, or go to `Settings` › `Screen re
 
 If the panel later moves out of your area, for example after a resolution change, the client finds it on the whole screen once and asks **Use where the work order is now?**
 
-## Read mining scans
+## Read scan signatures
 
 ![The scan window](screens/client-scan.png)
 

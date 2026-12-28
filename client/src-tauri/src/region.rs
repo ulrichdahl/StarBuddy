@@ -82,7 +82,7 @@ pub fn region_frame(app: AppHandle) -> Option<Frame> {
 pub enum Purpose {
     /// The refinery order panel.
     Refinery,
-    /// The mining scan signature badge (the existing scan region).
+    /// The scan signature badge (the existing scan region).
     Scan,
 }
 

@@ -211,7 +211,7 @@
     "scanHint": "Scanning v2: F7 slår en live-aflæser til, der holder øje med signaturområdet i spilbilledet (omkring midten, en tredjedel nede) og læser det gule signaturmærke med lokal OCR cirka én gang i sekundet; værdien slås op i referencetabellen, og vinduet navngiver mineralet (eller klyngen) og hvad klippen indeholder. \"Scan nu\" læser ét helt billede. Modeller ≈ 15 MB, hentes én gang. Skærmbilleder forlader aldrig denne maskine.",
     "scan": {
       "windowName": "Scanningsvindue",
-      "eyebrow": "Minescanning",
+      "eyebrow": "Scanningssignatur",
       "title": "Scanning",
       "idle": "Tryk på scannings-genvejstasten på et scanningsresultat.",
       "phase": {

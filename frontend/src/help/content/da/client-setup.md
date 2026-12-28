@@ -3,7 +3,7 @@
 StarBuddys desktop-klient kører ved siden af Star Citizen på Windows og Linux. Den:
 
 - læser spillets `Game.log` og sender nye blueprints, færdige missioner, raffinaderijob og rejser til StarBuddy, og det er derfra, din orgs point kommer;
-- læser raffinaderiordrer og minescanninger fra skærmen, på din egen maskine;
+- læser raffinaderiordrer og scanningssignaturer fra skærmen, på din egen maskine;
 - viser små vinduer over spillet: serverstatus, dine raffinaderiordrer, din indkøbsliste og mere.
 
 ## 1. Installér

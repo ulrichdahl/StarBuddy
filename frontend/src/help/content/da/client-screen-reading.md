@@ -1,6 +1,6 @@
 # Skærmaflæsning
 
-Klienten kan læse to paneler i spillet for dig: raffinaderiordrer og signaturer fra minescanninger. Al aflæsning sker på din egen maskine. Billederne bliver læst og smidt væk, og intet forlader din computer, medmindre du sender det.
+Klienten kan læse to paneler i spillet for dig: raffinaderiordrer og scanningssignaturer. Al aflæsning sker på din egen maskine. Billederne bliver læst og smidt væk, og intet forlader din computer, medmindre du sender det.
 
 ## Slå skærmaflæsning til
 
@@ -36,7 +36,7 @@ Vil du indramme det i hånden, så tryk `Vælg område` dér, eller gå til `Ind
 
 Flytter panelet sig senere ud af dit område, f.eks. efter et skift af opløsning, finder klienten det én gang på hele skærmen og spørger **Brug, hvor arbejdsordren er nu?**
 
-## Læs minescanninger
+## Læs scanningssignaturer
 
 ![Scanningsvinduet](screens/client-scan.png)
 

@@ -211,7 +211,7 @@
     "scanHint": "Scan v2: F7 toggles a live reader that watches the signature area of the game frame (around the centre, a third down) and reads the amber signature badge with on-device OCR about once a second; the value is matched against the reference table and the window names the mineral (or cluster) and what the rock holds. \"Scan now\" reads one full frame. Models ≈ 15 MB, downloaded once. Screenshots never leave this machine.",
     "scan": {
       "windowName": "Scan window",
-      "eyebrow": "Mining scan",
+      "eyebrow": "Scan signature",
       "title": "Scan",
       "idle": "Press the scan hotkey on a scan result.",
       "phase": {
