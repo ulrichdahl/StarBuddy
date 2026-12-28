@@ -211,31 +211,27 @@
     "scanHint": "Scanning v2: F7 slår en live-aflæser til, der holder øje med signaturområdet i spilbilledet (omkring midten, en tredjedel nede) og læser det gule signaturmærke med lokal OCR cirka én gang i sekundet; værdien slås op i referencetabellen, og vinduet navngiver mineralet (eller klyngen) og hvad klippen indeholder. \"Scan nu\" læser ét helt billede. Modeller ≈ 15 MB, hentes én gang. Skærmbilleder forlader aldrig denne maskine.",
     "scan": {
       "windowName": "Scanningsvindue",
-      "eyebrow": "Scanning · v2",
+      "eyebrow": "Minescanning",
       "title": "Scanning",
       "idle": "Tryk på scannings-genvejstasten på et scanningsresultat.",
       "phase": {
         "downloading": "Henter OCR-model {{detail}}…",
         "capturing": "Tager billede…",
-        "ocr": "Læser {{detail}}…",
+        "ocr": "Læser…",
         "error": "Fejlede: {{detail}}"
       },
       "signature": "Signatur {{value}}",
       "massOnly": "Masse aflæst",
-      "noLabels": "Ingen signatur-etiket fundet",
+      "waiting": "Venter på et ping",
+      "noSignature": "Ingen signatur fundet",
+      "noSignatureHint": "Ping en kontakt i scanningstilstand, og scan igen.",
       "sigLabel": "Signatur",
       "massLabel": "Masse",
       "scanNow": "Scan nu",
-      "linesRead_one": "{{count}} linje aflæst",
-      "linesRead_other": "{{count}} linjer aflæst",
-      "nothingRead": "Intet læsbart på skærmen.",
-      "showAll": "Vis alle {{count}} linjer",
-      "showFewer": "Vis færre",
-      "privacy": "Behandlet lokalt — billedet gemmes kun i hukommelsen.",
       "live": "LIVE",
       "liveOn": "Live: til",
       "liveOff": "Live: fra",
-      "liveWaiting": "Holder øje med signaturområdet — ping en kontakt i scanningstilstand.",
+      "liveWaiting": "Ping en kontakt i scanningstilstand.",
       "match": {
         "fps": "Forekomst",
         "roc": "ROC-forekomst",
@@ -262,7 +258,6 @@
         "legendary": "legendarisk"
       },
       "qualityBand": "Q {{from}}–{{to}}",
-      "pinShape": "nål {{shape}}",
       "setup": {
         "title": "Skærmaflæsning er slået fra",
         "start": "Start scanning",
@@ -290,7 +285,7 @@
       },
       "need": {
         "refinery": "Fra titlen WORK ORDER ned til TOTAL COST og PROCESSING TIME, med hele materialetabellen indenfor. Stationens navn læses selv fra toppen af skærmen.",
-        "scan": "Tag kun selve mærket med — jo tættere område, jo mere pålidelig aflæsning."
+        "scan": "Indram stedet, hvor mærket vises, når du pinger. StarBuddy læser også pladsen omkring, fordi mærket flytter sig."
       },
       "hint": "Escape beholder det område, du havde før.",
       "saved": "Den orange kasse er det område der bruges nu"
@@ -847,10 +842,17 @@
     "groupCapture": "Skærmaflæsning",
     "captureNeedsReading": "Disse aflæser spillets vindue: slå skærmaflæsning til først.",
     "area": {
-      "refinery": "Raffinaderiordre-område"
+      "refinery": "Raffinaderiordre-område",
+      "scan": "Minescanningsområde"
     },
-    "areaFramed": "Indrammet: kun den del af skærmen læses",
-    "areaWhole": "Ikke indrammet: StarBuddy leder efter panelet på hele skærmen",
+    "areaFramed": {
+      "refinery": "Indrammet: kun den del af skærmen læses",
+      "scan": "Indrammet: mærket søges omkring det sted"
+    },
+    "areaWhole": {
+      "refinery": "Ikke indrammet: StarBuddy leder efter panelet på hele skærmen",
+      "scan": "Ikke indrammet: mærket søges midt på skærmen"
+    },
     "areaFrame": "Indram område",
     "areaReframe": "Indram igen",
     "areaClear": "Ryd",

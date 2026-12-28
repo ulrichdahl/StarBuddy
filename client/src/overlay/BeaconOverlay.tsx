@@ -14,6 +14,10 @@ interface Beacon {
   name: string;
   /** The exact SolarSystem zone name: system and shard. */
   shard: string;
+  /** The shard's join id (`pub_euw1b_13459838_050`), when it was known. */
+  shard_id: string | null;
+  /** The name the join screen shows (`leveling_galaxy`), when it was known. */
+  shard_name: string | null;
   system: string | null;
   /** The frame its position is in: a planet's (`OOC_…`) or the system's. */
   frame: string;
@@ -29,6 +33,9 @@ interface ServerBeacon {
   id: number | string;
   name: string;
   shard: string;
+  /** Missing from a website older than the fields. */
+  shard_id?: string | null;
+  shard_name?: string | null;
   frame: string;
   pos: [number, number, number];
   system: string | null;
@@ -58,6 +65,8 @@ interface Nav {
 }
 interface Here {
   shard: string;
+  shard_id: string | null;
+  shard_name: string | null;
   system: string | null;
   frame: string;
   pos: [number, number, number];
@@ -329,6 +338,8 @@ const fromServer = (b: ServerBeacon): Beacon => ({
   id: b.id,
   name: b.name,
   shard: b.shard,
+  shard_id: b.shard_id ?? null,
+  shard_name: b.shard_name ?? null,
   system: b.system,
   frame: b.frame,
   pos: b.pos,
@@ -337,6 +348,17 @@ const fromServer = (b: ServerBeacon): Beacon => ({
   owner: b.mine ? null : (b.owner?.name ?? null),
   mine: b.mine,
 });
+
+interface ShardNames {
+  shard_id?: string | null;
+  shard_name?: string | null;
+}
+
+/** `leveling_galaxy · EUW1B 050`: the name, and the region and number of `pub_euw1b_13459838_050`. */
+function shardLabel(s: ShardNames): string {
+  const m = /^[a-z]+_([a-z0-9]+)_\d+_(\d+)$/i.exec(s.shard_id ?? "");
+  return [s.shard_name, m ? `${m[1].toUpperCase()} ${m[2]}` : s.shard_id].filter(Boolean).join(" · ");
+}
 
 /** `Area18` → `Area18 #3` when #1 and #2 are taken. */
 function nextName(area: string, taken: string[]): string {
@@ -356,11 +378,13 @@ const planetOf = (frame: string) => (frame.startsWith("OOC_") ? frame.replace(/^
  */
 function Manage({
   mine,
+  shardOf,
   trackedId,
   onChanged,
   onTracked,
 }: {
   mine: ServerBeacon[];
+  shardOf: (b: ServerBeacon) => ShardNames;
   trackedId: string | null;
   onChanged: () => void;
   onTracked: (b: ServerBeacon | null) => void;
@@ -403,6 +427,7 @@ function Manage({
       {mine.map((b) => {
         const id = String(b.id);
         const edit = editing?.id === id ? editing : null;
+        const on = shardOf(b);
         return (
           <div key={id} className="bc-row">
             {edit ? (
@@ -431,6 +456,11 @@ function Manage({
               <button type="button" className="bc-name" title="Rename" onClick={() => setEditing({ id, name: b.name })}>
                 {b.name}
               </button>
+            )}
+            {!edit && shardLabel(on) && (
+              <span className="mono ov-dim bc-shard" title={on.shard_id ?? undefined}>
+                {shardLabel(on)}
+              </span>
             )}
             <label className="bc-check" title="Org mates can steer to it">
               <input type="checkbox" checked={b.shared} disabled={busy === id} onChange={(e) => void patch(b, { shared: e.target.checked })} />
@@ -596,11 +626,14 @@ export function BeaconOverlay() {
 
   // Tell the website which shard we are on, so an import there can warn.
   const shard = view?.here?.shard ?? null;
+  const shardId = view?.here?.shard_id ?? null;
+  const shardName = view?.here?.shard_name ?? null;
   useEffect(() => {
-    if (!shard || shard === reportedShard.current) return;
-    reportedShard.current = shard;
-    invoke("server_api", { method: "PUT", path: "/api/me/shard", body: { shard } }).catch(() => {});
-  }, [shard]);
+    const now = `${shard} ${shardId} ${shardName}`;
+    if (!shard || now === reportedShard.current) return;
+    reportedShard.current = now;
+    invoke("server_api", { method: "PUT", path: "/api/me/shard", body: { shard, id: shardId, name: shardName } }).catch(() => {});
+  }, [shard, shardId, shardName]);
 
   const here = view?.here ?? null;
   const stale = view?.age != null && view.age > 3;
@@ -648,7 +681,7 @@ export function BeaconOverlay() {
       return;
     }
     const fresh = fromServer(now);
-    if (fresh.name !== beacon.name || fresh.frame !== beacon.frame || fresh.pos.some((v, i) => v !== beacon.pos[i])) {
+    if (fresh.name !== beacon.name || fresh.shard_id !== (beacon.shard_id ?? null) || fresh.shard_name !== (beacon.shard_name ?? null) || fresh.frame !== beacon.frame || fresh.pos.some((v, i) => v !== beacon.pos[i])) {
       invoke<View>("location_track", { beacon: fresh }).then(setView).catch(() => {});
     }
   }, [list, beacon]);
@@ -661,6 +694,8 @@ export function BeaconOverlay() {
       const body = {
         name: name.trim() || here.area,
         shard: here.shard,
+        shard_id: here.shard_id,
+        shard_name: here.shard_name,
         frame: here.frame,
         pos: here.pos,
         system: here.system,
@@ -718,6 +753,12 @@ export function BeaconOverlay() {
       ? `${beacon.name} is ${/ L\d+$/.test(place) ? "at" : "on"} ${place}. Fly there to get directions.`
       : `${beacon.name} is on a planet you are not near. Fly there to get directions.`;
   }
+  // What is not known of a beacon's shard, from this one when it is the same.
+  const shardOf = (b: ShardNames & { shard: string }): ShardNames => {
+    const same = here && b.shard === here.shard ? here : null;
+    return { shard_id: b.shard_id ?? same?.shard_id, shard_name: b.shard_name ?? same?.shard_name };
+  };
+  const beaconShard = beacon && shardOf(beacon);
   const shardNote =
     beacon && view?.beacon_warning === "shard"
       ? "Set on another shard: the spot is the same, but what was left there may not be."
@@ -797,6 +838,18 @@ export function BeaconOverlay() {
       {shardNote && <p className="ov-p ov-warn">{shardNote}</p>}
       {stale && view?.status === "ok" && <p className="ov-p ov-dim">Position lost {Math.round(view.age ?? 0)} s ago.</p>}
 
+      {beaconShard && shardLabel(beaconShard) && (
+        <div className="bc-status ov-dim" title={beaconShard.shard_id ?? undefined}>
+          <span>Beacon's shard</span>
+          <span className="mono">{shardLabel(beaconShard)}</span>
+        </div>
+      )}
+      {here && shardLabel(here) && (
+        <div className="bc-status ov-dim" title={here.shard_id ?? undefined}>
+          <span>Your shard</span>
+          <span className="mono">{shardLabel(here)}</span>
+        </div>
+      )}
       <div className="bc-status ov-dim">
         <span>{here ? here.area : "—"}</span>
         <span className="mono">{view?.speed != null ? speed(view.speed) : ""}</span>
@@ -870,6 +923,7 @@ export function BeaconOverlay() {
       {managing && list && (
         <Manage
           mine={mine}
+          shardOf={shardOf}
           trackedId={beacon?.id != null ? String(beacon.id) : null}
           onChanged={load}
           onTracked={(b) => track(b ? fromServer(b) : null)}
@@ -888,8 +942,8 @@ export function BeaconOverlay() {
       </div>
       {details && view && (
         <pre className="bc-raw">
-          {here && `${here.shard} · ${here.frame}\n${here.pos.map((v) => v.toFixed(0)).join(" ")} m\n${here.server ?? ""}\n`}
-          {beacon && `beacon ${beacon.shard} · ${beacon.frame}${beacon.owner ? ` · by ${beacon.owner}` : ""}\n`}
+          {here && `${here.shard_id ?? "shard unknown"}\n${here.shard} · ${here.frame}\n${here.pos.map((v) => v.toFixed(0)).join(" ")} m\n${here.server ?? ""}\n`}
+          {beacon && `beacon ${beaconShard?.shard_id ?? "shard unknown"}\n${beacon.shard} · ${beacon.frame}${beacon.owner ? ` · by ${beacon.owner}` : ""}\n`}
           {view.held && "holding: last readings did not add up\n"}
           {view.lines.join("\n")}
         </pre>

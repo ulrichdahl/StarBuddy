@@ -69,6 +69,30 @@ class BeaconTest extends TestCase
         $this->assertSame(['Rock', 'Area18 2'], array_column($this->getJson('/api/beacons')->json('data'), 'name'));
     }
 
+    public function test_a_beacon_and_the_player_carry_the_shards_id_and_name(): void
+    {
+        $me = $this->player();
+        $shard = ['shard_id' => 'pub_euw1b_13459838_050', 'shard_name' => 'leveling_galaxy'];
+        $this->actingAs($me)->postJson('/api/beacons', $this->beacon($shard))->assertCreated()
+            ->assertJsonPath('data.shard_id', $shard['shard_id'])->assertJsonPath('data.shard_name', $shard['shard_name']);
+        // An older client sends neither, and the name is not always known.
+        $this->postJson('/api/beacons', $this->beacon())->assertCreated()
+            ->assertJsonPath('data.shard_id', null)->assertJsonPath('data.shard_name', null);
+        foreach (['shard_id', 'shard_name'] as $field) {
+            $this->postJson('/api/beacons', $this->beacon([$field => str_repeat('x', 129)]))->assertJsonValidationErrors($field);
+        }
+
+        // They go along in an export file.
+        $file = ['format' => 'starbuddy-beacons', 'version' => 1, 'beacons' => [$this->beacon($shard)]];
+        $this->postJson('/api/beacons/import', $file)->assertCreated()
+            ->assertJsonPath('data.0.shard_id', $shard['shard_id'])->assertJsonPath('data.0.shard_name', $shard['shard_name']);
+
+        $this->putJson('/api/me/shard', ['shard' => self::SHARD, 'id' => $shard['shard_id'], 'name' => $shard['shard_name']])
+            ->assertOk()->assertJsonPath('id', $shard['shard_id'])->assertJsonPath('name', $shard['shard_name']);
+        // Another shard, from an older client, does not keep the last one's.
+        $this->putJson('/api/me/shard', ['shard' => 'SolarSystem_1'])->assertOk()->assertJsonPath('id', null)->assertJsonPath('name', null);
+    }
+
     public function test_a_beacon_is_validated_strictly(): void
     {
         $me = $this->player();
@@ -141,7 +165,7 @@ class BeaconTest extends TestCase
     public function test_the_client_reports_its_shard(): void
     {
         $me = $this->player();
-        $this->actingAs($me)->getJson('/api/me/shard')->assertOk()->assertExactJson(['shard' => null, 'at' => null]);
+        $this->actingAs($me)->getJson('/api/me/shard')->assertOk()->assertExactJson(['shard' => null, 'id' => null, 'name' => null, 'at' => null]);
 
         $this->putJson('/api/me/shard', ['shard' => 'pub_euw1b'])->assertJsonValidationErrors('shard');
         $this->putJson('/api/me/shard', ['shard' => self::SHARD])->assertOk()->assertJsonPath('shard', self::SHARD);

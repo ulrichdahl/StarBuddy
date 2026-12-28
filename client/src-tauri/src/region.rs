@@ -192,6 +192,7 @@ pub fn region_selected(
     if purpose == Purpose::Scan {
         crate::scan::region_changed(&app);
     }
+    log::info!("{} area framed: {area:?}", purpose.name());
     // Settings shows whether an area is framed, and the selector is another window.
     let _ = app.emit("region-changed", purpose.name());
     Ok(Some(area))
@@ -203,7 +204,8 @@ pub fn region_current(app: AppHandle, purpose: String) -> Result<Option<ScanRegi
     Ok(current(&app, &Purpose::parse(&purpose)?))
 }
 
-/// Forget a framed area; the capture falls back to the whole frame.
+/// Forget a framed area; the capture falls back to the whole frame, the scan
+/// to its default area.
 #[tauri::command]
 pub fn region_clear(app: AppHandle, purpose: String) -> Result<(), String> {
     let purpose = Purpose::parse(&purpose)?;
@@ -216,6 +218,7 @@ pub fn region_clear(app: AppHandle, purpose: String) -> Result<(), String> {
     if purpose == Purpose::Scan {
         crate::scan::region_changed(&app);
     }
+    log::info!("{} area cleared", purpose.name());
     let _ = app.emit("region-changed", purpose.name());
     Ok(())
 }

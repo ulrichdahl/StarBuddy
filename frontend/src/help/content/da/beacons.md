@@ -2,7 +2,7 @@
 
 Siden Beacons viser de beacons, du har sat i desktop-klienten, og dem dine org-kammerater deler med dig. Du sætter beacons i klienten, ikke her. Se [Beacons i klienten](client-beacons).
 
-Et sted har de samme koordinater på alle spil-shards, men det, spillere har efterladt der, findes kun på den shard, beaconen blev sat på. Siden viser, hvilken shard din klient sidst meldte, og markerer beacons på en anden shard med `Anden shard`. Shard-kolonnen viser de sidste fire cifre; peg på den for at se hele navnet.
+Et sted har de samme koordinater på alle spil-shards, men det, spillere har efterladt der, findes kun på den shard, beaconen blev sat på. Siden viser, hvilken shard din klient sidst meldte, og markerer beacons på en anden shard med `Anden shard`. Shard-kolonnen viser region og nummer, for eksempel `EUW1B 050`; peg på den for at se hele id'et. En beacon, der er sat med en ældre klient, viser måske kun de sidste fire cifre af shardens interne nummer.
 
 ## Dine beacons
 

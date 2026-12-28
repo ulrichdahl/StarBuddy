@@ -211,31 +211,27 @@
     "scanHint": "Scan v2: F7 toggles a live reader that watches the signature area of the game frame (around the centre, a third down) and reads the amber signature badge with on-device OCR about once a second; the value is matched against the reference table and the window names the mineral (or cluster) and what the rock holds. \"Scan now\" reads one full frame. Models ≈ 15 MB, downloaded once. Screenshots never leave this machine.",
     "scan": {
       "windowName": "Scan window",
-      "eyebrow": "Scan · v2",
+      "eyebrow": "Mining scan",
       "title": "Scan",
       "idle": "Press the scan hotkey on a scan result.",
       "phase": {
         "downloading": "Downloading OCR model {{detail}}…",
         "capturing": "Capturing…",
-        "ocr": "Reading {{detail}}…",
+        "ocr": "Reading…",
         "error": "Failed: {{detail}}"
       },
       "signature": "Signature {{value}}",
       "massOnly": "Mass read",
-      "noLabels": "No signature label found",
+      "waiting": "Waiting for a ping",
+      "noSignature": "No signature found",
+      "noSignatureHint": "Ping a contact in scan mode, then scan again.",
       "sigLabel": "Signature",
       "massLabel": "Mass",
       "scanNow": "Scan now",
-      "linesRead_one": "{{count}} line read",
-      "linesRead_other": "{{count}} lines read",
-      "nothingRead": "Nothing readable on screen.",
-      "showAll": "Show all {{count}} lines",
-      "showFewer": "Show fewer",
-      "privacy": "Processed locally — the capture is kept in memory only.",
       "live": "LIVE",
       "liveOn": "Live: on",
       "liveOff": "Live: off",
-      "liveWaiting": "Watching the signature area — ping a contact in scan mode.",
+      "liveWaiting": "Ping a contact in scan mode.",
       "match": {
         "fps": "Deposit",
         "roc": "ROC deposit",
@@ -262,7 +258,6 @@
         "legendary": "legendary"
       },
       "qualityBand": "Q {{from}}–{{to}}",
-      "pinShape": "pin {{shape}}",
       "setup": {
         "title": "Screen capture is off",
         "start": "Start scanning",
@@ -290,7 +285,7 @@
       },
       "need": {
         "refinery": "From the WORK ORDER title down to TOTAL COST and PROCESSING TIME, with the whole materials table inside. The station name is read from the top of the screen by itself.",
-        "scan": "Frame the badge only — the tighter the area, the more reliable the read."
+        "scan": "Frame where the badge shows when you ping. StarBuddy also reads the space around it, because the badge moves."
       },
       "hint": "Escape keeps the area you had before.",
       "saved": "The orange box is the area in use now"
@@ -847,10 +842,17 @@
     "groupCapture": "Screen capture",
     "captureNeedsReading": "These read the game's window: turn screen reading on first.",
     "area": {
-      "refinery": "Refinery order area"
+      "refinery": "Refinery order area",
+      "scan": "Mining scan area"
     },
-    "areaFramed": "Framed: only that part of the screen is read",
-    "areaWhole": "Not framed: StarBuddy looks for the panel on the whole screen",
+    "areaFramed": {
+      "refinery": "Framed: only that part of the screen is read",
+      "scan": "Framed: the badge is looked for around that spot"
+    },
+    "areaWhole": {
+      "refinery": "Not framed: StarBuddy looks for the panel on the whole screen",
+      "scan": "Not framed: the badge is looked for mid-screen"
+    },
     "areaFrame": "Frame area",
     "areaReframe": "Frame again",
     "areaClear": "Clear",

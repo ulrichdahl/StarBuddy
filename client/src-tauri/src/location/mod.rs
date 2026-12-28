@@ -63,6 +63,13 @@ pub struct Beacon {
     pub name: String,
     /// The SolarSystem zone's exact name: system and shard.
     pub shard: String,
+    /// The shard by the id the game joins it with (`pub_euw1b_13459838_050`),
+    /// when it was known.
+    #[serde(default)]
+    pub shard_id: Option<String>,
+    /// The name the join screen shows for it (`leveling_galaxy`), when known.
+    #[serde(default)]
+    pub shard_name: Option<String>,
     /// The star system's name, `Stanton`, when it was known.
     #[serde(default)]
     pub system: Option<String>,
@@ -85,6 +92,11 @@ pub struct Beacon {
 #[derive(Serialize, Clone, Default)]
 pub struct Here {
     pub shard: String,
+    /// The shard's join id, from the game's telemetry or its log.
+    pub shard_id: Option<String>,
+    /// Its name, from the telemetry's field for it. The game leaves that empty
+    /// (seen on 5.0 LIVE), and neither the log nor r_DisplayInfo has it.
+    pub shard_name: Option<String>,
     pub system: Option<String>,
     pub frame: String,
     pub pos: [f64; 3],
@@ -148,6 +160,8 @@ struct State {
     shard_systems: std::collections::HashMap<String, std::collections::HashMap<String, u32>>,
     /// Game.log's last location: its code and the name players see.
     log_place: Option<(String, String)>,
+    /// The shard Game.log last joined.
+    log_shard: Option<String>,
 }
 
 /// A `SolarSystem_<n>` read with a digit or two wrong, put right. While
@@ -196,6 +210,8 @@ fn here(state: &State) -> Option<Here> {
     let place = places::name(&frame.name);
     Some(Here {
         shard: system.name.clone(),
+        shard_id: telemetry::info().and_then(|i| i.shard).or_else(|| state.log_shard.clone()),
+        shard_name: telemetry::info().filter(|i| i.shard.is_some()).and_then(|i| i.shard_name).filter(|n| !n.is_empty()),
         system: fix.system_name().or_else(|| state.systems.get(&system.name).cloned()),
         frame: frame.name.clone(),
         pos: frame.pos,
@@ -318,6 +334,7 @@ fn pass(app: &AppHandle) {
         let mut state = STATE.lock_or_recover();
         state.view.status = status;
         state.log_place = session.as_ref().and_then(|s| s.location_code.clone().zip(s.location.clone()));
+        state.log_shard = session.as_ref().and_then(|s| s.shard.clone());
         if let Some((fix, lines, ms, cap)) = read {
             state.view.lines = lines.clone();
             record = Some((cap, fix.clone(), lines, ms));

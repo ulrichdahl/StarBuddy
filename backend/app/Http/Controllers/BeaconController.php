@@ -118,15 +118,29 @@ class BeaconController extends Controller
     {
         $user = $request->user();
 
-        return ['shard' => $user->current_shard, 'at' => $user->current_shard_at?->toIso8601String()];
+        return [
+            'shard' => $user->current_shard,
+            'id' => $user->current_shard_id,
+            'name' => $user->current_shard_name,
+            'at' => $user->current_shard_at?->toIso8601String(),
+        ];
     }
 
-    /** PUT /api/me/shard, from the client: the SolarSystem zone it is on now, or null. */
+    /** PUT /api/me/shard, from the client: the SolarSystem zone it is on now, or null, and the shard's join id and name when known. */
     public function updateShard(Request $request)
     {
-        $data = $request->validate(['shard' => ['present', 'nullable', 'string', 'max:64', 'regex:/^SolarSystem_\d+$/']]);
+        $data = $request->validate([
+            'shard' => ['present', 'nullable', 'string', 'max:64', 'regex:/^SolarSystem_\d+$/'],
+            'id' => ['nullable', 'string', 'max:128'],
+            'name' => ['nullable', 'string', 'max:128'],
+        ]);
         $user = $request->user();
-        $user->forceFill(['current_shard' => $data['shard'], 'current_shard_at' => now()])->save();
+        $user->forceFill([
+            'current_shard' => $data['shard'],
+            'current_shard_id' => $data['shard'] === null ? null : ($data['id'] ?? null),
+            'current_shard_name' => $data['shard'] === null ? null : ($data['name'] ?? null),
+            'current_shard_at' => now(),
+        ])->save();
 
         return $this->showShard($request);
     }
@@ -143,6 +157,8 @@ class BeaconController extends Controller
         return [
             $p.'name' => ['required', 'string', 'max:80'],
             $p.'shard' => ['required', 'string', 'max:64', 'regex:/^SolarSystem_\d+$/'],
+            $p.'shard_id' => ['nullable', 'string', 'max:128'],
+            $p.'shard_name' => ['nullable', 'string', 'max:128'],
             $p.'frame' => ['required', 'string', 'max:120'],
             $p.'pos' => ['required', 'array', 'list', 'size:3'],
             $p.'pos.*' => ['required', $finite],
@@ -158,6 +174,8 @@ class BeaconController extends Controller
         return [
             'name' => $row['name'],
             'shard' => $row['shard'],
+            'shard_id' => $row['shard_id'] ?? null,
+            'shard_name' => $row['shard_name'] ?? null,
             'frame' => $row['frame'],
             'pos_x' => (float) $row['pos'][0],
             'pos_y' => (float) $row['pos'][1],
