@@ -5,6 +5,22 @@ since the last live release inside the client instead. The live release
 workflow uses the matching section below as the GitHub release notes, and
 the client shows it under "What's new".
 
+## 1.4.0 — 2026-12-28
+
+**A helmet alarm for EVA, mission cooldowns, every pool mission with its rank and reputation, and kills you cannot miss.**
+
+### New
+
+- **HELMET! alarm.** Step out into EVA, or into air that cannot be breathed, with no helmet on, and the status window opens with a big blinking alarm. It goes away when the helmet is on.
+- **Mission cooldowns.** When you finish a mission that has a personal cooldown, the pool window counts it down: yellow "might be ready" once the shortest cooldown has passed, green "Ready again" when it surely has. Ready missions stay listed for 15 minutes.
+- **Every pool mission listed** in the blueprint pool window, with the rank it needs, where it is offered and the reputation it pays.
+- **Kills show on Home and in the status window,** in red with a skull, so a kill never looks like an ordinary status.
+- **The location window is a full feature,** no longer experimental.
+
+### Fixed
+
+- **Library updates** for the website and the client.
+
 ## 1.3.1 — 2026-12-27
 
 **Screen reading waits for the game's window, and 5.0 recipes the wiki has not published yet.**
