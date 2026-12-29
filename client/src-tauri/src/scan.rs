@@ -99,6 +99,22 @@ impl Default for ScanRegion {
 impl ScanRegion {
     /// The whole frame, for a reader the player has not framed an area for.
     pub const WHOLE: ScanRegion = ScanRegion { x: 0.0, y: 0.0, w: 1.0, h: 1.0 };
+
+    /// The area round a framed badge: the same middle, at least the default
+    /// area's size, moved in where it would pass the frame's edge.
+    ///
+    /// The badge drifts with the contact and grows with its number. Framed
+    /// tight, it is outside its own area for most of a session.
+    fn with_room(self) -> ScanRegion {
+        let least = ScanRegion::default();
+        let side = |at: f32, len: f32, least: f32| {
+            let long = len.max(least).min(1.0);
+            ((at + len / 2.0 - long / 2.0).clamp(0.0, 1.0 - long), long)
+        };
+        let (x, w) = side(self.x, self.w, least.w);
+        let (y, h) = side(self.y, self.h, least.h);
+        ScanRegion { x, y, w, h }
+    }
 }
 
 #[derive(Serialize, Clone, Debug)]
@@ -1003,8 +1019,9 @@ pub fn live_start(app: &AppHandle) -> bool {
 /// does not.
 const LIVE_RATE_HZ: f32 = 2.0;
 
+/// The area the scan reads: round the badge the player framed, or the default.
 pub fn current_region(app: &AppHandle) -> ScanRegion {
-    crate::load_client_prefs(app).scan_region.unwrap_or_default()
+    crate::load_client_prefs(app).scan_region.unwrap_or_default().with_room()
 }
 
 /// Whether the live signature scan is running.
@@ -1186,6 +1203,24 @@ mod tests {
     }
 
     use super::*;
+
+    #[test]
+    fn a_tight_scan_area_is_given_room() {
+        let near = |a: ScanRegion, b: ScanRegion| {
+            [(a.x, b.x), (a.y, b.y), (a.w, b.w), (a.h, b.h)].iter().all(|(a, b)| (a - b).abs() < 1e-5)
+        };
+        let least = ScanRegion::default();
+        // Framed to the badge itself, 80×31 px of 3440×1440.
+        let tight = ScanRegion { x: 0.4878, y: 0.3382, w: 0.0233, h: 0.0215 };
+        assert!(near(tight.with_room(), ScanRegion { x: 0.39945, y: 0.27895, w: least.w, h: least.h }));
+        // At the edge it moves in rather than shrink.
+        let corner = ScanRegion { x: 0.97, y: 0.0, w: 0.03, h: 0.03 };
+        assert!(near(corner.with_room(), ScanRegion { x: 1.0 - least.w, y: 0.0, w: least.w, h: least.h }));
+        // A bigger one is the player's own, and the default is itself.
+        let wide = ScanRegion { x: 0.1, y: 0.1, w: 0.6, h: 0.5 };
+        assert!(near(wide.with_room(), wide));
+        assert!(near(least.with_room(), least));
+    }
 
     #[test]
     fn numbers_and_labels() {

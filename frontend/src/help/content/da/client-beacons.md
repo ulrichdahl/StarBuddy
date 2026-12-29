@@ -72,4 +72,6 @@ Du kan ændre dine svar under `Indstillinger` › `Spilinstallation` › `Spilin
 
 Hver gruppe af spilservere (*shard*) har sin egen kopi af universet. Et steds koordinater er de samme på alle shards, men det, spillere har efterladt der, er ikke: et skib, en kasse eller et vragsted findes kun på den shard, det var på. En beacon, der er sat på en anden shard, viser en advarsel, og du kan stadig styre mod den. En beacon i et andet stjernesystem giver ingen vejvisning.
 
+Vinduet viser din shard og beaconens med region og nummer, for eksempel `EUW1B 050`; peg på det for at se hele det id, spillet forbinder med (`pub_euw1b_13459838_050`). `My beacons` viser det for hver beacon. Id'et kommer fra spillets log eller telemetri. En beacon, der er sat med en ældre klient, har intet id og viser det kun, mens du er på dens shard.
+
 Klienten fortæller hjemmesiden, hvilken shard du er på, så siden [Beacons](beacons) kan markere beacons på andre shards.

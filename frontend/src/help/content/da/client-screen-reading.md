@@ -1,6 +1,6 @@
 # Skærmaflæsning
 
-Klienten kan læse to paneler i spillet for dig: raffinaderiordrer og signaturer fra minescanninger. Al aflæsning sker på din egen maskine. Billederne bliver læst og smidt væk, og intet forlader din computer, medmindre du sender det.
+Klienten kan læse to paneler i spillet for dig: raffinaderiordrer og scanningssignaturer. Al aflæsning sker på din egen maskine. Billederne bliver læst og smidt væk, og intet forlader din computer, medmindre du sender det.
 
 ## Slå skærmaflæsning til
 
@@ -36,7 +36,7 @@ Vil du indramme det i hånden, så tryk `Vælg område` dér, eller gå til `Ind
 
 Flytter panelet sig senere ud af dit område, f.eks. efter et skift af opløsning, finder klienten det én gang på hele skærmen og spørger **Brug, hvor arbejdsordren er nu?**
 
-## Læs minescanninger
+## Læs scanningssignaturer
 
 ![Scanningsvinduet](screens/client-scan.png)
 
@@ -56,7 +56,7 @@ Kan skærmaflæsning ikke starte, viser scanningsvinduet **Skærmaflæsning er s
 
 Et scanningsvindue, der stod åbent, da klienten lukkede, kommer igen ved opstart, men venter på `Start scanning`.
 
-Er der ikke indrammet et scanningsområde, siger vinduet, at mærket søges midt på skærmen. Med `Indram område` trækker du hen over mærkets plads, så aflæsningen bliver mere sikker.
+Klienten søger mærket midt på skærmen. Vises det et andet sted på din skærm, så gå til `Indstillinger` › `Skærmaflæsning` › **Scanningssignatur-område** › `Indram område`, og træk hen over dets plads. Klienten læser også pladsen omkring, fordi mærket flytter sig med kontakten. `Indram igen` erstatter området, og `Ryd` går tilbage til midten af skærmen.
 
 Forekomster på jorden og vragrester viser kun deres størrelse i signaturen: mineralet afhænger af, hvor du er.
 

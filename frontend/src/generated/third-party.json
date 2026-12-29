@@ -1474,7 +1474,7 @@
   },
   {
    "name": "egulias/email-validator",
-   "version": "4.0.5",
+   "version": "4.0.7",
    "license": "MIT",
    "url": "https://github.com/egulias/EmailValidator"
   },
@@ -1678,7 +1678,7 @@
   },
   {
    "name": "predis/predis",
-   "version": "3.8.2",
+   "version": "3.9.0",
    "license": "MIT",
    "url": "https://github.com/predis/predis"
   },

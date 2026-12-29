@@ -2,7 +2,7 @@
 
 The Beacons page lists the location beacons you set in the desktop client, and the ones your org mates share with you. You set beacons in the client, not here. See [Location beacons](client-beacons).
 
-A place has the same coordinates on every game shard, but what players left there exists only on the shard it was set on. The page says which shard your client last reported, and marks beacons on another shard with `Other shard`. The shard column shows the last four digits; point at it to see the full name.
+A place has the same coordinates on every game shard, but what players left there exists only on the shard it was set on. The page says which shard your client last reported, and marks beacons on another shard with `Other shard`. The shard column shows the region and number, such as `EUW1B 050`; point at it to see the full id. A beacon set with an older client may show only the last four digits of the shard's internal number.
 
 ## Your beacons
 

@@ -144,6 +144,10 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.bc-shard {
+  white-space: nowrap;
+  font-size: 11px;
+}
 .bc-name:hover {
   text-decoration: underline dotted;
 }

@@ -49,7 +49,7 @@ Without the client you miss what only it can do, because it runs beside the game
 - **Points for your org.** Points come only from the game's own log, which the client sends. Without it, your missions, refinery jobs and travel score nothing.
 - **Blueprints added by themselves** when the game says you got one, and the ones you already had, read from old logs.
 - **Refinery orders read off the screen** with `F8`, instead of typed in.
-- **Mining scans read** with `F7`: what a rock holds.
+- **Scan signatures read** with `F7`: what a rock holds.
 - **Windows over the game:** server status, your refinery orders, shopping list and points, without leaving the game.
 - **Game status for your org:** whether you play, where and in which ship, if you choose to share it.
 

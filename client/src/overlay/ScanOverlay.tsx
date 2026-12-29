@@ -6,24 +6,6 @@ import { OverlayWindow } from "./OverlayWindow";
 import { listenFailed } from "../listen";
 import type { Reading } from "../main-window/types";
 
-interface OcrLine {
-  text: string;
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-}
-
-interface Badge {
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-  value: number;
-  text: string;
-  shape?: number;
-}
-
 /** One ledger row: a mineral's band in the rock. */
 interface SigRow {
   name: string;
@@ -54,33 +36,16 @@ interface SigMatch {
   rows: SigRow[];
 }
 
-interface ScanResult {
-  captured_at: number;
-  source: string;
-  width: number;
-  height: number;
-  elapsed_ms: number;
-  lines: OcrLine[];
-  numbers: number[];
-  badges?: Badge[];
-  signature: number | null;
-  mass: number | null;
-  matches?: SigMatch[];
-}
-
 interface LiveReading {
   at: number;
   signature: number | null;
   matches: SigMatch[];
-  badges: Badge[];
-  region_px: [number, number, number, number];
-  elapsed_ms: number;
 }
 
 interface ScanStatus {
-  phase: "idle" | "downloading" | "capturing" | "ocr" | "done" | "error";
+  /** `error`, or something with nothing to say (`idle`). */
+  phase: string;
   detail: string;
-  progress: number | null;
 }
 
 /**
@@ -91,36 +56,25 @@ interface ScanStatus {
  */
 export function ScanOverlay() {
   const { t, i18n } = useTranslation();
-  const [result, setResult] = useState<ScanResult | null>(null);
-  const [status, setStatus] = useState<ScanStatus>({ phase: "idle", detail: "", progress: null });
-  const [showAll, setShowAll] = useState(false);
+  const [status, setStatus] = useState<ScanStatus>({ phase: "idle", detail: "" });
   const [live, setLive] = useState(false);
   const [reading, setReading] = useState<LiveReading | null>(null);
   // Screen capture, which everything here reads through. Opening the window
   // switches it and the live scan on; when that cannot happen the setup card
   // says why and offers the one step that fixes it.
   const [screen, setScreen] = useState<Reading | null>(null);
-  const [framed, setFramed] = useState(true);
   const [gameWindows, setGameWindows] = useState<string[]>([]);
   const [pick, setPick] = useState("");
   const [starting, setStarting] = useState(false);
 
   useEffect(() => {
-    const failed = listenFailed((detail) => setStatus({ phase: "error", detail, progress: null }));
-    invoke<ScanResult | null>("scan_last").then((r) => r && setResult(r)).catch(() => {});
+    const failed = listenFailed((detail) => setStatus({ phase: "error", detail }));
     invoke<boolean>("scan_live_running").then(setLive).catch(() => {});
     invoke<Reading>("screen_reading").then(setScreen).catch(() => {});
-    const checkFramed = () =>
-      invoke<unknown>("region_current", { purpose: "scan" })
-        .then((r) => setFramed(r !== null))
-        .catch(() => {});
-    void checkFramed();
     const subs = [
       listen<ScanStatus>("scan-status", (e) => setStatus(e.payload)).catch(failed),
-      listen<ScanResult>("scan-result", (e) => setResult(e.payload)).catch(failed),
       listen<boolean>("scan-live-state", (e) => setLive(e.payload)).catch(failed),
       listen<Reading>("screen-reading", (e) => setScreen(e.payload)).catch(failed),
-      listen<string>("region-changed", (e) => e.payload === "scan" && void checkFramed()).catch(failed),
       listen<LiveReading>("scan-live", (e) => {
         // Keep the last reading that had a signature; a frame without one
         // (badge moved out, HUD hidden) must not blank the window.
@@ -128,7 +82,7 @@ export function ScanOverlay() {
           setReading(e.payload);
           // A reading after a capture error clears the error state — the
           // accent must follow the reading, not a stale failure.
-          setStatus((s) => (s.phase === "error" ? { phase: "idle", detail: "", progress: null } : s));
+          setStatus((s) => (s.phase === "error" ? { phase: "idle", detail: "" } : s));
         }
       }).catch(failed),
     ];
@@ -137,14 +91,9 @@ export function ScanOverlay() {
     };
   }, []);
 
-  const busy = status.phase === "downloading" || status.phase === "capturing" || status.phase === "ocr";
-  // A refusal (reading not on, no capture area) says what to do about it, so
+  // A refusal (reading not on) says what to do about it, so
   // it goes where the scan's own errors go rather than being swallowed.
-  const showError = (e: unknown) => setStatus({ phase: "error", detail: String(e), progress: null });
-  const scanNow = () => {
-    if (busy) return;
-    void invoke("scan_now").catch(showError);
-  };
+  const showError = (e: unknown) => setStatus({ phase: "error", detail: String(e) });
   const toggleLive = () => void invoke<boolean>("scan_live_toggle").then(setLive).catch(showError);
 
   // Windows: the game is picked from a list drawn here; elsewhere the
@@ -166,19 +115,8 @@ export function ScanOverlay() {
       .catch(() => {})
       .finally(() => setStarting(false));
   };
-  const frameArea = () => void invoke("region_select", { purpose: "scan" }).catch(showError);
 
-  // Idle means "nothing to say". The instruction to press the hotkey is only
-  // true when nothing is watching the screen: while live runs, the box has to
-  // say it is waiting for a reading, not ask for the key that started it.
-  const phaseText =
-    status.phase === "idle"
-      ? result || live
-        ? null
-        : t("overlay.scan.idle")
-      : status.phase === "done"
-        ? null
-        : t(`overlay.scan.phase.${status.phase}`, { detail: status.detail });
+  const failure = status.phase === "error" ? t("overlay.scan.phase.error", { detail: status.detail }) : null;
 
   const fmt = (n: number) => n.toLocaleString(i18n.language);
   const range = (r: [number, number]) => `${fmt(r[0])}–${fmt(r[1])}%`;
@@ -192,17 +130,14 @@ export function ScanOverlay() {
   const qband = (qs: number[]) =>
     qs.length > 0 ? t("overlay.scan.qualityBand", { from: fmt(Math.min(...qs)), to: fmt(Math.max(...qs)) }) : "—";
 
-  // The reading on display: the live loop while it runs, else the last "Scan now".
-  const useLive = live && reading !== null;
-  const sig = useLive ? reading!.signature : result?.signature ?? null;
-  const matches: SigMatch[] = useLive ? reading!.matches : result?.matches ?? [];
+  // The live scan's last reading, which stays when the scan is switched off.
+  const sig = reading?.signature ?? null;
+  const matches: SigMatch[] = reading?.matches ?? [];
   const best = matches[0] ?? null;
   const others = matches.slice(1);
-  const at = useLive ? reading!.at : result?.captured_at;
-  const atText = at ? new Date(at).toLocaleTimeString(i18n.language, { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : null;
+  const atText = reading ? new Date(reading.at).toLocaleTimeString(i18n.language, { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : null;
   const dominant = best?.rows.find((r) => r.dominant) ?? null;
 
-  const found = sig !== null || (result !== null && result.mass !== null);
   // Title: the mineral / kind, then the count in grey at the same size.
   const title =
     best !== null ? (
@@ -212,19 +147,18 @@ export function ScanOverlay() {
       </span>
     ) : sig !== null ? (
       t("overlay.scan.match.unknown")
-    ) : found && result ? (
-      t("overlay.scan.massOnly")
-    ) : result ? (
-      t("overlay.scan.noLabels")
+    ) : live ? (
+      t("overlay.scan.waiting")
     ) : (
       t("overlay.scan.title")
     );
+  // What to do next, while there is nothing to show.
+  const hint = t(live ? "overlay.scan.liveWaiting" : "overlay.scan.idle");
   const liveButton = (
     <button type="button" className={`ov-btn${live ? " on" : ""}`} onClick={toggleLive}>
       {live ? t("overlay.scan.liveOn") : t("overlay.scan.liveOff")}
     </button>
   );
-  const shown = showAll ? result?.lines ?? [] : (result?.lines ?? []).slice(0, 8);
 
   // The row above the ledger: rarity chip, raw signature, resistance.
   const rarityRow =
@@ -312,11 +246,11 @@ export function ScanOverlay() {
     <OverlayWindow
       name="scan"
       displayName={t("overlay.scan.windowName")}
-      accent={status.phase === "error" ? "ov-accent-down" : found ? "ov-accent-ok" : "ov-accent-none"}
+      accent={status.phase === "error" ? "ov-accent-down" : sig !== null ? "ov-accent-ok" : "ov-accent-none"}
       eyebrow={live ? `${t("overlay.scan.eyebrow")} · ${t("overlay.scan.live")}` : t("overlay.scan.eyebrow")}
       title={title}
       firstBox={
-        <div className={`ov-box${found ? " acc" : ""}`}>
+        <div className={`ov-box${sig !== null ? " acc" : ""}`}>
           {rarityRow !== null ? (
             <div className="ov-rar" style={{ flex: 1 }}>
               {rarityRow}
@@ -327,20 +261,9 @@ export function ScanOverlay() {
               <span className="mono big">{fmt(sig)}</span>
               <span className="push">{liveButton}</span>
             </>
-          ) : phaseText ? (
-            <>
-              <span>{phaseText}</span>
-              {status.progress !== null && <span className="mono push">{Math.round(status.progress * 100)}%</span>}
-            </>
-          ) : found ? (
-            <>
-              <span className="lbl">{t("overlay.scan.massLabel")}</span>
-              <span className="mono">{fmt(result!.mass!)}</span>
-              <span className="push">{liveButton}</span>
-            </>
           ) : (
             <>
-              <span>{live ? t("overlay.scan.liveWaiting") : result ? t("overlay.scan.linesRead", { count: result.lines.length }) : t("overlay.scan.idle")}</span>
+              <span>{failure ?? hint}</span>
               <span className="push">{liveButton}</span>
             </>
           )}
@@ -356,19 +279,11 @@ export function ScanOverlay() {
           )}
           {dominant?.rarity && <span className={`ov-strip-item ov-chip ov-rarity ov-rarity-${dominant.rarity}`}>{t(`overlay.scan.rarity.${dominant.rarity}`, dominant.rarity)}</span>}
           {best === null && sig !== null && <span className="mono ov-count ov-strip-item">{fmt(sig)}</span>}
-          <span className="ov-muted ov-strip-item">{phaseText ?? (live ? (sig === null ? t("overlay.scan.liveWaiting") : "") : result && sig === null ? t("overlay.scan.linesRead", { count: result.lines.length }) : "")}</span>
+          <span className="ov-muted ov-strip-item">{failure ?? (sig === null ? hint : "")}</span>
           <span className="ov-strip-item">{liveButton}</span>
         </>
       }
     >
-      {!framed && (
-        <div className="ov-row ov-setup-row">
-          <span className="ov-dim" style={{ flex: "1 1 0", minWidth: 0 }}>{t("overlay.scan.setup.frame")}</span>
-          <button type="button" className="ov-btn push" onClick={frameArea}>
-            {t("overlay.scan.setup.frameButton")}
-          </button>
-        </div>
-      )}
       {screen?.border_refused && <p className="ov-p ov-dim">{t("overlay.scan.setup.border")}</p>}
       {best !== null && best.rows.length > 0 && (
         <table className="ov-cand">
@@ -413,52 +328,13 @@ export function ScanOverlay() {
           ))}
         </div>
       )}
-      {result && !useLive && best === null && (
-        <>
-          {result.badges && result.badges.length > 1 && (
-            <div className="ov-chips">
-              {result.badges.map((b, i) => (
-                <span key={i} className="ov-chip mono" title={`${b.x},${b.y}${b.shape !== undefined ? ` · ${t("overlay.scan.pinShape", { shape: b.shape.toFixed(2) })}` : ""}`}>
-                  {fmt(b.value)}
-                </span>
-              ))}
-            </div>
-          )}
-          <div className="ov-lines">
-            {shown.map((l, i) => (
-              <div key={i}>
-                <span className="mono ov-dim">
-                  {l.x},{l.y}
-                </span>
-                <span>{l.text}</span>
-              </div>
-            ))}
-            {result.lines.length === 0 && <div className="ov-dim">{t("overlay.scan.nothingRead")}</div>}
-          </div>
-          {result.lines.length > 8 && (
-            <button type="button" className="ov-btn" style={{ marginTop: 8 }} onClick={() => setShowAll(!showAll)}>
-              {showAll ? t("overlay.scan.showFewer") : t("overlay.scan.showAll", { count: result.lines.length })}
-            </button>
-          )}
-        </>
-      )}
-      {(result || live) && (
+      {sig !== null && (
         <div className="ov-foot">
-          <span className="mono">
-            {sig !== null && `${fmt(sig)} · `}
-            {useLive ? `${reading!.elapsed_ms} ms` : result ? `${result.source} · ${result.width}×${result.height} · ${result.elapsed_ms} ms` : ""}
-          </span>
+          <span className="mono">{fmt(sig)}</span>
           {atText && <span className="mono">{atText}</span>}
-          <span className="push">{liveButton}</span>
-          <button type="button" className="ov-btn" onClick={scanNow} disabled={busy}>
-            {t("overlay.scan.scanNow")}
-          </button>
+          {/* The first box has the live button, but for a mineral's rarity row. */}
+          {rarityRow !== null && <span className="push">{liveButton}</span>}
         </div>
-      )}
-      {(result || live) && (
-        <p className="ov-p ov-dim" style={{ fontSize: 11 }}>
-          {t("overlay.scan.privacy")}
-        </p>
       )}
     </OverlayWindow>
   );

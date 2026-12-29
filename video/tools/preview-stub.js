@@ -19,11 +19,10 @@ const LOG = [
 ];
 const h = 3600e3;
 const session = { environment: "PUB", branch: "sc-alpha-5.0.0", running: true, location: "Port Tressler", location_code: "RR_ARC_LEO", ship: "Drake Cutlass Black", player: "Kestrel", shard: "pub_euw1b_demo_0042" };
-/** The scan window's last "Scan now": two Quantainium rocks (3,170 each), as
+/** The scan window's live reading: two Quantainium rocks (3,170 each), as
  * the client would match them, so ?window=scan shows a reading, not the empty state. */
 const SCAN = {
-  captured_at: Date.now() - 40e3, source: "screen", width: 2560, height: 1440, elapsed_ms: 212, lines: [], numbers: [6340],
-  badges: [], signature: 6340, mass: 18650,
+  at: Date.now() - 40e3, signature: 6340,
   matches: [{
     name: "Quantainium", kind: "ship", count: 2, signature: 6340, exact: true, delta: 0,
     ore: { name: "Quantainium (Raw)", signature: 3170, rarity: "rare", resistance: 0.95 },
@@ -35,8 +34,7 @@ const SCAN = {
   }],
 };
 const fake = {
-  scan_last: SCAN,
-  scan_live_running: false,
+  scan_live_running: true,
   app_version: { version: "1.3.1", build: null },
   app_changes: [],
   debug_mode: false,
@@ -123,6 +121,11 @@ window.__TAURI_INTERNALS__ = {
       const handler = callbacks[args.handler];
       setTimeout(() => LOG.forEach(([at, kind, detail], i) =>
         handler({ event: "watcher-event", id: i, payload: { timestamp: `2026-11-21T${at}:00.000Z`, kind, detail, file: "Game.log", line: "" } })), 50);
+      return 1;
+    }
+    if (cmd === "plugin:event|listen" && args.event === "scan-live" && q.get("scan") !== "none") {
+      const handler = callbacks[args.handler];
+      setTimeout(() => handler({ event: "scan-live", id: 1, payload: SCAN }), 50);
       return 1;
     }
     if (cmd.startsWith("plugin:event")) return 1;

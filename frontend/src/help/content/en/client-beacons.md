@@ -72,4 +72,6 @@ You can change your answers under `Settings` › `Game install` › `Game settin
 
 Every game server group (*shard*) has its own copy of the universe. The coordinates of a place are the same on every shard, but what players left there is not: a ship, a crate or a crash site exists only on the shard it was on. A beacon set on another shard shows a warning, and you can still steer to it. A beacon in another star system gives no directions.
 
+The window shows your shard and the beacon's by region and number, such as `EUW1B 050`; point at it for the full id the game joins with (`pub_euw1b_13459838_050`). `My beacons` shows it for each beacon. The id comes from the game's log or its telemetry. A beacon set with an older client has no id, and shows one only while you are on its shard.
+
 The client tells the website which shard you are on, so the [Beacons](beacons) page can mark beacons on other shards.

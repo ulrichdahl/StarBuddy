@@ -5,6 +5,21 @@ since the last live release inside the client instead. The live release
 workflow uses the matching section below as the GitHub release notes, and
 the client shows it under "What's new".
 
+## 1.4.2 — 2026-12-29
+
+**Scan signatures read again when the badge moves, a tidier scan window, and beacons that say which shard they are on.**
+
+### New
+
+- **Beacons show their shard,** by region and number such as `EUW1B 050`, in the location window and on the Beacons page. The location window also shows the shard you are on. Beacons set from now on remember it.
+- **Scan signature area in Settings.** Frame it again or clear it under Settings › Screen reading.
+
+### Fixed
+
+- **The scan no longer misses the number.** An area framed tightly around the badge lost it as soon as it moved. StarBuddy now also reads the space around the spot you framed.
+- **A tidier scan window.** It shows the reading, or one line on what to do, and nothing else. The last reading stays when you switch the live scan off.
+- **Security updates** for the website.
+
 ## 1.4.1 — 2026-12-28
 
 **A beacon you just set stays set.**
